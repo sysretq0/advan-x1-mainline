@@ -1,7 +1,7 @@
 From 3a43af92aecbc3692e8cfe3dfda3b69b2b1621d4 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 21:10:00 +0000
-Subject: [PATCH] regulator: tps65132: Sync enable GPIO state and wait for I2C
+Subject: [PATCH] regulator: tps65132: Sync enable GPIO state and poll for I2C
  wakeup
 
 The TI TPS65132 (and pin-compatible LCD bias regulators) powers down its
@@ -10,22 +10,22 @@ boots with both enable GPIOs low, or pinctrl asserts them immediately
 before probe, devm_regulator_register() reads the voltage register before
 the I2C slave is awake and fails permanently with -ENXIO.
 
-- Wait 5-6 ms at probe entry so enable GPIOs asserted by pinctrl have time
-  to wake the TPS65132 I2C interface before regulator registration reads
-  TPS65132_REG_VPOS/VNEG.
+- Wait 10-12 ms at probe entry so enable GPIOs asserted by pinctrl have
+  time to wake the TPS65132 I2C interface before regulator registration
+  reads TPS65132_REG_VPOS/VNEG.
 - Sync rpdata->ena_gpio_state from the actual hardware GPIO level in
   tps65132_of_parse_cb() instead of always assuming 0.
 - If a rail is still low and marked regulator-boot-on or
-  regulator-always-on in DT, assert its enable GPIO and wait 5-6 ms before
-  machine_constraints_voltage() performs I2C register access.
+  regulator-always-on in DT, assert its enable GPIO and wait 10-12 ms
+  before machine_constraints_voltage() performs I2C register access.
+- Poll TPS65132_REG_VPOS up to 5 times (10-12 ms apart) on -ENXIO or
+  -ETIMEDOUT after ENP is confirmed high so slow cold wakeups or a
+  first-transfer bus reset recover cleanly instead of failing probe.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/regulator/tps65132-regulator.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
 diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
-index 912db82..28a0ace 100644
+index fecda3fd8..2f84203ca 100644
 --- a/drivers/regulator/tps65132-regulator.c
 +++ b/drivers/regulator/tps65132-regulator.c
 @@ -22,6 +22,7 @@
@@ -36,7 +36,7 @@ index 912db82..28a0ace 100644
  #include <linux/regmap.h>
  #include <linux/regulator/driver.h>
  #include <linux/regulator/machine.h>
-@@ -148,6 +149,20 @@ static int tps65132_of_parse_cb(struct device_node *np,
+@@ -148,6 +149,43 @@ static int tps65132_of_parse_cb(struct device_node *np,
  		return 0;
  	}
  
@@ -51,13 +51,36 @@ index 912db82..28a0ace 100644
 +		if (ret < 0)
 +			return ret;
 +		rpdata->ena_gpio_state = 1;
-+		usleep_range(5000, 6000);
++		usleep_range(10000, 12000);
++	}
++
++	if (desc->id == TPS65132_REGULATOR_ID_VPOS && rpdata->ena_gpio_state) {
++		unsigned int val;
++		int tries;
++
++		for (tries = 0; tries < 5; tries++) {
++			ret = regmap_read(config->regmap, TPS65132_REG_VPOS, &val);
++			if (ret == 0) {
++				if (tries > 0)
++					dev_info(tps->dev,
++						 "I2C ready after %d retries (vpos=0x%02x)\n",
++						 tries, val);
++				break;
++			}
++			if (ret != -ENXIO && ret != -ETIMEDOUT)
++				break;
++			usleep_range(10000, 12000);
++		}
++		if (ret < 0)
++			dev_err(tps->dev,
++				"I2C wake probe failed after %d tries (en_gpio=%d): %d\n",
++				tries, gpiod_get_value_cansleep(rpdata->en_gpiod), ret);
 +	}
 +
  	rpdata->act_dis_gpiod = devm_fwnode_gpiod_get(tps->dev,
  						      of_fwnode_handle(np),
  						      "active-discharge",
-@@ -244,6 +259,13 @@ static int tps65132_probe(struct i2c_client *client)
+@@ -244,6 +282,13 @@ static int tps65132_probe(struct i2c_client *client)
  	i2c_set_clientdata(client, tps);
  	tps->dev = dev;
  
@@ -66,11 +89,8 @@ index 912db82..28a0ace 100644
 +	 * low. Give the internal bias and I2C interface time to settle in case
 +	 * pinctrl just asserted the enable GPIOs prior to probe.
 +	 */
-+	usleep_range(5000, 6000);
++	usleep_range(10000, 12000);
 +
  	for (id = 0; id < TPS65132_MAX_REGULATORS; ++id) {
  		config.regmap = rmap;
  		config.dev = dev;
--- 
-2.55.0
-
