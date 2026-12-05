@@ -1,7 +1,7 @@
 From 2a5f45c7a5d2a10237d405c492d668997b02cba3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:36 +0000
-Subject: [PATCH 07/41] dt-bindings: memory: mediatek: Add MT6789 SMI
+Subject: [PATCH 007/120] dt-bindings: memory: mediatek: Add MT6789 SMI
  compatibles
 
 Document mediatek,mt6789-smi-common, mediatek,mt6789-smi-larb, and
@@ -144,3 +144,6 @@ index 000000000..903755c01
 +#define M4U_PORT_L7_JPGENC_BSDMA		MTK_M4U_ID(7, 12)
 +
 +#endif /* _DT_BINDINGS_MEMORY_MT6789_MEMORY_PORT_H_ */
+-- 
+2.43.0
+

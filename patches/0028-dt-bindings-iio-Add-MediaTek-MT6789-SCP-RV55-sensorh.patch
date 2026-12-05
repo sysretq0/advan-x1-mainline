@@ -1,7 +1,7 @@
 From 7d3eea093bf4fe14931f362c3062b477187f1cbf Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
-Subject: [PATCH 28/41] dt-bindings: iio: Add MediaTek MT6789 SCP RV55
+Subject: [PATCH 028/120] dt-bindings: iio: Add MediaTek MT6789 SCP RV55
  sensorhub
 
 Add devicetree schema for the MediaTek MT6789 System Control Processor
@@ -108,3 +108,6 @@ index 000000000..1b75d32ae
 +        interrupts = <GIC_SPI 469 IRQ_TYPE_LEVEL_HIGH>,
 +                     <GIC_SPI 470 IRQ_TYPE_LEVEL_HIGH>,
 +                     <GIC_SPI 471 IRQ_TYPE_LEVEL_HIGH>;
+-- 
+2.43.0
+

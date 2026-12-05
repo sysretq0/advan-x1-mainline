@@ -1,7 +1,7 @@
 From 71ad374a5dc24ffacd3a0a46ad6b61bdc48e059f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 00:20:00 +0000
-Subject: [PATCH 27/41] dt-bindings: net: Add MediaTek MT6789 CCCI, CCIF, and
+Subject: [PATCH 027/120] dt-bindings: net: Add MediaTek MT6789 CCCI, CCIF, and
  DPMAIF bindings
 
 Add devicetree binding schemas for the MediaTek MT6789 cellular modem
@@ -365,3 +365,6 @@ index 000000000..91d364938
 +            clock-names = "ccif-ap", "ccif-md";
 +        };
 +    };
+-- 
+2.43.0
+

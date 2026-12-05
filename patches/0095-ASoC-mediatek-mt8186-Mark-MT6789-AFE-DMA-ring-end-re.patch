@@ -1,0 +1,57 @@
+From 2b54f4aebeb464750dfa115214b367c25af192e1 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:29:58 +0000
+Subject: [PATCH 095/120] ASoC: mediatek: mt8186: Mark MT6789 AFE DMA ring-end
+ registers non-volatile (safe split)
+
+Split from 04-peripherals/0059 on main of advan-x1-mainline. Taken
+in part: the AFE_*_END registers are marked non-volatile in
+mt6789_is_volatile_reg(), the MT6789-only volatile callback, so
+regcache_sync() restores the software-programmed DMA ring ends
+instead of leaving power-on reset values.
+
+Left out: the LATE_SYSTEM_SLEEP_PM_OPS hunk. It adds system-sleep
+callbacks to the shared mt8186_afe_pm_ops, changing suspend behavior
+for MT8186 boards too, not MT6789-only. Without it, AFE restore
+across s2idle still relies on runtime PM; revisit only with an
+upstream-acceptable form.
+---
+ sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+index 14468ba17..57e92c7ef 100644
+--- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
++++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+@@ -2636,6 +2636,28 @@ static bool mt6789_is_volatile_reg(struct device *dev, unsigned int reg)
+ 	switch (reg) {
+ 	case AFE_AGENT_ON:
+ 		return true;
++	case AFE_DL1_END:
++	case AFE_DL2_END:
++	case AFE_DL3_END:
++	case AFE_DL4_END:
++	case AFE_DL5_END:
++	case AFE_DL6_END:
++	case AFE_DL7_END:
++	case AFE_DL8_END:
++	case AFE_DL12_END:
++	case AFE_VUL_END:
++	case AFE_VUL12_END:
++	case AFE_VUL2_END:
++	case AFE_VUL3_END:
++	case AFE_VUL4_END:
++	case AFE_VUL5_END:
++	case AFE_VUL6_END:
++	case AFE_AWB_END:
++	case AFE_AWB2_END:
++	case AFE_DAI_END:
++	case AFE_DAI2_END:
++	case AFE_MOD_DAI_END:
++		return false;
+ 	default:
+ 		return mt8186_is_volatile_reg(dev, reg);
+ 	}
+-- 
+2.43.0
+

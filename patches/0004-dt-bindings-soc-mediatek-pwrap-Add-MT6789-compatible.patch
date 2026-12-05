@@ -1,7 +1,7 @@
 From b006287466b9d31d8848efb8ea559afdc9bba7b4 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:32 +0000
-Subject: [PATCH 04/41] dt-bindings: soc: mediatek: pwrap: Add MT6789
+Subject: [PATCH 004/120] dt-bindings: soc: mediatek: pwrap: Add MT6789
  compatible
 
 Document the mediatek,mt6789-pwrap compatible string in the MediaTek
@@ -32,3 +32,6 @@ index 79b755858..530b617ff 100644
                - mediatek,mt8186-pwrap
                - mediatek,mt8195-pwrap
            - const: syscon
+-- 
+2.43.0
+

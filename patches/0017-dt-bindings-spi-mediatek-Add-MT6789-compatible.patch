@@ -1,7 +1,7 @@
 From ddd010886a87af2eb1febd0f216fc107a78508c4 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:38 +0000
-Subject: [PATCH 17/41] dt-bindings: spi: mediatek: Add MT6789 compatible
+Subject: [PATCH 017/120] dt-bindings: spi: mediatek: Add MT6789 compatible
 
 Document the mediatek,mt6789-spi compatible string in spi-mt65xx.yaml.
 
@@ -22,3 +22,6 @@ index 3bf3eb1f8..88369e56b 100644
                - mediatek,mt8186-spi
                - mediatek,mt8192-spi
                - mediatek,mt8195-spi
+-- 
+2.43.0
+

@@ -1,0 +1,42 @@
+From 996f24e8a17d6272f394e61e3670a0a65262c9c4 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:21:22 +0000
+Subject: [PATCH 051/120] dt-bindings: clock: mediatek: Add MT6789 multimedia
+ clock compatibles (safe split)
+
+Split from 01-clk/0008 on main of advan-x1-mainline. Taken in full:
+binding-only addition of camsys_main/rawa/rawb, imgsys1, ipesys,
+mdpsys, vdecsys, vencsys compatibles to mediatek,mt6789-clock.yaml.
+
+Left out: nothing.
+---
+ .../devicetree/bindings/clock/mediatek,mt6789-clock.yaml  | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
+index 04ec9a726..8595256d1 100644
+--- a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
++++ b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
+@@ -19,11 +19,19 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - mediatek,mt6789-camsys_main
++          - mediatek,mt6789-camsys_rawa
++          - mediatek,mt6789-camsys_rawb
++          - mediatek,mt6789-imgsys1
+           - mediatek,mt6789-imp_iic_wrap_c
+           - mediatek,mt6789-imp_iic_wrap_en
+           - mediatek,mt6789-imp_iic_wrap_n
+           - mediatek,mt6789-imp_iic_wrap_w
++          - mediatek,mt6789-ipesys
++          - mediatek,mt6789-mdpsys
+           - mediatek,mt6789-mfgcfg
++          - mediatek,mt6789-vdecsys
++          - mediatek,mt6789-vencsys
+       - const: syscon
+ 
+   reg:
+-- 
+2.43.0
+

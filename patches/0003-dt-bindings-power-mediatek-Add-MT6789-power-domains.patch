@@ -1,7 +1,8 @@
 From 077b43c790eb026399288c00d7a17d481532aa93 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH 03/41] dt-bindings: power: mediatek: Add MT6789 power domains
+Subject: [PATCH 003/120] dt-bindings: power: mediatek: Add MT6789 power
+ domains
 
 Add devicetree bindings and power domain ID header for the MediaTek
 MT6789 SCPSYS power controller.
@@ -70,3 +71,6 @@ index 000000000..bafc3638c
 +#define MT6789_POWER_DOMAIN_NR				15
 +
 +#endif /* _DT_BINDINGS_POWER_MT6789_POWER_H */
+-- 
+2.43.0
+

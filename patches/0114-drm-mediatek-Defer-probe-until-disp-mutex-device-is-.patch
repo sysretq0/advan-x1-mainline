@@ -1,0 +1,62 @@
+From cf30688d5a886222dcdd45c5fbe60a9335b8c160 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:42:43 +0000
+Subject: [PATCH 114/120] drm/mediatek: Defer probe until disp-mutex device is
+ bound (safe split)
+
+Split from 06-display/0008 on main of advan-x1-mainline. Taken in
+full: mtk_drm_bind() and mtk_drm_probe() now defer while the
+disp-mutex platform device has no drvdata yet.
+
+Note: the patch's bind hunk also removed an of_node_put() that does
+not exist in this tree, so it was applied by hand without that line.
+
+Judgment call, recorded: the patch touches the shared mediatek DRM
+driver, but it only changes the would-crash path - previously bind
+proceeded with a probed-but-drvdata-less mutex device and
+mtk_mutex_get() dereferenced NULL; now it defers instead. No working
+behavior changes. Also demotes the wait message from dev_err to
+dev_dbg.
+---
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 5253d8f4d..075f6fc90 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -648,8 +648,10 @@ static int mtk_drm_bind(struct device *dev)
+ 	int ret, i;
+ 
+ 	pdev = of_find_device_by_node(private->mutex_node);
+-	if (!pdev) {
+-		dev_err(dev, "Waiting for disp-mutex device %pOF\n",
++	if (!pdev || !dev_get_drvdata(&pdev->dev)) {
++		if (pdev)
++			put_device(&pdev->dev);
++		dev_dbg(dev, "Waiting for disp-mutex device %pOF\n",
+ 			private->mutex_node);
+ 		return -EPROBE_DEFER;
+ 	}
+@@ -1187,6 +1189,18 @@ static int mtk_drm_probe(struct platform_device *pdev)
+ 
+ 			id = of_alias_get_id(node, "mutex");
+ 			if (id < 0 || id == private->data->mmsys_id) {
++				struct platform_device *mutex_pdev;
++
++				mutex_pdev = of_find_device_by_node(node);
++				if (!mutex_pdev ||
++				    !dev_get_drvdata(&mutex_pdev->dev)) {
++					if (mutex_pdev)
++						put_device(&mutex_pdev->dev);
++					of_node_put(node);
++					ret = -EPROBE_DEFER;
++					goto err_node;
++				}
++				put_device(&mutex_pdev->dev);
+ 				private->mutex_node = of_node_get(node);
+ 				dev_dbg(dev, "get mutex for mmsys %d", private->data->mmsys_id);
+ 			}
+-- 
+2.43.0
+

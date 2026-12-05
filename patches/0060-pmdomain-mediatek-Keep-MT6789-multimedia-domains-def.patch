@@ -1,0 +1,83 @@
+From cd9e21b9326ec9f5ea1cc89fc599e703b4d0d3d2 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:24:37 +0000
+Subject: [PATCH 060/120] pmdomain: mediatek: Keep MT6789 multimedia domains
+ default off (safe split)
+
+Split from 03-soc-power/0022 on main of advan-x1-mainline. Taken in
+full: MTK_SCPD_KEEP_DEFAULT_OFF added to the ISP, IPE, VDEC, VENC,
+CAM, CAM_RAWA and CAM_RAWB domain caps, MT6789-only header change.
+
+Left out: nothing. 03-soc-power/0021 (CONN NO_ATTACH_POWER_ON) is
+left out whole: it adds a new generic GENPD_FLAG_NO_ATTACH_POWER_ON
+flag in include/linux/pm_domain.h and changes drivers/pmdomain/core.c
+__genpd_dev_pm_attach(), a core generic change for all devices. The
+CONN domain therefore stays KEEP_DEFAULT_OFF only; no CONNSYS
+consumer driver is in this tree yet.
+---
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+index 331efea26..6b3681e6d 100644
+--- a/drivers/pmdomain/mediatek/mt6789-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+@@ -193,6 +193,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_MM_2_CLR,
+ 					MT6789_TOP_AXI_PROT_EN_MM_2_STA1),
+ 		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_IPE] = {
+ 		.name = "ipe",
+@@ -214,6 +215,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_MM_CLR,
+ 					MT6789_TOP_AXI_PROT_EN_MM_STA1),
+ 		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_VDEC] = {
+ 		.name = "vdec",
+@@ -235,6 +237,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_MM_CLR,
+ 					MT6789_TOP_AXI_PROT_EN_MM_STA1),
+ 		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_VENC] = {
+ 		.name = "venc",
+@@ -256,6 +259,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_MM_CLR,
+ 					MT6789_TOP_AXI_PROT_EN_MM_STA1),
+ 		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_DISP] = {
+ 		.name = "disp",
+@@ -314,6 +318,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_MM_CLR,
+ 					MT6789_TOP_AXI_PROT_EN_MM_STA1),
+ 		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_CAM_RAWA] = {
+ 		.name = "cam_rawa",
+@@ -323,6 +328,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 		.pwr_sta2nd_offs = 0x170,
+ 		.sram_pdn_bits = BIT(8),
+ 		.sram_pdn_ack_bits = BIT(12),
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ 	[MT6789_POWER_DOMAIN_CAM_RAWB] = {
+ 		.name = "cam_rawb",
+@@ -332,6 +338,7 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 		.pwr_sta2nd_offs = 0x170,
+ 		.sram_pdn_bits = BIT(8),
+ 		.sram_pdn_ack_bits = BIT(12),
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
+ 	},
+ };
+ 
+-- 
+2.43.0
+

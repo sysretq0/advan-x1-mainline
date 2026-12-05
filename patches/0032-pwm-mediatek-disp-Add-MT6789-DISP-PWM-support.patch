@@ -1,7 +1,7 @@
 From 07e71a23a9c616dc32aa03180d83f3f9a24deb01 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:49 +0000
-Subject: [PATCH 32/41] pwm: mediatek-disp: Add MT6789 DISP PWM support
+Subject: [PATCH 032/120] pwm: mediatek-disp: Add MT6789 DISP PWM support
 
 Add mediatek,mt6789-disp-pwm match entry to pwm-mtk-disp using
 mt8183_pwm_data (con0=0x18, con1=0x1c, bls_debug=0x80 mask 0x3,
@@ -34,3 +34,6 @@ index 56d10cde5..e7c012aa2 100644
  	{ .compatible = "mediatek,mt8173-disp-pwm", .data = &mt8173_pwm_data },
  	{ .compatible = "mediatek,mt8183-disp-pwm", .data = &mt8183_pwm_data },
  	{ }
+-- 
+2.43.0
+

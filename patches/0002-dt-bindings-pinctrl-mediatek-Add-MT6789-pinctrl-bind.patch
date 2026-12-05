@@ -1,7 +1,7 @@
 From e09e30e0ee4f96228eaf626305d926432eec8546 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:29 +0000
-Subject: [PATCH 02/41] dt-bindings: pinctrl: mediatek: Add MT6789 pinctrl
+Subject: [PATCH 002/120] dt-bindings: pinctrl: mediatek: Add MT6789 pinctrl
  bindings
 
 Add devicetree schema and pinfunc header for the MediaTek MT6789
@@ -1314,3 +1314,6 @@ index 000000000..c1906ed28
 +#define PINMUX_GPIO187__FUNC_SPMI_SDA (MTK_PIN_NO(187) | 1)
 +
 +#endif /* __6789_PINFUNC_H */
+-- 
+2.43.0
+

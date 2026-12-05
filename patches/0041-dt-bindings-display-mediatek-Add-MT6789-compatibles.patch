@@ -1,7 +1,8 @@
 From c8c32e75c4c2618f7e676f3a53871a99ca86ec93 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:54 +0000
-Subject: [PATCH 41/41] dt-bindings: display: mediatek: Add MT6789 compatibles
+Subject: [PATCH 041/120] dt-bindings: display: mediatek: Add MT6789
+ compatibles
 
 Document MediaTek MT6789 display pipeline compatibles (OVL, RDMA,
 COLOR, CCORR, AAL, GAMMA, POSTMASK, DITHER, DSC, and DSI).
@@ -143,3 +144,6 @@ index d914c0664..6fd03a4ec 100644
                - mediatek,mt8186-disp-rdma
                - mediatek,mt8192-disp-rdma
                - mediatek,mt8365-disp-rdma
+-- 
+2.43.0
+

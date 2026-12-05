@@ -1,8 +1,8 @@
 From 11baddd4f13ad7a904cecf01faa0c529759f695a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 14:15:47 +0000
-Subject: [PATCH 26/41] dt-bindings: input: touchscreen: Add Chipone ICNL9922C
- SPI TDDI binding
+Subject: [PATCH 026/120] dt-bindings: input: touchscreen: Add Chipone
+ ICNL9922C SPI TDDI binding
 
 Add the devicetree binding for the Chipone ICNL9922C SPI TDDI
 touchscreen controller using the Chipone TCS protocol.
@@ -85,3 +85,6 @@ index 000000000..da2baea87
 +            touchscreen-size-y = <2460>;
 +        };
 +    };
+-- 
+2.43.0
+

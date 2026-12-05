@@ -1,0 +1,128 @@
+From 29aea4c9366c8f17d48e98162b905d139cc256fa Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:14:57 +0000
+Subject: [PATCH 043/120] arm64: dts: mediatek: add safe-only Advan X1 board
+ (split from 07-dts/0003)
+
+Take only the safe parts of 07-dts/0003: model/compatible,
+memory (8 GiB), simple-battery, linux,cma, and ramoops.
+
+Left out: chosen stdout-path (no UART yet), backlight/vibrator,
+all 31 no-map reserved-memory carveouts and fb_mem, sound,
+PMIC regulators/keys, all pinctrl/I2C/SPI/MMC/UFS/USB overrides
+and their children, GPU/modem/AFE/display/thermal additions.
+Reasons in the DTS header comment and in
+advan-x1-restart-DTS-SAFE-SPLIT.md.
+
+dtbs builds mt6789-advan-x1.dtb (4.0K), dt-validate 0 errors.
+---
+ .../boot/dts/mediatek/mt6789-advan-x1.dts     | 97 +++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+new file mode 100644
+index 000000000..ccbce8972
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+@@ -0,0 +1,97 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Device Tree Source for the Advan X1 smartphone — SAFE-ONLY SPLIT.
++ *
++ * Source: 07-dts/0003 in sysretq0/advan-x1-mainline (main branch).
++ * Only the parts of that patch that are safe on the clean-only
++ * advan-x1-restart tree are taken here.
++ *
++ * Included: model/compatible, memory (8 GiB), simple-battery,
++ * linux,cma, and the ramoops carveout. Each is upstream-shaped,
++ * needs no driver that is missing from the clean tree, and
++ * references no unproven register value.
++ *
++ * LEFT OUT (full list in
++ * ~/workspace/projects/advan-x1-restart-DTS-SAFE-SPLIT.md):
++ * - chosen stdout-path: serial0 points at uart0, which is left
++ *   out (needs clock IDs from mt6789-clk.h, missing). No console
++ *   UART in this split.
++ * - backlight, vibrator: need disp_pwm0 / mt6366_vibr_reg,
++ *   both left out (disp-pwm needs clocks; PMIC not in tree).
++ * - All 31 no-map reserved-memory carveouts and fb_mem
++ *   0xfe007000: stock LK/EMI-MPU regions, unproven on mainline,
++ *   several belong to modem/SCP/Wi-Fi firmware that is not in
++ *   this tree. Left out; memory is described as one 8 GiB
++ *   region here, with no carveouts claimed.
++ * - sound (mt6789-mt6366-sound), mt6366_temp, all PMIC
++ *   regulators / adc / codec / accdet / clkbuf / efuse / rtc /
++ *   keys, and all cpu-supply overrides: PMIC driver and its
++ *   regulators are not in the clean tree.
++ * - All &pio pin groups, and every &i2c*, &spi*, &mmc1,
++ *   &ufshci, &usb0, &uart0, &keyboard override: pinctrl driver
++ *   and those bus drivers' clock providers are not in the
++ *   clean tree; their children (CW2217, NFC, rt1711h,
++ *   sc89601a, fs1599, tps65132, ICNL9922C touch/panel) have
++ *   no driver in the clean tree.
++ * - &gpu, &mfg0/1, &modem, &afe, &disp_pwm0, &mipi_tx0,
++ *   &dsi0 / display_panel, and all &thermal_zones additions:
++ *   driver, power domain, or sensor not in the clean tree.
++ */
++
++/dts-v1/;
++
++#include "mt6789.dtsi"
++
++/ {
++	model = "Advan X1";
++	compatible = "advan,x1", "mediatek,mt6789";
++
++	/* Safe: upstream simple-battery, board capacity/voltage
++	 * values from the original patch, no phandle references. */
++	battery: battery {
++		compatible = "simple-battery";
++		charge-full-design-microamp-hours = <5000000>;
++		voltage-min-design-microvolt = <3400000>;
++		voltage-max-design-microvolt = <4450000>;
++		constant-charge-voltage-max-microvolt = <4450000>;
++		constant-charge-current-max-microamp = <3000000>;
++	};
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		/* Safe: reusable CMA pool, upstream-shaped, below
++		 * 4 GiB for 32-bit DMA peripherals. Not a no-map
++		 * carveout. */
++		linux,cma {
++			compatible = "shared-dma-pool";
++			reusable;
++			size = <0x00 0x04000000>;
++			alloc-ranges = <0x00 0x40000000 0x00 0xc0000000>;
++			linux,cma-default;
++		};
++
++		/* Safe: pstore/ramoops carveout, upstream binding,
++		 * address copied from stock. No driver in the clean
++		 * tree is needed for the DT to compile; ramoops is
++		 * a standard reserved-memory consumer. */
++		ramoops@48090000 {
++			compatible = "ramoops";
++			reg = <0x00 0x48090000 0x00 0x000e0000>;
++			record-size = <0x1000>;
++			console-size = <0x40000>;
++			ftrace-size = <0x1000>;
++			pmsg-size = <0x10000>;
++			ecc-size = <0>;
++			no-map;
++		};
++	};
++
++	/* Safe: 8 GiB LPDDR4X, one region, no carveouts claimed. */
++	memory@40000000 {
++		device_type = "memory";
++		reg = <0x00 0x40000000 0x02 0x00000000>;
++	};
++};
+-- 
+2.43.0
+

@@ -1,0 +1,33 @@
+From 2a0f2f6cfd5a686e1aee780f11eb24c59971d45f Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:24:36 +0000
+Subject: [PATCH 059/120] pmdomain: mediatek: Keep MT6789 MD power domain
+ active across s2idle wakeup (safe split)
+
+Split from 03-soc-power/0020 on main of advan-x1-mainline. Taken in
+full: MTK_SCPD_ACTIVE_WAKEUP added to MT6789_POWER_DOMAIN_MD caps,
+MT6789-only header change, so genpd leaves the modem rail on across
+s2idle when the modem is running.
+
+Left out: nothing.
+---
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+index d52a10f51..331efea26 100644
+--- a/drivers/pmdomain/mediatek/mt6789-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+@@ -83,7 +83,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+ 					MT6789_TOP_AXI_PROT_EN_VDNR_STA1),
+ 		},
+ 		.caps = MTK_SCPD_MODEM_PWRSEQ | MTK_SCPD_EXT_BUCK_ISO |
+-			MTK_SCPD_KEEP_DEFAULT_OFF,
++			MTK_SCPD_KEEP_DEFAULT_OFF |
++			MTK_SCPD_ACTIVE_WAKEUP,
+ 	},
+ 	[MT6789_POWER_DOMAIN_CONN] = {
+ 		.name = "conn",
+-- 
+2.43.0
+

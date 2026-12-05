@@ -1,7 +1,7 @@
 From 9cb17b174e5ed0a0739ddfb47412da94b1ba159a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:34 +0000
-Subject: [PATCH 05/41] dt-bindings: arm: mediatek: mmsys: Add MT6789
+Subject: [PATCH 005/120] dt-bindings: arm: mediatek: mmsys: Add MT6789
  compatible
 
 Document the mediatek,mt6789-mmsys compatible string in the MediaTek
@@ -24,3 +24,6 @@ index 3f4262e93..c8d268b92 100644
                - mediatek,mt6795-mmsys
                - mediatek,mt6797-mmsys
                - mediatek,mt8167-mmsys
+-- 
+2.43.0
+

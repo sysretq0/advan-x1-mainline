@@ -1,7 +1,7 @@
 From fd1038afb139b31ae4b30cefa4dd1d7120ed1433 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:29 +0000
-Subject: [PATCH 24/41] dt-bindings: power: supply: bq25890: Add Southchip
+Subject: [PATCH 024/120] dt-bindings: power: supply: bq25890: Add Southchip
  SC89601A compatible
 
 Add the Southchip vendor prefix and document the register-compatible
@@ -38,3 +38,6 @@ index 8bea0e9dc..ee4d5b344 100644
    "^spacemit,.*":
      description: SpacemiT (Hangzhou) Technology Co. Ltd
    "^spansion,.*":
+-- 
+2.43.0
+

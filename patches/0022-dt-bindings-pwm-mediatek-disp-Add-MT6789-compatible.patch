@@ -1,7 +1,8 @@
 From d4d3d726573d0ea088cd31ff4a769d043f7ca985 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:48 +0000
-Subject: [PATCH 22/41] dt-bindings: pwm: mediatek: disp: Add MT6789 compatible
+Subject: [PATCH 022/120] dt-bindings: pwm: mediatek: disp: Add MT6789
+ compatible
 
 Document the mediatek,mt6789-disp-pwm compatible string in
 mediatek,pwm-disp.yaml.
@@ -23,3 +24,6 @@ index 68ef30414..9222895db 100644
            - mediatek,mt8173-disp-pwm
            - mediatek,mt8183-disp-pwm
        - items:
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From e56b71b0b1a1043b390990954ffcd748110889cc Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:37 +0000
-Subject: [PATCH 15/41] memory: mtk-smi: Add MT6789 SMI support
+Subject: [PATCH 015/120] memory: mtk-smi: Add MT6789 SMI support
 
 Add MT6789 SMI Common and LARB platform data including GALS support,
 MMU bus selection mask, and per-port outstanding request depth table.
@@ -95,3 +95,6 @@ index 66bc2289f..98aba4d0d 100644
  	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
  	{.compatible = "mediatek,mt6893-smi-common", .data = &mtk_smi_common_mt6893},
  	{.compatible = "mediatek,mt8167-smi-common", .data = &mtk_smi_common_gen2},
+-- 
+2.43.0
+

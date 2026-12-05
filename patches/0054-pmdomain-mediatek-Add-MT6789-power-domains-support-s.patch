@@ -1,0 +1,400 @@
+From c298a747d9fe6faa29b82c0825ed6fcaeeff02cb Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:23:57 +0000
+Subject: [PATCH 054/120] pmdomain: mediatek: Add MT6789 power domains support
+ (safe split)
+
+Split from 03-soc-power/0002 on main of advan-x1-mainline. Taken:
+the new MT6789-only mt6789-pm-domains.h (all 15 domains with explicit
+INFRACFG bus-protection config), the #include, and the
+mediatek,mt6789-power-controller of_match entry in mtk-pm-domains.c.
+
+Left out: the scpsys_remove_one_domain() hunk, which changes the
+shared generic remove path for every SoC (skipping power-off for
+KEEP_DEFAULT_OFF / ALWAYS_ON domains). That is a behavior change for
+other SoCs, not MT6789-only, so it stays out. Consequence on MT6789:
+driver removal / error cleanup could still power off MD; the MD
+domain itself is KEEP_DEFAULT_OFF and the modem is not powered on by
+this driver, so the normal probe path is unaffected.
+---
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 344 ++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
+ 2 files changed, 349 insertions(+)
+ create mode 100644 drivers/pmdomain/mediatek/mt6789-pm-domains.h
+
+diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+new file mode 100644
+index 000000000..d52a10f51
+--- /dev/null
++++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+@@ -0,0 +1,344 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) 2022 MediaTek Inc.
++ * Author: Owen Chen <owen.chen@mediatek.com>
++ */
++
++#ifndef __SOC_MEDIATEK_MT6789_PM_DOMAINS_H
++#define __SOC_MEDIATEK_MT6789_PM_DOMAINS_H
++
++#include "mtk-pm-domains.h"
++#include <dt-bindings/power/mt6789-power.h>
++
++/* INFRACFG bus protection register offsets for MT6789 */
++#define MT6789_TOP_AXI_PROT_EN_SET			0x2a0
++#define MT6789_TOP_AXI_PROT_EN_CLR			0x2a4
++#define MT6789_TOP_AXI_PROT_EN_STA1			0x228
++#define MT6789_TOP_AXI_PROT_EN_1_SET			0x2a8
++#define MT6789_TOP_AXI_PROT_EN_1_CLR			0x2ac
++#define MT6789_TOP_AXI_PROT_EN_1_STA1			0x258
++#define MT6789_TOP_AXI_PROT_EN_MM_SET			0x2d4
++#define MT6789_TOP_AXI_PROT_EN_MM_CLR			0x2d8
++#define MT6789_TOP_AXI_PROT_EN_MM_STA1			0x2ec
++#define MT6789_TOP_AXI_PROT_EN_2_SET			0x714
++#define MT6789_TOP_AXI_PROT_EN_2_CLR			0x718
++#define MT6789_TOP_AXI_PROT_EN_2_STA1			0x724
++#define MT6789_TOP_AXI_PROT_EN_VDNR_SET			0xb84
++#define MT6789_TOP_AXI_PROT_EN_VDNR_CLR			0xb88
++#define MT6789_TOP_AXI_PROT_EN_VDNR_STA1		0xb90
++#define MT6789_TOP_AXI_PROT_EN_MM_2_SET			0xdcc
++#define MT6789_TOP_AXI_PROT_EN_MM_2_CLR			0xdd0
++#define MT6789_TOP_AXI_PROT_EN_MM_2_STA1		0xdd8
++
++/* INFRACFG bus protection bitmasks for MT6789 */
++#define MT6789_TOP_AXI_PROT_EN_MD			BIT(7)
++#define MT6789_TOP_AXI_PROT_EN_INFRA_VDNR_MD		(BIT(0) | BIT(10) | BIT(15))
++#define MT6789_TOP_AXI_PROT_EN_CONN			(BIT(13) | BIT(18))
++#define MT6789_TOP_AXI_PROT_EN_CONN_2ND			BIT(14)
++#define MT6789_TOP_AXI_PROT_EN_1_CONN			BIT(10)
++#define MT6789_TOP_AXI_PROT_EN_1_MFG1			BIT(21)
++#define MT6789_TOP_AXI_PROT_EN_2_MFG1			(BIT(5) | BIT(6))
++#define MT6789_TOP_AXI_PROT_EN_MFG1			(BIT(21) | BIT(22))
++#define MT6789_TOP_AXI_PROT_EN_2_MFG1_2ND		BIT(7)
++#define MT6789_TOP_AXI_PROT_EN_MM_2_ISP			BIT(8)
++#define MT6789_TOP_AXI_PROT_EN_MM_2_ISP_2ND		BIT(9)
++#define MT6789_TOP_AXI_PROT_EN_MM_IPE			BIT(16)
++#define MT6789_TOP_AXI_PROT_EN_MM_IPE_2ND		BIT(17)
++#define MT6789_TOP_AXI_PROT_EN_MM_VDEC			BIT(24)
++#define MT6789_TOP_AXI_PROT_EN_MM_VDEC_2ND		BIT(25)
++#define MT6789_TOP_AXI_PROT_EN_MM_VENC			BIT(26)
++#define MT6789_TOP_AXI_PROT_EN_MM_VENC_2ND		BIT(27)
++#define MT6789_TOP_AXI_PROT_EN_MM_DISP			(BIT(10) | BIT(12))
++#define MT6789_TOP_AXI_PROT_EN_DISP			(BIT(6) | BIT(23))
++#define MT6789_TOP_AXI_PROT_EN_2_AUDIO			BIT(4)
++#define MT6789_TOP_AXI_PROT_EN_MM_CAM			(BIT(0) | BIT(2))
++#define MT6789_TOP_AXI_PROT_EN_MM_CAM_2ND		(BIT(1) | BIT(3))
++
++/*
++ * MT6789 power domain support
++ */
++static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6789[] = {
++	BUS_PROT_BLOCK_INFRA
++};
++
++static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
++	[MT6789_POWER_DOMAIN_MD] = {
++		.name = "md",
++		.sta_mask = BIT(0),
++		.ctl_offs = 0x300,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.ext_buck_iso_offs = 0x398,
++		.ext_buck_iso_mask = GENMASK(1, 0),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MD,
++					MT6789_TOP_AXI_PROT_EN_SET,
++					MT6789_TOP_AXI_PROT_EN_CLR,
++					MT6789_TOP_AXI_PROT_EN_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_INFRA_VDNR_MD,
++					MT6789_TOP_AXI_PROT_EN_VDNR_SET,
++					MT6789_TOP_AXI_PROT_EN_VDNR_CLR,
++					MT6789_TOP_AXI_PROT_EN_VDNR_STA1),
++		},
++		.caps = MTK_SCPD_MODEM_PWRSEQ | MTK_SCPD_EXT_BUCK_ISO |
++			MTK_SCPD_KEEP_DEFAULT_OFF,
++	},
++	[MT6789_POWER_DOMAIN_CONN] = {
++		.name = "conn",
++		.sta_mask = BIT(1),
++		.ctl_offs = 0x304,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_CONN,
++					MT6789_TOP_AXI_PROT_EN_SET,
++					MT6789_TOP_AXI_PROT_EN_CLR,
++					MT6789_TOP_AXI_PROT_EN_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_CONN_2ND,
++					MT6789_TOP_AXI_PROT_EN_SET,
++					MT6789_TOP_AXI_PROT_EN_CLR,
++					MT6789_TOP_AXI_PROT_EN_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_1_CONN,
++					MT6789_TOP_AXI_PROT_EN_1_SET,
++					MT6789_TOP_AXI_PROT_EN_1_CLR,
++					MT6789_TOP_AXI_PROT_EN_1_STA1),
++		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
++	},
++	[MT6789_POWER_DOMAIN_MFG0] = {
++		.name = "mfg0",
++		.sta_mask = BIT(2),
++		.ctl_offs = 0x308,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_DOMAIN_SUPPLY,
++	},
++	[MT6789_POWER_DOMAIN_MFG1] = {
++		.name = "mfg1",
++		.sta_mask = BIT(3),
++		.ctl_offs = 0x30c,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_1_MFG1,
++					MT6789_TOP_AXI_PROT_EN_1_SET,
++					MT6789_TOP_AXI_PROT_EN_1_CLR,
++					MT6789_TOP_AXI_PROT_EN_1_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_2_MFG1,
++					MT6789_TOP_AXI_PROT_EN_2_SET,
++					MT6789_TOP_AXI_PROT_EN_2_CLR,
++					MT6789_TOP_AXI_PROT_EN_2_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MFG1,
++					MT6789_TOP_AXI_PROT_EN_SET,
++					MT6789_TOP_AXI_PROT_EN_CLR,
++					MT6789_TOP_AXI_PROT_EN_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_2_MFG1_2ND,
++					MT6789_TOP_AXI_PROT_EN_2_SET,
++					MT6789_TOP_AXI_PROT_EN_2_CLR,
++					MT6789_TOP_AXI_PROT_EN_2_STA1),
++		},
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_DOMAIN_SUPPLY,
++	},
++	[MT6789_POWER_DOMAIN_MFG2] = {
++		.name = "mfg2",
++		.sta_mask = BIT(4),
++		.ctl_offs = 0x310,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
++	},
++	[MT6789_POWER_DOMAIN_MFG3] = {
++		.name = "mfg3",
++		.sta_mask = BIT(5),
++		.ctl_offs = 0x314,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
++	},
++	[MT6789_POWER_DOMAIN_ISP] = {
++		.name = "isp",
++		.sta_mask = BIT(13),
++		.ctl_offs = 0x334,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_2_ISP,
++					MT6789_TOP_AXI_PROT_EN_MM_2_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_2_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_2_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_2_ISP_2ND,
++					MT6789_TOP_AXI_PROT_EN_MM_2_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_2_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_2_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_IPE] = {
++		.name = "ipe",
++		.sta_mask = BIT(15),
++		.ctl_offs = 0x33c,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_IPE,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_IPE_2ND,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_VDEC] = {
++		.name = "vdec",
++		.sta_mask = BIT(16),
++		.ctl_offs = 0x340,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_VDEC,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_VDEC_2ND,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_VENC] = {
++		.name = "venc",
++		.sta_mask = BIT(18),
++		.ctl_offs = 0x348,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_VENC,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_VENC_2ND,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_DISP] = {
++		.name = "disp",
++		.sta_mask = BIT(21),
++		.ctl_offs = 0x354,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_DISP,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_DISP,
++					MT6789_TOP_AXI_PROT_EN_SET,
++					MT6789_TOP_AXI_PROT_EN_CLR,
++					MT6789_TOP_AXI_PROT_EN_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_AUDIO] = {
++		.name = "audio",
++		.sta_mask = BIT(22),
++		.ctl_offs = 0x358,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_2_AUDIO,
++					MT6789_TOP_AXI_PROT_EN_2_SET,
++					MT6789_TOP_AXI_PROT_EN_2_CLR,
++					MT6789_TOP_AXI_PROT_EN_2_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_CAM] = {
++		.name = "cam",
++		.sta_mask = BIT(23),
++		.ctl_offs = 0x35c,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++		.bp_cfg = {
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_CAM,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++			BUS_PROT_WR_IGN(INFRA,
++					MT6789_TOP_AXI_PROT_EN_MM_CAM_2ND,
++					MT6789_TOP_AXI_PROT_EN_MM_SET,
++					MT6789_TOP_AXI_PROT_EN_MM_CLR,
++					MT6789_TOP_AXI_PROT_EN_MM_STA1),
++		},
++	},
++	[MT6789_POWER_DOMAIN_CAM_RAWA] = {
++		.name = "cam_rawa",
++		.sta_mask = BIT(24),
++		.ctl_offs = 0x360,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++	},
++	[MT6789_POWER_DOMAIN_CAM_RAWB] = {
++		.name = "cam_rawb",
++		.sta_mask = BIT(25),
++		.ctl_offs = 0x364,
++		.pwr_sta_offs = 0x16c,
++		.pwr_sta2nd_offs = 0x170,
++		.sram_pdn_bits = BIT(8),
++		.sram_pdn_ack_bits = BIT(12),
++	},
++};
++
++static const struct scpsys_soc_data mt6789_scpsys_data = {
++	.domains_data = scpsys_domain_data_mt6789,
++	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt6789),
++	.bus_prot_blocks = scpsys_bus_prot_blocks_mt6789,
++	.num_bus_prot_blocks = ARRAY_SIZE(scpsys_bus_prot_blocks_mt6789),
++};
++
++#endif /* __SOC_MEDIATEK_MT6789_PM_DOMAINS_H */
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 6ec77ed0d..d943961e2 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -19,6 +19,7 @@
+ #include <linux/soc/mediatek/mtk_sip_svc.h>
+ 
+ #include "mt6735-pm-domains.h"
++#include "mt6789-pm-domains.h"
+ #include "mt6795-pm-domains.h"
+ #include "mt6858-pm-domains.h"
+ #include "mt6893-pm-domains.h"
+@@ -1285,6 +1286,10 @@ static const struct of_device_id scpsys_of_match[] = {
+ 		.compatible = "mediatek,mt6735-power-controller",
+ 		.data = &mt6735_scpsys_data,
+ 	},
++	{
++		.compatible = "mediatek,mt6789-power-controller",
++		.data = &mt6789_scpsys_data,
++	},
+ 	{
+ 		.compatible = "mediatek,mt6795-power-controller",
+ 		.data = &mt6795_scpsys_data,
+-- 
+2.43.0
+

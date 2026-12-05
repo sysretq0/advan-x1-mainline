@@ -1,8 +1,8 @@
 From 27b461abf5e67420bc56161d50e1b665401389ae Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 17:55:00 +0000
-Subject: [PATCH 33/41] Input: mtk-pmic-keys - Fix MT6358 long-press reset bit
- positions
+Subject: [PATCH 033/120] Input: mtk-pmic-keys - Fix MT6358 long-press reset
+ bit positions
 
 On MT6358 and MT6366, TOP_RST_MISC (0x14c) places RG_PWRKEY_RST_EN at
 bit 9, RG_HOMEKEY_RST_EN at bit 8, and RG_PWRKEY_RST_TD (long-press
@@ -53,3 +53,6 @@ index 6f14318f3..422a1f429 100644
  	.key_release_irq = true,
  };
  
+-- 
+2.43.0
+

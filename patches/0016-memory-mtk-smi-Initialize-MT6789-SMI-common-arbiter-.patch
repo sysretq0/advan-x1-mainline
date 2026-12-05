@@ -1,7 +1,7 @@
 From 945d4890e8f8bee8c972ff3f8ff4176924f8f7d0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 18:20:00 +0000
-Subject: [PATCH 16/41] memory: mtk-smi: Initialize MT6789 SMI common arbiter
+Subject: [PATCH 016/120] memory: mtk-smi: Initialize MT6789 SMI common arbiter
  and FIFO registers
 
 On MediaTek MT6789, SMI_COMMON (14002000.smi) resides inside
@@ -50,3 +50,6 @@ index 98aba4d0d..e03332596 100644
  };
  
  static const struct mtk_smi_common_plat mtk_smi_common_mt6893 = {
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From 46ca6b0e2e19dbc9e279bae28ea185b3069e4958 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:32 +0000
-Subject: [PATCH 25/41] dt-bindings: power: supply: Add CellWise CW2217 fuel
+Subject: [PATCH 025/120] dt-bindings: power: supply: Add CellWise CW2217 fuel
  gauge binding
 
 Document Device Tree bindings for the CellWise CW2215/CW2217 I2C
@@ -73,3 +73,6 @@ index 000000000..3a32ad722
 +        monitored-battery = <&battery>;
 +      };
 +    };
+-- 
+2.43.0
+

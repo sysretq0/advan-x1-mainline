@@ -1,0 +1,46 @@
+From c697edab6a8d29d6f3a80ade5e0903b6d2b58a8d Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:28:41 +0000
+Subject: [PATCH 093/120] net: wwan: mtk_ccci: Quietly drain CCCI_CH_IMSM_RX
+ channel (safe split)
+
+Split from 04-peripherals/0051 on main of advan-x1-mainline. Taken in
+full: drain IMS status channel 169 at debug level instead of warning
+spam, MT6789-only.
+
+Left out: nothing.
+---
+ drivers/net/wwan/mtk_ccci/mtk_ccci.h      | 1 +
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c | 4 ++++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
+index b6ed482b4..aa5707295 100644
+--- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
++++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
+@@ -111,6 +111,7 @@
+ #define CCCI_CH_RPC_TX			33
+ #define CCCI_CH_STATUS_RX		67
+ #define CCCI_CH_STATUS_TX		68
++#define CCCI_CH_IMSM_RX			169
+ 
+ /* Control channel message IDs */
+ #define CCCI_MD_INIT_START_BOOT		0x0
+diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
+index e586b0679..8ad116b00 100644
+--- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
++++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
+@@ -885,6 +885,10 @@ static void mtk_ccci_drain_queue(struct mtk_ccci_dev *ccci, u32 q)
+ 		case CCCI_CH_UART2_RX:
+ 			mtk_ccci_at_rx(ccci, ccci->rx_buf, ret);
+ 			break;
++		case CCCI_CH_IMSM_RX:
++			dev_dbg(ccci->dev, "CCIF Q%u IMSM RX len=%d\n",
++				q, ret);
++			break;
+ 		default:
+ 			if (__ratelimit(&ccci->unhandled_rs)) {
+ 				dev_warn(ccci->dev,
+-- 
+2.43.0
+

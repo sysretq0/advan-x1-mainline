@@ -1,0 +1,74 @@
+From c5f72a42ce218c3cadf907bc354a60894a42078a Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:24:24 +0000
+Subject: [PATCH 055/120] iommu/mediatek: Add MT6789 IOMMU support (safe split)
+
+Split from 03-soc-power/0014 on main of advan-x1-mainline. Taken in
+full: M4U_MT6789 plat enum, the 3-region 34-bit IOVA layout
+(disp 0-4G, vdec/venc 4-8G, cam/mdp 8-12G), larb region masks and
+larbid remap, and the mediatek,mt6789-iommu-mm of_device_id entry.
+All additions are MT6789-only; shared mtk_iommu.c logic is untouched.
+
+Left out: nothing.
+---
+ drivers/iommu/mtk_iommu.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
+index 4330fdfbd..8c66c4b42 100644
+--- a/drivers/iommu/mtk_iommu.c
++++ b/drivers/iommu/mtk_iommu.c
+@@ -168,6 +168,7 @@
+ enum mtk_iommu_plat {
+ 	M4U_MT2712,
+ 	M4U_MT6779,
++	M4U_MT6789,
+ 	M4U_MT6795,
+ 	M4U_MT8167,
+ 	M4U_MT8173,
+@@ -1596,6 +1597,34 @@ static const struct mtk_iommu_plat_data mt6779_data = {
+ 	.larbid_remap  = {{0}, {1}, {2}, {3}, {5}, {7, 8}, {10}, {9}},
+ };
+ 
++static const struct mtk_iommu_iova_region mt6789_multi_dom[] = {
++	{ .iova_base = 0x0,       .size = SZ_4G }, /* disp: 0 ~ 4G */
++	{ .iova_base = SZ_4G,     .size = SZ_4G }, /* vdec/venc: 4G ~ 8G */
++	{ .iova_base = SZ_4G * 2, .size = SZ_4G }, /* cam/mdp: 8G ~ 12G */
++};
++
++static const unsigned int mt6789_larb_region_msk[ARRAY_SIZE(mt6789_multi_dom)][MTK_LARB_NR_MAX] = {
++	[0] = {~0, ~0}, /* Region0: larb0/1 (display) */
++	[1] = {[4] = ~0, [7] = ~0}, /* Region1: larb4/7 (vdec/venc) */
++	[2] = {[2] = ~0, [9] = ~0, [13] = ~0, [14] = ~0,
++	       [16] = ~0, [17] = ~0, [19] = ~0, [20] = ~0}, /* Region2: cam/mdp */
++};
++
++static const struct mtk_iommu_plat_data mt6789_data_mm = {
++	.m4u_plat             = M4U_MT6789,
++	.flags                = HAS_BCLK | HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN |
++				WR_THROT_EN | IOVA_34_EN | MTK_IOMMU_TYPE_MM,
++	.inv_sel_reg          = REG_MMU_INV_SEL_GEN2,
++	.banks_num            = 1,
++	.banks_enable         = {true},
++	.iova_region          = mt6789_multi_dom,
++	.iova_region_nr       = ARRAY_SIZE(mt6789_multi_dom),
++	.iova_region_larb_msk = mt6789_larb_region_msk,
++	.larbid_remap         = {{0}, {1}, {4}, {7}, {2}, {9, 11, 19, 20},
++				 {MTK_INVALID_LARBID, 14, 16},
++				 {MTK_INVALID_LARBID, 13, MTK_INVALID_LARBID, 17}},
++};
++
+ static const struct mtk_iommu_plat_data mt6795_data = {
+ 	.m4u_plat     = M4U_MT6795,
+ 	.flags	      = HAS_4GB_MODE | HAS_BCLK | RESET_AXI |
+@@ -1909,6 +1938,7 @@ static const struct mtk_iommu_plat_data mt8365_data = {
+ static const struct of_device_id mtk_iommu_of_ids[] = {
+ 	{ .compatible = "mediatek,mt2712-m4u", .data = &mt2712_data},
+ 	{ .compatible = "mediatek,mt6779-m4u", .data = &mt6779_data},
++	{ .compatible = "mediatek,mt6789-iommu-mm", .data = &mt6789_data_mm},
+ 	{ .compatible = "mediatek,mt6795-m4u", .data = &mt6795_data},
+ 	{ .compatible = "mediatek,mt6893-iommu-mm", .data = &mt6893_data},
+ 	{ .compatible = "mediatek,mt8167-m4u", .data = &mt8167_data},
+-- 
+2.43.0
+

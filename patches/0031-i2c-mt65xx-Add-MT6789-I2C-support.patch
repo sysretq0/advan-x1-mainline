@@ -1,7 +1,7 @@
 From 898bb2b7b24acb3fb3361cb6894457132a998d3f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:40 +0000
-Subject: [PATCH 31/41] i2c: mt65xx: Add MT6789 I2C support
+Subject: [PATCH 031/120] i2c: mt65xx: Add MT6789 I2C support
 
 Add mediatek,mt6789-i2c match entry with a dedicated mt6789_compat.
 
@@ -47,3 +47,6 @@ index 45d0d7156..05731b654 100644
  	{ .compatible = "mediatek,mt7622-i2c", .data = &mt7622_compat },
  	{ .compatible = "mediatek,mt7981-i2c", .data = &mt7981_compat },
  	{ .compatible = "mediatek,mt7986-i2c", .data = &mt7986_compat },
+-- 
+2.43.0
+

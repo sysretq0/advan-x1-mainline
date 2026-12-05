@@ -1,7 +1,7 @@
 From 9ed8559da20294bafcaa567962a15ef938412884 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:45 +0000
-Subject: [PATCH 38/41] thermal/drivers/mediatek/lvts: Add per-SoC zero-MSR
+Subject: [PATCH 038/120] thermal/drivers/mediatek/lvts: Add per-SoC zero-MSR
  guard and start settle delay
 
 Gate the raw-zero MSR -EAGAIN guard in lvts_get_temp() and the
@@ -67,3 +67,6 @@ index 350fffd3e..81df7920f 100644
  	return 0;
  }
  
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From 52406586bc99bc3dfd1705228a5f6e230585a858 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:26 +0000
-Subject: [PATCH 08/41] soc: mediatek: socinfo: Add MT6789 SoC support
+Subject: [PATCH 008/120] soc: mediatek: socinfo: Add MT6789 SoC support
 
 Add MediaTek MT6789 (Helio G99) entry to the socinfo lookup table
 matching the non-secure eFuse words at offsets 0x4c and 0x50.
@@ -23,3 +23,6 @@ index cd14706c2..1b6018f60 100644
  	MTK_SOCINFO_ENTRY("MT8173", "MT8173V/AC", "MT8173", 0x6CA20004, 0x10000000),
  	MTK_SOCINFO_ENTRY("MT8183", "MT8183V/AZA", "Kompanio 500", 0x00010043, 0x00000840),
  	MTK_SOCINFO_ENTRY("MT8183", "MT8183V/AZA", "Kompanio 500", 0x00010043, 0x00000940),
+-- 
+2.43.0
+

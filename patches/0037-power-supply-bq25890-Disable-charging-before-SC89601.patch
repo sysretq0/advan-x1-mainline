@@ -1,7 +1,7 @@
 From fed59e22cc15245c1de6745efe16088455e85e63 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:38:48 +0700
-Subject: [PATCH 37/41] power: supply: bq25890: Disable charging before
+Subject: [PATCH 037/120] power: supply: bq25890: Disable charging before
  SC89601A OTG boost
 
 On Southchip SC89601A, enabling OTG_CONFIG (REG03[5]) while CHG_CONFIG
@@ -60,3 +60,6 @@ index 88c91cf29..e0654e986 100644
  	if (bq->secondary_chrg)
  		power_supply_set_property(bq->secondary_chrg, POWER_SUPPLY_PROP_ONLINE, &val);
  
+-- 
+2.43.0
+

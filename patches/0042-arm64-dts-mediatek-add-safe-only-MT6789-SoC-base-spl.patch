@@ -1,0 +1,305 @@
+From ad5bf1b33b7fd9ef14994afc2d264d49cdd526e4 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:14:56 +0000
+Subject: [PATCH 042/120] arm64: dts: mediatek: add safe-only MT6789 SoC base
+ (split from 07-dts/0002)
+
+Take only the safe parts of 07-dts/0002: CPUs, PSCI, timer, GIC,
+fixed clocks, MMSYS, watchdog (no reboot-mode), and efuse.
+
+Left out, with reasons in the DTS header comment and in
+advan-x1-restart-DTS-SAFE-SPLIT.md: all clock controllers
+(topckgen/apmixedsys/infracfg_ao/imp_iic_wrap/mfgcfg), scpsys
+power domains, pinctrl, pwrap/mutex/SMI/IOMMU/UART/SPI/I2C/MMC/
+PWM/LVTS/AFE/UFS/USB/display/GPU/modem nodes (each references
+CLK_* IDs from mt6789-clk.h, which is not in this tree, or a
+driver not in this tree), thermal zones (lvts blocked, naming
+unproven), CPU idle-states/capacities, and cpufreq-hw.
+
+Also adds the mt6789-advan-x1.dtb Makefile entry, missing from
+the original series.
+---
+ arch/arm64/boot/dts/mediatek/Makefile    |   1 +
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi | 258 +++++++++++++++++++++++
+ 2 files changed, 259 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt6789.dtsi
+
+diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
+index a86fb313b..cadf3878c 100644
+--- a/arch/arm64/boot/dts/mediatek/Makefile
++++ b/arch/arm64/boot/dts/mediatek/Makefile
+@@ -2,6 +2,7 @@
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt6789-advan-x1.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+new file mode 100644
+index 000000000..92bef63ad
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+@@ -0,0 +1,258 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * MediaTek MT6789 (Helio G99) SoC base device tree — SAFE-ONLY SPLIT.
++ *
++ * Source: 07-dts/0002 in sysretq0/advan-x1-mainline (main branch).
++ * Only the parts of that patch that are safe on the clean-only
++ * advan-x1-restart tree are taken here. Nothing else was copied.
++ *
++ * Safe here means: the node compiles with headers present in this
++ * tree, its compatible has a driver or binding already in this
++ * tree or upstream, and it does not reference a clock, reset,
++ * power-domain, pinctrl, or firmware value that is not in this tree.
++ *
++ * What was LEFT OUT, and why (full list in
++ * ~/workspace/projects/advan-x1-restart-DTS-SAFE-SPLIT.md):
++ * - All clock controllers (topckgen, apmixedsys, infracfg_ao,
++ *   imp_iic_wrap_*, mfgcfg): their drivers are not in the clean
++ *   tree (01-clk/0001-0002, rework), and their IDs live in
++ *   include/dt-bindings/clock/mt6789-clk.h, which does not exist
++ *   in this tree. Any node referencing CLK_TOP_*, CLK_IFRAO_*,
++ *   CLK_MM_* or CLK_IMP* therefore cannot be included as-is.
++ *   That blocks, as-is: pwrap, disp-mutex, smi-common, smi larbs,
++ *   disp-iommu, uart0, spi0-5, i2c0-9, mmc1, disp-pwm0, lvts,
++ *   auxadc, afe, ufshci, usb0, mipi-tx0, gpu, and the whole
++ *   display pipeline. Those nodes are NOT in this file, even
++ *   though the task's safe list named some of them — the clock
++ *   headers they need are missing, so including them would not
++ *   compile. The next safe split is the clock headers / drivers.
++ * - pinctrl (pio): driver not in the clean tree (02-pinctrl/0002,
++ *   rework). Left out, with all pin groups.
++ * - scpsys / power domains: driver not in the clean tree
++ *   (03-soc-power/0002, rework). Left out.
++ * - Thermal zones: depend on the lvts node (blocked above, needs
++ *   clock/reset headers and an efuse calibration cell), and the
++ *   zone names cpu4/cpu5-thermal for BIG_CPU0/BIG_CPU1 sensors
++ *   are misleading (cpu4/5 are A55 cores). Left out entirely
++ *   until lvts lands and the naming is proven; do not rename
++ *   blindly to little/big zones.
++ * - tboard_thermistor1/2: depend on auxadc (blocked above).
++ * - gpu_opp_table, gpu, modem, dpmaif, ccif0/2, afe, ufs,
++ *   usb/tphy, display pipeline, dsi/dsc, keyboard: driver or
++ *   firmware not in the clean tree, or status disabled with
++ *   unproven values. Left out.
++ * - CPU idle-states and capacity-dmips-mhz: PSCI suspend params
++ *   and scheduler capacities copied from stock, unproven on
++ *   mainline. Left out; CPUs are included with only compatible,
++ *   reg, and enable-method, which are architectural facts.
++ * - performance-controller (cpufreq-hw): not in the safe list,
++ *   depends on unproven clock/power setup. Left out; CPUs have
++ *   no performance-domains property here.
++ */
++
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
++/ {
++	compatible = "mediatek,mt6789";
++	interrupt-parent = <&gic>;
++	#address-cells = <2>;
++	#size-cells = <2>;
++
++	/* Safe: 6x A55 + 2x A76, MPIDR regs are architectural. */
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x000>;
++			enable-method = "psci";
++		};
++
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x100>;
++			enable-method = "psci";
++		};
++
++		cpu2: cpu@200 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x200>;
++			enable-method = "psci";
++		};
++
++		cpu3: cpu@300 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x300>;
++			enable-method = "psci";
++		};
++
++		cpu4: cpu@400 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x400>;
++			enable-method = "psci";
++		};
++
++		cpu5: cpu@500 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x500>;
++			enable-method = "psci";
++		};
++
++		cpu6: cpu@600 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a76";
++			reg = <0x600>;
++			enable-method = "psci";
++		};
++
++		cpu7: cpu@700 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a76";
++			reg = <0x700>;
++			enable-method = "psci";
++		};
++
++		cpu-map {
++			cluster0 {
++				core0 { cpu = <&cpu0>; };
++				core1 { cpu = <&cpu1>; };
++				core2 { cpu = <&cpu2>; };
++				core3 { cpu = <&cpu3>; };
++				core4 { cpu = <&cpu4>; };
++				core5 { cpu = <&cpu5>; };
++			};
++
++			cluster1 {
++				core0 { cpu = <&cpu6>; };
++				core1 { cpu = <&cpu7>; };
++			};
++		};
++	};
++
++	/* Safe: generic PSCI 1.0, upstream binding, no SoC values. */
++	psci {
++		compatible = "arm,psci-1.0", "arm,psci-0.2";
++		method = "smc";
++	};
++
++	/* Safe: generic ARMv8 timer. 13 MHz is the counter rate the
++	 * original patch records as verified from LK, 2026-11-11. */
++	timer {
++		compatible = "arm,armv8-timer";
++		interrupt-parent = <&gic>;
++		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>;
++		clock-frequency = <13000000>;
++	};
++
++	/* Safe: fixed clocks, no driver, standard values. */
++	clk13m: fixed-factor-clock-13m {
++		compatible = "fixed-factor-clock";
++		#clock-cells = <0>;
++		clocks = <&clk26m>;
++		clock-div = <2>;
++		clock-mult = <1>;
++		clock-output-names = "clk13m";
++	};
++
++	clk26m: oscillator-26m {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <26000000>;
++		clock-output-names = "clk26m";
++	};
++
++	clk32k: oscillator-32k {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++		clock-output-names = "clk32k";
++	};
++
++	ulposc: oscillator-ulposc {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <260000000>;
++		clock-output-names = "ulposc";
++	};
++
++	soc: soc {
++		compatible = "simple-bus";
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		/* Safe: generic GICv3, upstream driver, no SoC values
++		 * beyond reg addresses copied from stock. */
++		gic: interrupt-controller@c000000 {
++			compatible = "arm,gic-v3";
++			#interrupt-cells = <3>;
++			#address-cells = <2>;
++			#size-cells = <2>;
++			interrupt-controller;
++			reg = <0x00 0x0c000000 0x00 0x00040000>, /* GICD */
++			      <0x00 0x0c040000 0x00 0x00200000>; /* GICR */
++			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_HIGH)>;
++		};
++
++		/* Safe: MMSYS syscon. Binding (mediatek,mt6789-mmsys)
++		 * and driver (mtk-mmsys.c) are both in the clean tree,
++		 * and this node references no clock/reset header. */
++		mmsys: syscon@14000000 {
++			compatible = "mediatek,mt6789-mmsys", "syscon";
++			reg = <0x00 0x14000000 0x00 0x1000>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++		};
++
++		/* Safe: watchdog. Binding (mediatek,mt6789-wdt) is in
++		 * the clean tree, driver is upstream mtk-wdt, and this
++		 * node needs only compatible + reg. The reboot-mode
++		 * subnode from the original patch is LEFT OUT: it uses
++		 * Android-flavoured modes (charger, recovery, kpoc,
++		 * meta, rpmbpk, ...) that are not proven on mainline. */
++		watchdog: watchdog@10007000 {
++			compatible = "mediatek,mt6789-wdt", "mediatek,mt6589-wdt",
++				     "syscon", "simple-mfd";
++			reg = <0x00 0x10007000 0x00 0x100>;
++			#reset-cells = <1>;
++		};
++
++		/* Safe: efuse. Binding (mediatek,mt6789-efuse) is in
++		 * the clean tree, driver is the upstream generic
++		 * mediatek efuse driver, and this node needs only
++		 * compatible + reg. The lvts-calib cell is kept so
++		 * the lvts node can consume it when lvts lands; it
++		 * has no consumer in this split. socinfo-data cells
++		 * are consumed by the socinfo driver already in the
++		 * clean tree. */
++		efuse: efuse@11c10000 {
++			compatible = "mediatek,mt6789-efuse", "mediatek,efuse";
++			reg = <0x00 0x11c10000 0x00 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			socinfo-data1@4c {
++				reg = <0x4c 0x4>;
++			};
++
++			socinfo-data2@50 {
++				reg = <0x50 0x4>;
++			};
++
++			lvts_e_data: lvts-calib@1a4 {
++				reg = <0x1a4 0x34>;
++			};
++		};
++	};
++};
+-- 
+2.43.0
+

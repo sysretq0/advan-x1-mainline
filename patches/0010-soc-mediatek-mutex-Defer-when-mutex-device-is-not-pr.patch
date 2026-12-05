@@ -1,7 +1,7 @@
 From 2c59ec7ec2d5f01f8e2482fa5908a11e45272c9d Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 09:30:00 +0000
-Subject: [PATCH 10/41] soc: mediatek: mutex: Defer when mutex device is not
+Subject: [PATCH 010/120] soc: mediatek: mutex: Defer when mutex device is not
  probed yet
 
 mtk_mutex_get() dereferences dev_get_drvdata(dev) without checking if
@@ -32,3 +32,6 @@ index 6d4e475cb..fb64312db 100644
  	for (i = 0; i < MTK_MUTEX_MAX_HANDLES; i++)
  		if (!mtx->mutex[i].claimed) {
  			mtx->mutex[i].claimed = true;
+-- 
+2.43.0
+

@@ -1,7 +1,8 @@
 From ff9f0a50052b1f776b7a6f8f5c3efba687d9969b Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:31 +0000
-Subject: [PATCH 34/41] power: supply: bq25890: Add Southchip SC89601A support
+Subject: [PATCH 034/120] power: supply: bq25890: Add Southchip SC89601A
+ support
 
 The Southchip SC89601A switching battery charger shares the TI BQ25890
 register map (0x00..0x14) and reports part number ID 4 in REG14[5:3].
@@ -128,3 +129,6 @@ index 6af181190..88c91cf29 100644
  	{ },
  };
  MODULE_DEVICE_TABLE(of, bq25890_of_match);
+-- 
+2.43.0
+

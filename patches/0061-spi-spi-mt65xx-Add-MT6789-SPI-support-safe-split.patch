@@ -1,0 +1,80 @@
+From f305e0906051acf8eaf2309d18818c9f2a16fba5 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:25:50 +0000
+Subject: [PATCH 061/120] spi: spi-mt65xx: Add MT6789 SPI support (safe split)
+
+Split from 04-peripherals/0002 on main of advan-x1-mainline. Taken in
+full: mt6789_compat descriptor (need_pad_sel, must_rx, must_tx,
+enhance_timing, dma_ext) and the mediatek,mt6789-spi of_match entry,
+plus the must_rx flag handling.
+
+Judgment call, recorded: the must_tx line changes 'host->flags ='
+to 'host->flags |=' in the shared probe function, but host->flags
+is assigned nowhere else in probe (fresh spi_alloc_host, flags start
+0) and must_rx is set only by mt6789_compat, so the change is
+behavior-identical for every other SoC.
+---
+ drivers/spi/spi-mt65xx.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-mt65xx.c b/drivers/spi/spi-mt65xx.c
+index 8b4deef91..5c3ca2be2 100644
+--- a/drivers/spi/spi-mt65xx.c
++++ b/drivers/spi/spi-mt65xx.c
+@@ -115,6 +115,7 @@
+ /**
+  * struct mtk_spi_compatible - device data structure
+  * @need_pad_sel:	Enable pad (pins) selection in SPI controller
++ * @must_rx:		Must explicitly provide dummy RX buffer for TX only transfer
+  * @must_tx:		Must explicitly send dummy TX bytes to do RX only transfer
+  * @enhance_timing:	Enable adjusting cfg register to enhance time accuracy
+  * @dma_ext:		DMA address extension supported
+@@ -123,6 +124,7 @@
+  */
+ struct mtk_spi_compatible {
+ 	bool need_pad_sel;
++	bool must_rx;
+ 	bool must_tx;
+ 	bool enhance_timing;
+ 	bool dma_ext;
+@@ -196,6 +198,14 @@ static const struct mtk_spi_compatible mt6765_compat = {
+ 	.dma_ext = true,
+ };
+ 
++static const struct mtk_spi_compatible mt6789_compat = {
++	.need_pad_sel = true,
++	.must_rx = true,
++	.must_tx = true,
++	.enhance_timing = true,
++	.dma_ext = true,
++};
++
+ static const struct mtk_spi_compatible mt7622_compat = {
+ 	.must_tx = true,
+ 	.enhance_timing = true,
+@@ -253,6 +263,9 @@ static const struct of_device_id mtk_spi_of_match[] = {
+ 	{ .compatible = "mediatek,mt6765-spi",
+ 		.data = (void *)&mt6765_compat,
+ 	},
++	{ .compatible = "mediatek,mt6789-spi",
++		.data = (void *)&mt6789_compat,
++	},
+ 	{ .compatible = "mediatek,mt6991-spi",
+ 		.data = (void *)&mt6991_compat,
+ 	},
+@@ -1201,8 +1214,11 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 	if (mdata->dev_comp->enhance_timing)
+ 		host->mode_bits |= SPI_CS_HIGH;
+ 
++	if (mdata->dev_comp->must_rx)
++		host->flags |= SPI_CONTROLLER_MUST_RX;
++
+ 	if (mdata->dev_comp->must_tx)
+-		host->flags = SPI_CONTROLLER_MUST_TX;
++		host->flags |= SPI_CONTROLLER_MUST_TX;
+ 	if (mdata->dev_comp->ipm_design)
+ 		host->mode_bits |= SPI_LOOP | SPI_RX_DUAL | SPI_TX_DUAL |
+ 				   SPI_RX_QUAD | SPI_TX_QUAD;
+-- 
+2.43.0
+

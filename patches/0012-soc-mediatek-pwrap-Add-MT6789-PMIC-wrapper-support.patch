@@ -1,7 +1,7 @@
 From f0bbc51d3aaff86345a6ccbb5b2b02e167132a47 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:32 +0000
-Subject: [PATCH 12/41] soc: mediatek: pwrap: Add MT6789 PMIC wrapper support
+Subject: [PATCH 012/120] soc: mediatek: pwrap: Add MT6789 PMIC wrapper support
 
 Add MT6789 PMIC wrapper register map and platform data to
 mtk-pmic-wrap for communicating with the MT6366/MT6358 PMIC.
@@ -79,3 +79,6 @@ index 90677187c..10c16a9e0 100644
  	{ .compatible = "mediatek,mt6795-pwrap", .data = &pwrap_mt6795 },
  	{ .compatible = "mediatek,mt6797-pwrap", .data = &pwrap_mt6797 },
  	{ .compatible = "mediatek,mt6873-pwrap", .data = &pwrap_mt6873 },
+-- 
+2.43.0
+

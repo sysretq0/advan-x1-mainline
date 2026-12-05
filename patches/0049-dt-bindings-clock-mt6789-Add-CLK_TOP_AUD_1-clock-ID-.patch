@@ -1,0 +1,33 @@
+From 4764b4f8ffbff6db484b17a08c5d298f8f25e8de Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:21:18 +0000
+Subject: [PATCH 049/120] dt-bindings: clock: mt6789: Add CLK_TOP_AUD_1 clock
+ ID (safe split)
+
+Split from 01-clk/0006 on main of advan-x1-mainline. Taken in full:
+one header ID, appended at the end of the TOPCKGEN block so existing
+IDs are unchanged. The audsys consumer (04-peripherals/0021) is not in
+this tree yet; the ID alone is harmless.
+
+Left out: nothing.
+---
+ include/dt-bindings/clock/mt6789-clk.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/include/dt-bindings/clock/mt6789-clk.h b/include/dt-bindings/clock/mt6789-clk.h
+index d92900e5b..cb82bd042 100644
+--- a/include/dt-bindings/clock/mt6789-clk.h
++++ b/include/dt-bindings/clock/mt6789-clk.h
+@@ -178,7 +178,8 @@
+ #define CLK_TOP_DSI_OCC					166
+ #define CLK_TOP_I2C_PSEUDO				167
+ #define CLK_TOP_APDMA					168
+-#define CLK_TOP_NR_CLK					169
++#define CLK_TOP_AUD_1					169
++#define CLK_TOP_NR_CLK					170
+ 
+ /* INFRACFG_AO */
+ 
+-- 
+2.43.0
+

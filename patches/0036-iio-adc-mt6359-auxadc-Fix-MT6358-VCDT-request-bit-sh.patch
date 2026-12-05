@@ -1,7 +1,7 @@
 From 9dc8c61a4494ec8979e51a00a8d2f43c2081c5b3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:21:23 +0700
-Subject: [PATCH 36/41] iio: adc: mt6359-auxadc: Fix MT6358 VCDT request bit
+Subject: [PATCH 036/120] iio: adc: mt6359-auxadc: Fix MT6358 VCDT request bit
  shift
 
 In mt6358_auxadc_ch_desc[], the VCDT channel (ADC channel 2) specifies
@@ -30,3 +30,6 @@ index 88b0e2630..05f2d340e 100644
  	MTK_PMIC_ADC_CHAN(BAT_TEMP, PMIC_AUXADC_RQST0, 3, PMIC_AUXADC_IMP0, 8, 8, 2, 1),
  	MTK_PMIC_ADC_CHAN(CHIP_TEMP, PMIC_AUXADC_RQST0, 4, PMIC_AUXADC_IMP0, 8, 8, 1, 1),
  	MTK_PMIC_ADC_CHAN(ACCDET, PMIC_AUXADC_RQST0, 5, PMIC_AUXADC_IMP0, 8, 8, 1, 1),
+-- 
+2.43.0
+

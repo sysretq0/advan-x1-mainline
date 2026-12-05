@@ -1,8 +1,8 @@
 From f64b850d2514fa402aa5b3438d14956e795fb05d Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 14:12:00 +0700
-Subject: [PATCH 30/41] dt-bindings: media: Add MediaTek MT6789 stateless video
- decoder
+Subject: [PATCH 030/120] dt-bindings: media: Add MediaTek MT6789 stateless
+ video decoder
 
 Document the MediaTek MT6789 (Helio G99) single-core hardware video
 decoder (VDEC) block programmed via direct CPU MMIO without auxiliary
@@ -120,3 +120,6 @@ index 000000000..a9a4676c8
 +                 <&disp_iommu M4U_PORT_L4_VDEC_VLD2_EXT>,
 +                 <&disp_iommu M4U_PORT_L4_VDEC_AVC_MV_EXT>;
 +    };
+-- 
+2.43.0
+

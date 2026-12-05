@@ -1,7 +1,7 @@
 From be3a8f2f4290a59cb334ff2850fd04e4091bc78f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:43 +0000
-Subject: [PATCH 21/41] dt-bindings: thermal: mediatek: lvts: Add MT6789
+Subject: [PATCH 021/120] dt-bindings: thermal: mediatek: lvts: Add MT6789
  support
 
 Document the mediatek,mt6789-lvts compatible string and add MT6789
@@ -56,3 +56,6 @@ index 350f98178..ff24d679e 100644
 +#define MT6789_MD		12
 +
  #endif /* __MEDIATEK_LVTS_DT_H */
+-- 
+2.43.0
+

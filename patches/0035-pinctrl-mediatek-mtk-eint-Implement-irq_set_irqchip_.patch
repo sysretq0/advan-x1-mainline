@@ -1,7 +1,7 @@
 From 59bf04bb9e410f972548ee3d3d9b055283cca15a Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 23:31:43 +0700
-Subject: [PATCH 35/41] pinctrl: mediatek: mtk-eint: Implement
+Subject: [PATCH 035/120] pinctrl: mediatek: mtk-eint: Implement
  irq_set_irqchip_state
 
 Drivers with edge-triggered interrupts on MediaTek EINT pins (such as
@@ -57,3 +57,6 @@ index 389ceaffc..ae054d807 100644
  	.irq_request_resources = mtk_eint_irq_request_resources,
  	.irq_release_resources = mtk_eint_irq_release_resources,
  };
+-- 
+2.43.0
+

@@ -1,0 +1,47 @@
+From 71b7202ac535a68809a051a8d310209b4b969ab5 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:28:41 +0000
+Subject: [PATCH 092/120] Input: chipone-icnl9922c: Clear pending IRQ on panel
+ resume (safe split)
+
+Split from 04-peripherals/0050 on main of advan-x1-mainline. Taken in
+full: IRQ_DISABLE_UNLAZY on the EINT IRQ and clearing the pending
+chip state before re-enabling the IRQ after SRAM firmware upload,
+icnl9922c-only.
+
+Left out: nothing.
+---
+ drivers/input/touchscreen/chipone_icnl9922c.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/input/touchscreen/chipone_icnl9922c.c b/drivers/input/touchscreen/chipone_icnl9922c.c
+index d960b66bd..ae9a508be 100644
+--- a/drivers/input/touchscreen/chipone_icnl9922c.c
++++ b/drivers/input/touchscreen/chipone_icnl9922c.c
+@@ -14,6 +14,7 @@
+ #include <linux/input/mt.h>
+ #include <linux/input/touchscreen.h>
+ #include <linux/interrupt.h>
++#include <linux/irq.h>
+ #include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -518,6 +519,7 @@ static int icnl9922c_ensure_input(struct icnl9922c_ts *ts, u16 fwid, u16 fwver,
+ 		return ret;
+ 	}
+ 
++	irq_set_status_flags(ts->spi->irq, IRQ_DISABLE_UNLAZY);
+ 	ret = devm_request_threaded_irq(dev, ts->spi->irq, NULL,
+ 					icnl9922c_irq_handler,
+ 					IRQF_ONESHOT | IRQF_NO_AUTOEN,
+@@ -711,6 +713,7 @@ static void icnl9922c_fw_work(struct work_struct *work)
+ 
+ 	mutex_lock(&ts->lock);
+ 	if (ts->running && !ts->irq_enabled) {
++		irq_set_irqchip_state(ts->spi->irq, IRQCHIP_STATE_PENDING, false);
+ 		enable_irq(ts->spi->irq);
+ 		ts->irq_enabled = true;
+ 	}
+-- 
+2.43.0
+

@@ -1,0 +1,57 @@
+From 4ece9d3ea044e0a129f757d9e96711485c853e5d Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:29:31 +0000
+Subject: [PATCH 094/120] net: wwan: mtk_ccci: Quietly drain unsolicited IPC,
+ IMSA, and WOA RX channels (safe split)
+
+Split from 04-peripherals/0055 on main of advan-x1-mainline. Taken in
+full: drain IPC (34), IPC_UART (38), IMSA_DL (57), and WOA (171)
+channels at debug level, MT6789-only.
+
+Left out: nothing.
+---
+ drivers/net/wwan/mtk_ccci/mtk_ccci.h      | 4 ++++
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c | 8 ++++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
+index aa5707295..9b601e9bc 100644
+--- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
++++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
+@@ -109,9 +109,13 @@
+ #define CCCI_CH_FS_TX			15
+ #define CCCI_CH_RPC_RX			32
+ #define CCCI_CH_RPC_TX			33
++#define CCCI_CH_IPC_RX			34
++#define CCCI_CH_IPC_UART_RX		38
++#define CCCI_CH_IMSA_DL			57
+ #define CCCI_CH_STATUS_RX		67
+ #define CCCI_CH_STATUS_TX		68
+ #define CCCI_CH_IMSM_RX			169
++#define CCCI_CH_WOA_RX			171
+ 
+ /* Control channel message IDs */
+ #define CCCI_MD_INIT_START_BOOT		0x0
+diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
+index 8ad116b00..2b7cf4444 100644
+--- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
++++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
+@@ -885,9 +885,13 @@ static void mtk_ccci_drain_queue(struct mtk_ccci_dev *ccci, u32 q)
+ 		case CCCI_CH_UART2_RX:
+ 			mtk_ccci_at_rx(ccci, ccci->rx_buf, ret);
+ 			break;
++		case CCCI_CH_IPC_RX:
++		case CCCI_CH_IPC_UART_RX:
++		case CCCI_CH_IMSA_DL:
+ 		case CCCI_CH_IMSM_RX:
+-			dev_dbg(ccci->dev, "CCIF Q%u IMSM RX len=%d\n",
+-				q, ret);
++		case CCCI_CH_WOA_RX:
++			dev_dbg(ccci->dev, "CCIF Q%u ch=%u RX len=%d\n",
++				q, hdr.channel, ret);
+ 			break;
+ 		default:
+ 			if (__ratelimit(&ccci->unhandled_rs)) {
+-- 
+2.43.0
+

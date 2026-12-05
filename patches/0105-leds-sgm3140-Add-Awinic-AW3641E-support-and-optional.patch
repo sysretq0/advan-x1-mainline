@@ -1,0 +1,150 @@
+From df45b26e3fa8fc3a312060b3c99ab93b847361b1 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:31:17 +0000
+Subject: [PATCH 105/120] leds: sgm3140: Add Awinic AW3641E support and
+ optional vin-supply (safe split)
+
+Split from 04-peripherals/0071 on main of advan-x1-mainline. Taken in
+full: awinic,aw3641e compatible in binding and driver, and vin-supply
+via devm_regulator_get_optional() with NULL guards.
+
+Judgment call, recorded: the vin-supply change touches the shared
+sgm3140 driver, but it is strictly a relaxation - boards with
+vin-supply take the identical enable/disable paths, and boards
+without it previously failed probe outright, so no working behavior
+is changed.
+---
+ .../bindings/leds/leds-sgm3140.yaml           |  1 +
+ drivers/leds/flash/leds-sgm3140.c             | 59 +++++++++++--------
+ 2 files changed, 37 insertions(+), 23 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
+index 37d2a9378..52aff5973 100644
+--- a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
+@@ -19,6 +19,7 @@ description: |
+ properties:
+   compatible:
+     enum:
++      - awinic,aw3641e
+       - ocs,ocp8110
+       - richtek,rt5033-led
+       - sgmicro,sgm3140
+diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/leds-sgm3140.c
+index 107d02c31..fe0f5d5f4 100644
+--- a/drivers/leds/flash/leds-sgm3140.c
++++ b/drivers/leds/flash/leds-sgm3140.c
+@@ -44,11 +44,13 @@ static int sgm3140_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ 		return 0;
+ 
+ 	if (state) {
+-		ret = regulator_enable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(fled_cdev->led_cdev.dev,
+-				"failed to enable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_enable(priv->vin_regulator);
++			if (ret) {
++				dev_err(fled_cdev->led_cdev.dev,
++					"failed to enable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 1);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 1);
+@@ -58,11 +60,13 @@ static int sgm3140_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ 		timer_delete_sync(&priv->powerdown_timer);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+-		ret = regulator_disable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(fled_cdev->led_cdev.dev,
+-				"failed to disable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_disable(priv->vin_regulator);
++			if (ret) {
++				dev_err(fled_cdev->led_cdev.dev,
++					"failed to disable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 	}
+ 
+@@ -108,11 +112,13 @@ static int sgm3140_brightness_set(struct led_classdev *led_cdev,
+ 		return 0;
+ 
+ 	if (enable) {
+-		ret = regulator_enable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(led_cdev->dev,
+-				"failed to enable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_enable(priv->vin_regulator);
++			if (ret) {
++				dev_err(led_cdev->dev,
++					"failed to enable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 1);
+@@ -120,11 +126,13 @@ static int sgm3140_brightness_set(struct led_classdev *led_cdev,
+ 		timer_delete_sync(&priv->powerdown_timer);
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 0);
+-		ret = regulator_disable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(led_cdev->dev,
+-				"failed to disable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_disable(priv->vin_regulator);
++			if (ret) {
++				dev_err(led_cdev->dev,
++					"failed to disable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 	}
+ 
+@@ -139,7 +147,8 @@ static void sgm3140_powerdown_timer(struct timer_list *t)
+ 
+ 	gpiod_set_value(priv->enable_gpio, 0);
+ 	gpiod_set_value(priv->flash_gpio, 0);
+-	regulator_disable(priv->vin_regulator);
++	if (priv->vin_regulator)
++		regulator_disable(priv->vin_regulator);
+ 
+ 	priv->enabled = false;
+ }
+@@ -208,11 +217,14 @@ static int sgm3140_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to request enable gpio\n");
+ 
+-	priv->vin_regulator = devm_regulator_get(&pdev->dev, "vin");
++	priv->vin_regulator = devm_regulator_get_optional(&pdev->dev, "vin");
+ 	ret = PTR_ERR_OR_ZERO(priv->vin_regulator);
+-	if (ret)
++	if (ret == -ENODEV) {
++		priv->vin_regulator = NULL;
++	} else if (ret) {
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to request regulator\n");
++	}
+ 
+ 	child_node = device_get_next_child_node(&pdev->dev, NULL);
+ 	if (!child_node) {
+@@ -290,6 +302,7 @@ static void sgm3140_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id sgm3140_dt_match[] = {
++	{ .compatible = "awinic,aw3641e" },
+ 	{ .compatible = "ocs,ocp8110" },
+ 	{ .compatible = "richtek,rt5033-led" },
+ 	{ .compatible = "sgmicro,sgm3140" },
+-- 
+2.43.0
+

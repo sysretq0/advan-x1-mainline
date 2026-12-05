@@ -1,7 +1,7 @@
 From e9978ecaf19e4ea9d3d5f5df659a919363d08f11 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 18:20:00 +0000
-Subject: [PATCH 11/41] iommu/mediatek: Restore IOMMU registers even when
+Subject: [PATCH 011/120] iommu/mediatek: Restore IOMMU registers even when
  wr_len_ctrl is zero
 
 mtk_iommu_runtime_resume() currently uses `if (!reg->wr_len_ctrl)` to
@@ -67,3 +67,6 @@ index e3d471701..4330fdfbd 100644
  		return 0;
  
  	base = data->bank[i].base;
+-- 
+2.43.0
+

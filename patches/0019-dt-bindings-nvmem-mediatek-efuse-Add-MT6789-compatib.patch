@@ -1,7 +1,7 @@
 From 5a39d4f67b0a7bc5f1bba3d2ca0e9e646e231f4f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:41 +0000
-Subject: [PATCH 19/41] dt-bindings: nvmem: mediatek: efuse: Add MT6789
+Subject: [PATCH 019/120] dt-bindings: nvmem: mediatek: efuse: Add MT6789
  compatible
 
 Document the mediatek,mt6789-efuse compatible string in
@@ -24,3 +24,6 @@ index f9323b3ec..5f24fa4cb 100644
                - mediatek,mt7622-efuse
                - mediatek,mt7623-efuse
                - mediatek,mt7981-efuse
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From 403e2211de6b057f181d1b8bbcba622c4ac2b304 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:33 +0000
-Subject: [PATCH 09/41] soc: mediatek: regulator-coupler: Add MT6789 support
+Subject: [PATCH 009/120] soc: mediatek: regulator-coupler: Add MT6789 support
 
 Add mediatek,mt6789 to the MediaTek voltage regulator coupler match
 list so coupled GPU/SRAM rails track voltage constraints properly.
@@ -25,3 +25,6 @@ index 1109e3d9a..7dee80baf 100644
  	    !of_machine_is_compatible("mediatek,mt8186") &&
  	    !of_machine_is_compatible("mediatek,mt8188") &&
  	    !of_machine_is_compatible("mediatek,mt8189") &&
+-- 
+2.43.0
+

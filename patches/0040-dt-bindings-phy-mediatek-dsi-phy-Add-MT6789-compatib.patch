@@ -1,7 +1,7 @@
 From 49aa081fcd4926ec55e9fd4b3d02acce366f3282 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:53 +0000
-Subject: [PATCH 40/41] dt-bindings: phy: mediatek: dsi-phy: Add MT6789
+Subject: [PATCH 040/120] dt-bindings: phy: mediatek: dsi-phy: Add MT6789
  compatible
 
 Document the mediatek,mt6789-mipi-tx compatible string in
@@ -24,3 +24,6 @@ index 9df1dbe12..134a30123 100644
                - mediatek,mt6893-mipi-tx
                - mediatek,mt8188-mipi-tx
                - mediatek,mt8195-mipi-tx
+-- 
+2.43.0
+

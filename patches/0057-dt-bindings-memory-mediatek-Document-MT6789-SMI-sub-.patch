@@ -1,0 +1,89 @@
+From b9ce403f3c2f76e6b4cbfd3671df8e79746d1939 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:24:30 +0000
+Subject: [PATCH 057/120] dt-bindings: memory: mediatek: Document MT6789 SMI
+ sub-common and LARB GALS clock (safe split)
+
+Split from 03-soc-power/0018 on main of advan-x1-mainline. Taken in
+full, binding-only: mediatek,mt6789-smi-sub-common compatible,
+mediatek,smi widened to a phandle-array of up to 2 (so MT6789
+smi-common can reference its two 2x1 sub-commons), sub-common added
+to the GALS-clock list, and mediatek,mt6789-smi-larb added to the
+optional GALS clock list in smi-larb.yaml.
+
+Note: widening mediatek,smi from phandle to phandle-array is a
+schema relaxation that also applies to other SoCs' sub-common
+nodes, but it only permits a second phandle; it does not change
+validation of any existing single-phandle DT. The mediatek,smi
+allowance for a GEN2 common is limited to mt6789-smi-common.
+---
+ .../mediatek,smi-common.yaml                  | 19 +++++++++++++++----
+ .../memory-controllers/mediatek,smi-larb.yaml |  1 +
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
+index 83c432268..05dced104 100644
+--- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
++++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
+@@ -48,6 +48,7 @@ properties:
+           - mediatek,mt2712-smi-common
+           - mediatek,mt6779-smi-common
+           - mediatek,mt6789-smi-common
++          - mediatek,mt6789-smi-sub-common
+           - mediatek,mt6795-smi-common
+           - mediatek,mt6893-smi-common
+           - mediatek,mt8167-smi-common
+@@ -93,8 +94,10 @@ properties:
+     maxItems: 4
+ 
+   mediatek,smi:
+-    $ref: /schemas/types.yaml#/definitions/phandle
+-    description: a phandle to the smi-common node above. Only for sub-common.
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    minItems: 1
++    maxItems: 2
++    description: phandle(s) to the upstream smi-common or smi-sub-common node(s).
+ 
+ required:
+   - compatible
+@@ -141,8 +144,15 @@ allOf:
+             - const: smi
+             - const: gals0
+     else:
+-      properties:
+-        mediatek,smi: false
++      if:
++        not:
++          properties:
++            compatible:
++              contains:
++                const: mediatek,mt6789-smi-common
++      then:
++        properties:
++          mediatek,smi: false
+ 
+   - if:  # for gen2 HW that have gals
+       properties:
+@@ -150,6 +160,7 @@ allOf:
+           enum:
+             - mediatek,mt6779-smi-common
+             - mediatek,mt6789-smi-common
++            - mediatek,mt6789-smi-sub-common
+             - mediatek,mt8183-smi-common
+             - mediatek,mt8186-smi-common
+             - mediatek,mt8192-smi-common
+diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+index f20de26e4..f973cfa31 100644
+--- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
++++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+@@ -84,6 +84,7 @@ allOf:
+       properties:
+         compatible:
+           enum:
++            - mediatek,mt6789-smi-larb
+             - mediatek,mt8183-smi-larb
+             - mediatek,mt8186-smi-larb
+             - mediatek,mt8188-smi-larb
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From c9d4acfb5c4a39a2835f3ac0607b76621757276c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:10:00 +0700
-Subject: [PATCH 29/41] dt-bindings: media: Add MediaTek MT6789 JPEG encoder
+Subject: [PATCH 029/120] dt-bindings: media: Add MediaTek MT6789 JPEG encoder
  compatible
 
 Add the mediatek,mt6789-jpgenc compatible string (falling back to
@@ -25,3 +25,6 @@ index 1f636bc25..a6eca37af 100644
                - mediatek,mt8183-jpgenc
                - mediatek,mt8186-jpgenc
                - mediatek,mt8188-jpgenc
+-- 
+2.43.0
+
