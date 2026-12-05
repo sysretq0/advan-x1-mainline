@@ -1,0 +1,130 @@
+From ff9f0a50052b1f776b7a6f8f5c3efba687d9969b Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Mon, 23 Nov 2026 12:19:31 +0000
+Subject: [PATCH 34/41] power: supply: bq25890: Add Southchip SC89601A support
+
+The Southchip SC89601A switching battery charger shares the TI BQ25890
+register map (0x00..0x14) and reports part number ID 4 in REG14[5:3].
+Recognize SC89601A_ID and add its OF and I2C match entries.
+
+On boards where the SC89601A shares the USB D+/D- lines in parallel with
+the SoC USB2 PHY without a hardware disconnect switch, issuing REG_RST
+resets REG02 to its power-on defaults (AUTO_DPDM_EN=1, HVDCP_EN=1,
+MAXC_EN=1, ICO_EN=1) and initiates BC1.2/HVDCP detection on the live
+D+/D- lines, blocking USB gadget enumeration. Skip the destructive
+chip reset and explicitly clear ICO/HVDCP/MaxCharge/DPDM detection bits
+in REG02 during initialization for SC89601A.
+
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/power/supply/bq25890_charger.c | 36 ++++++++++++++++++++++++--
+ 1 file changed, 34 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 6af181190..88c91cf29 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -21,11 +21,13 @@
+ #include <linux/of.h>
+ 
+ #define BQ25890_MANUFACTURER		"Texas Instruments"
++#define SC89601A_MANUFACTURER		"Southchip"
+ #define BQ25890_IRQ_PIN			"bq25890_irq"
+ 
+ #define BQ25890_ID			3
+ #define BQ25895_ID			7
+ #define BQ25896_ID			0
++#define SC89601A_ID			4
+ 
+ #define PUMP_EXPRESS_START_DELAY	(5 * HZ)
+ #define PUMP_EXPRESS_MAX_TRIES		6
+@@ -36,6 +38,7 @@ enum bq25890_chip_version {
+ 	BQ25892,
+ 	BQ25895,
+ 	BQ25896,
++	SC89601A,
+ };
+ 
+ static const char *const bq25890_chip_name[] = {
+@@ -43,6 +46,7 @@ static const char *const bq25890_chip_name[] = {
+ 	"BQ25892",
+ 	"BQ25895",
+ 	"BQ25896",
++	"SC89601A",
+ };
+ 
+ enum bq25890_fields {
+@@ -525,7 +529,8 @@ static int bq25890_power_supply_get_property(struct power_supply *psy,
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+-		val->strval = BQ25890_MANUFACTURER;
++		val->strval = bq->chip_version == SC89601A ?
++			      SC89601A_MANUFACTURER : BQ25890_MANUFACTURER;
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_MODEL_NAME:
+@@ -965,6 +970,25 @@ static int bq25890_hw_init(struct bq25890_device *bq)
+ 		return ret;
+ 	}
+ 
++	if (bq->chip_version == SC89601A) {
++		/*
++		 * Keep shared USB D+/D- lines clear of charger-initiated
++		 * BC1.2/HVDCP detection so the SoC USB2 PHY can enumerate.
++		 */
++		static const enum bq25890_fields sc89601a_dpdm_fields[] = {
++			F_ICO_EN, F_HVDCP_EN, F_MAXC_EN, F_FORCE_DPM,
++			F_AUTO_DPDM_EN,
++		};
++		int i;
++
++		for (i = 0; i < ARRAY_SIZE(sc89601a_dpdm_fields); i++) {
++			ret = bq25890_field_write(bq, sc89601a_dpdm_fields[i],
++						  0);
++			if (ret < 0)
++				return ret;
++		}
++	}
++
+ 	/* initialize currents/voltages and other parameters */
+ 	ret = bq25890_rw_init_data(bq);
+ 	if (ret)
+@@ -1318,6 +1342,10 @@ static int bq25890_get_chip_version(struct bq25890_device *bq)
+ 		bq->chip_version = BQ25895;
+ 		break;
+ 
++	case SC89601A_ID:
++		bq->chip_version = SC89601A;
++		break;
++
+ 	default:
+ 		dev_err(bq->dev, "Unknown chip ID %d\n", id);
+ 		return -ENODEV;
+@@ -1430,7 +1458,9 @@ static int bq25890_fw_probe(struct bq25890_device *bq)
+ 		bq->iinlim_percentage = 100;
+ 	}
+ 
+-	bq->skip_reset = device_property_read_bool(bq->dev, "linux,skip-reset");
++	bq->skip_reset =
++		device_property_read_bool(bq->dev, "linux,skip-reset") ||
++		bq->chip_version == SC89601A;
+ 	bq->read_back_init_data = device_property_read_bool(bq->dev,
+ 						"linux,read-back-settings");
+ 	if (bq->read_back_init_data)
+@@ -1633,6 +1663,7 @@ static const struct i2c_device_id bq25890_i2c_ids[] = {
+ 	{ .name = "bq25892" },
+ 	{ .name = "bq25895" },
+ 	{ .name = "bq25896" },
++	{ .name = "sc89601a" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, bq25890_i2c_ids);
+@@ -1642,6 +1673,7 @@ static const struct of_device_id bq25890_of_match[] __maybe_unused = {
+ 	{ .compatible = "ti,bq25892", },
+ 	{ .compatible = "ti,bq25895", },
+ 	{ .compatible = "ti,bq25896", },
++	{ .compatible = "southchip,sc89601a", },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(of, bq25890_of_match);

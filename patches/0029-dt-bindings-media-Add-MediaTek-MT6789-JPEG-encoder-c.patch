@@ -1,0 +1,27 @@
+From c9d4acfb5c4a39a2835f3ac0607b76621757276c Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sat, 28 Nov 2026 04:10:00 +0700
+Subject: [PATCH 29/41] dt-bindings: media: Add MediaTek MT6789 JPEG encoder
+ compatible
+
+Add the mediatek,mt6789-jpgenc compatible string (falling back to
+mediatek,mtk-jpgenc) for the MediaTek MT6789 hardware JPEG encoder on
+VENCSYS / LARB7.
+
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ .../devicetree/bindings/media/mediatek-jpeg-encoder.yaml         | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/media/mediatek-jpeg-encoder.yaml b/Documentation/devicetree/bindings/media/mediatek-jpeg-encoder.yaml
+index 1f636bc25..a6eca37af 100644
+--- a/Documentation/devicetree/bindings/media/mediatek-jpeg-encoder.yaml
++++ b/Documentation/devicetree/bindings/media/mediatek-jpeg-encoder.yaml
+@@ -20,6 +20,7 @@ properties:
+       - items:
+           - enum:
+               - mediatek,mt2701-jpgenc
++              - mediatek,mt6789-jpgenc
+               - mediatek,mt8183-jpgenc
+               - mediatek,mt8186-jpgenc
+               - mediatek,mt8188-jpgenc
