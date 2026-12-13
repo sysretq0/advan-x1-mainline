@@ -11,7 +11,7 @@ from stock LK via [Loki](https://github.com/sysretq0/loki) EL3+EL2) using a
 SHA-256-verified **U-Boot FIT image** (`advan-x1.itb`) and **`boot.scr`**
 (`bootflow scan -lb`).
 
-- **Pinned upstream baseline:** [`666539eecdf4`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=666539eecdf4db623f5e3c3e55cf9f2dfad24aa4) (Linux v7.4-rc3/rc4)
+- **Pinned upstream baseline:** [`09a36f3815fa`](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=09a36f3815fa2b8b490d085bd52abe1817fe9b25) (Linux v7.4-rc6, upstream master 2026-12-12)
 - **Patch queue:** 135 upstream-ready patches across `patches/01-clk`..`07-dts`
 - **Kernel config:** Release-grade Linux/mobile distro baseline (UCLAMP, MGLRU, PSI, Landlock, AppArmor, Yama, Lockdown, hardened allocator/usercopy, BBR, FQ_CODEL/CAKE, full inet nftables/xtables, WireGuard, zram/zswap, compressed firmware, BT LE/RFCOMM/BNEP, USB tethering/WWAN, HID peripherals)
 - **Verification gates:** clean `git apply`, zero DTS drift, 0 `dtc` warnings, 0 `dt-validate` schema errors
