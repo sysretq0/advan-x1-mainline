@@ -22,7 +22,7 @@ K=${K:-$REPO/../linux}
 WORK=${WORK:-$REPO/../linux-worktree}
 OUT=${OUT:-$REPO/build}
 JOBS=${JOBS:-1}
-BASE=${BASE:-666539eecdf4db623f5e3c3e55cf9f2dfad24aa4}
+BASE=${BASE:-09a36f3815fa2b8b490d085bd52abe1817fe9b25}
 BRANCH=port-series
 MODE=${1:-full}
 

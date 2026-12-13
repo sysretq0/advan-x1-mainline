@@ -4,7 +4,7 @@ This document tracks the upstream patch queue layout, completed audit and
 Linux 7.4 modernization work, and the remaining pre-LKML items for the
 Advan X1 (MT6789) mainline Linux port.
 
-- **Pinned upstream baseline:** `666539eecdf4db623f5e3c3e55cf9f2dfad24aa4` (Linux v7.4-rc3/rc4)
+- **Pinned upstream baseline:** `09a36f3815fa2b8b490d085bd52abe1817fe9b25` (Linux v7.4-rc6, upstream master 2026-12-12)
 - **Patch author / Signed-off-by:** `sysretq0 <sysretq0@proton.me>` (standardized across all patches)
 - **Automated gate:** `./scripts/verify_patches.sh` (clean `git apply`, zero DTS drift vs `dts/`, 0 `dtc` warnings, 0 `dt-validate` schema errors)
 

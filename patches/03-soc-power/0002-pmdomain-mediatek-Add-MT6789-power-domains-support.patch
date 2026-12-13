@@ -1,7 +1,7 @@
-From 13bcae6aee347a228453189ac7c8fdc618b8f972 Mon Sep 17 00:00:00 2001
+From 6f366f96e9536e638d07250a639a2227e616be1b Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH 02/11] pmdomain: mediatek: Add MT6789 power domains support
+Subject: [PATCH] pmdomain: mediatek: Add MT6789 power domains support
 
 Add complete MT6789 SCPSYS power domain definitions (MD, CONN, MFG0-MFG3,
 ISP, IPE, VDEC, VENC, DISP, AUDIO, CAM, CAM_RAWA, CAM_RAWB) and explicit
@@ -17,13 +17,13 @@ TOP_AXI_PROT_EN_MD.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 344 ++++++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.c    |  19 +-
- 2 files changed, 357 insertions(+), 6 deletions(-)
+ drivers/pmdomain/mediatek/mtk-pm-domains.c    |  10 +-
+ 2 files changed, 352 insertions(+), 2 deletions(-)
  create mode 100644 drivers/pmdomain/mediatek/mt6789-pm-domains.h
 
 diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 new file mode 100644
-index 000000000..e28c54a46
+index 0000000..d52a10f
 --- /dev/null
 +++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 @@ -0,0 +1,344 @@
@@ -372,7 +372,7 @@ index 000000000..e28c54a46
 +
 +#endif /* __SOC_MEDIATEK_MT6789_PM_DOMAINS_H */
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 5f85db3fc..5b21bc46b 100644
+index 6ec77ed..376ae4b 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
 @@ -19,6 +19,7 @@
@@ -383,28 +383,20 @@ index 5f85db3fc..5b21bc46b 100644
  #include "mt6795-pm-domains.h"
  #include "mt6858-pm-domains.h"
  #include "mt6893-pm-domains.h"
-@@ -1100,12 +1101,14 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
- 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
- 			pd->genpd.name, ret);
+@@ -1094,9 +1095,10 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
+ 	 * never powered on by this driver (nothing can use them before the
+ 	 * provider is added), so their clocks were never enabled. If the
+ 	 * bootloader left one on, running the power-off sequence here would
+-	 * disable clocks that are not enabled.
++	 * disable clocks that are not enabled. MTK_SCPD_ALWAYS_ON domains
++	 * must likewise be left on.
+ 	 */
+-	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_ALWAYS_ON))
+ 		goto put_clocks;
  
--	if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
--		if (scpsys_hwv_domain_is_enable_done(pd))
--			scpsys_hwv_power_off_internal(pd);
--	} else {
--		if (scpsys_domain_is_on(pd) || MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ))
--			scpsys_power_off_internal(pd);
-+	if (!MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_ALWAYS_ON)) {
-+		if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
-+			if (scpsys_hwv_domain_is_enable_done(pd))
-+				scpsys_hwv_power_off_internal(pd);
-+		} else {
-+			if (scpsys_domain_is_on(pd) || MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ))
-+				scpsys_power_off_internal(pd);
-+		}
- 	}
- 
- 	clk_bulk_put(pd->num_clks, pd->clks);
-@@ -1287,6 +1290,10 @@ static const struct of_device_id scpsys_of_match[] = {
+ 	if (powered_on) {
+@@ -1285,6 +1287,10 @@ static const struct of_device_id scpsys_of_match[] = {
  		.compatible = "mediatek,mt6735-power-controller",
  		.data = &mt6735_scpsys_data,
  	},
@@ -416,4 +408,5 @@ index 5f85db3fc..5b21bc46b 100644
  		.compatible = "mediatek,mt6795-power-controller",
  		.data = &mt6795_scpsys_data,
 -- 
-2.55.0
+2.43.0
+
