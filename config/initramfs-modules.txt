@@ -161,6 +161,7 @@ drivers/bluetooth/hci_uart.ko                          CONFIG_BT_HCIUART
 crypto/essiv.ko                                        CONFIG_CRYPTO_ESSIV
 drivers/md/dm-crypt.ko                                 CONFIG_DM_CRYPT
 fs/nfsd/nfsd.ko                                        CONFIG_NFSD
+lib/lz4/lz4hc_compress.ko                              CONFIG_LZ4HC_COMPRESS
 fs/f2fs/f2fs.ko                                        CONFIG_F2FS_FS
 fs/isofs/isofs.ko                                      CONFIG_ISO9660_FS
 fs/udf/udf.ko                                          CONFIG_UDF_FS
