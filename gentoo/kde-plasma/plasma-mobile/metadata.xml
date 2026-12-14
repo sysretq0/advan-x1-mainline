@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>sysretq0@proton.me</email>
+		<name>sysretq0</name>
+	</maintainer>
+	<longdescription>
+		Plasma Mobile shell, containments, quick settings and lockscreen
+		components, built on the in-tree Plasma desktop stack.
+		Version must match installed Plasma.
+	</longdescription>
+</pkgmetadata>
