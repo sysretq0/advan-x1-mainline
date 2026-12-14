@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>sysretq0@proton.me</email>
+		<name>sysretq0</name>
+	</maintainer>
+	<longdescription>
+		Userspace services for the Advan X1 (MediaTek MT6789) mainline
+		kernel: CCCI modem filesystem/RPC/audio daemons, connsys
+		Wi-Fi/Bluetooth init, VoLTE/IMS, ModemManager mtk-ccci plugin,
+		ALSA UCM2 and PipeWire configuration, systemd units.
+	</longdescription>
+	<use>
+		<flag name="audio">ccci_audd voice bridge and PipeWire/WirePlumber configs</flag>
+		<flag name="connsys">mtk-wmt-init Wi-Fi/Bluetooth power-on service</flag>
+		<flag name="ims">mtk-imsd VoLTE/IMS daemon and mtk_volte_rtp</flag>
+		<flag name="modemmanager">ModemManager mtk-ccci plugin, pinned to ModemManager 1.24.2</flag>
+	</use>
+</pkgmetadata>

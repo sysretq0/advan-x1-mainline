@@ -1,0 +1,20 @@
+# Advan X1 (Helio G99, Cortex-A76 + Cortex-A55) make.conf fragment.
+# Merge into /etc/portage/make.conf. Do not replace the whole file blindly.
+
+# -O2 is the tested level. -O3 compiles the advan-x1-support daemons
+# clean too, but they are I/O bound and gain nothing; global -O3 only
+# adds breakage risk in Qt/glib/ModemManager class code.
+COMMON_FLAGS="-O2 -pipe -mcpu=cortex-a76.cortex-a55"
+CFLAGS="${COMMON_FLAGS}"
+CXXFLAGS="${COMMON_FLAGS}"
+FCFLAGS="${COMMON_FLAGS}"
+FFLAGS="${COMMON_FLAGS}"
+
+# Use binary packages for Qt/Plasma. Do not compile the world on-device.
+FEATURES="getbinpkg binpkg-request-signature"
+EMERGE_DEFAULT_OPTS="--jobs=4 --load-average=6 --getbinpkg --usepkg"
+
+# systemd + Plasma desktop profile is selected with eselect, not here:
+#   eselect profile set default/linux/arm64/23.0/desktop/plasma/systemd
+# (use the exact name eselect profile list shows on your stage3)
+USE="systemd udev dbus policykit networkmanager bluetooth wifi pipewire wayland"

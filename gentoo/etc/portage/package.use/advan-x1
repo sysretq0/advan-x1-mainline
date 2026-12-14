@@ -1,0 +1,13 @@
+# Advan X1 on Gentoo, Plasma desktop, systemd.
+# Copy to /etc/portage/package.use/advan-x1
+
+# ModemManager must match the plugin build: systemd + udev, QMI/MBIM/QRTR on.
+net-misc/modemmanager systemd udev qmi mbim qrtr policykit
+net-misc/networkmanager modemmanager wifi
+sys-apps/advan-x1-support audio connsys ims modemmanager
+
+# Plasma desktop, trimmed for a phone. Adjust to taste.
+kde-plasma/plasma-meta -sdk -wacom
+kde-plasma/powerdevil
+media-video/pipewire pipewire-alsa sound-server
+media-video/wireplumber
