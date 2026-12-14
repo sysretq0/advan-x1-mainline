@@ -127,7 +127,18 @@ Sources in `tools/` are not modified.
    systemctl enable ccci-fsd ccci-audd mtk-connsys advan-x1-usb-gadget
    systemctl enable ModemManager mtk-imsd NetworkManager systemd-networkd
    systemctl enable sddm
+   systemctl --global enable pipewire wireplumber pipewire-pulse
    ```
+
+   PipeWire must be built with `pipewire-alsa`. The Gentoo arm64
+   binhost build has it off, so Portage compiles PipeWire from
+   source once; that is expected, do not force the binary with
+   `--binpkg-respect-use=n`. Without the ALSA plugin config
+   (`/etc/alsa/conf.d/99-pipewire-default-hook.conf`), ALSA-direct apps
+   such as Angelfish/QtWebEngine (binhost build is `-pulseaudio`)
+   bypass PipeWire and ignore the system volume control.
+   `media-sound/alsa-utils` is required for `alsaucm` (ccci-audd
+   UCM routing) and `amixer`.
 
 7. Verify, in this order:
 
