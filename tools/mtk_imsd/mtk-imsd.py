@@ -1825,6 +1825,12 @@ class Ims:
                 except OSError:
                     pass
                 log("registration failed:", repr(e), f"; retry in {backoff}s")
+                # Discard wake events raised during the failed attempt
+                # (e.g. +EIF/+CGEV/+CIREGU URCs, bearer-lost). Without
+                # this, wake.wait() returns immediately and the retry
+                # loop spins with no backoff, flooding the journal.
+                # A URC arriving during the wait still wakes it early.
+                self.wake.clear()
                 woken = self.wake.wait(backoff)
                 self.wake.clear()
                 backoff = 10 if woken else min(backoff * 2, 30)
