@@ -5,8 +5,9 @@ Replaces the Debian `advan-x1-support.deb` build
 (`scripts/build-userspace-tools.sh`) on a Gentoo rootfs.
 Kernel, FIT, initramfs and DTB are unchanged.
 
-Target setup: arm64, systemd, Plasma desktop now,
-Plasma Mobile shell compiled later after first boot.
+Target setup: arm64, systemd, Plasma Mobile shell on the
+Plasma/KWin stack, with plasma-keyboard as the soft keyboard.
+Plasma desktop session remains available as fallback.
 No GNOME: the gschema override and GNOME Mobile build are not used.
 
 ## What gets installed
@@ -58,18 +59,61 @@ Sources in `tools/` are not modified.
    either clone and set `location` to the `gentoo/` subdirectory, or
    copy `gentoo/` to `/var/db/repos/advan-x1`.
 
-5. Install Plasma and the services. Use binary packages for Qt/Plasma:
+5. Install Plasma, Plasma Mobile, keyboard and the services.
+   Use binary packages for Qt/Plasma where available; plasma-mobile
+   and plasma-keyboard compile from source. Plasma Mobile version
+   must match installed Plasma, currently 6.7.6:
 
    ```
    emerge --ask --getbinpkg kde-plasma/plasma-meta
+   emerge --ask kde-plasma/plasma-mobile kde-plasma/plasma-keyboard
    emerge --ask sys-apps/advan-x1-support
    ```
+
+   In a chroot, bind-mount proc, sys and dev before emerging, and
+   disable Portage sandbox features that need namespaces the chroot
+   host may not provide:
+
+   ```
+   mount -t proc proc /mnt/gentoo/proc
+   mount --rbind /sys /mnt/gentoo/sys
+   mount --make-rslave /mnt/gentoo/sys
+   mount --rbind /dev /mnt/gentoo/dev
+   mount --make-rslave /mnt/gentoo/dev
+   mount -t tmpfs -o size=256M tmpfs /mnt/gentoo/dev/shm
+   chroot /mnt/gentoo /bin/bash
+   FEATURES="-ipc-sandbox -network-sandbox -pid-sandbox -sandbox -usersandbox -userpriv" \
+     emerge --ask kde-plasma/plasma-mobile
+   ```
+
+   Configure SDDM for a Wayland greeter. The X11 greeter fails on
+   the split mediatek-drm display / Mali render DRM devices.
+   `/etc/sddm.conf.d/10-wayland.conf`:
+
+   ```
+   [General]
+   DisplayServer=wayland
+   GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+   [Wayland]
+   CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --inputmethod plasma-keyboard --locale1
+   ```
+
+   User session and lockscreen keyboard, `~/.config/kwinrc`:
+
+   ```
+   [Wayland]
+   InputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop
+   VirtualKeyboardEnabled=true
+   ```
+
+   Select the Plasma Mobile session at the SDDM greeter.
 
 6. Enable services:
 
    ```
    systemctl enable ccci-fsd ccci-audd mtk-connsys advan-x1-usb-gadget
-   systemctl enable ModemManager mtk-imsd systemd-networkd
+   systemctl enable ModemManager mtk-imsd NetworkManager systemd-networkd
    systemctl enable sddm
    ```
 
@@ -98,9 +142,17 @@ ModemManager's real plugin directory
 not Debian `/usr/lib/aarch64-linux-gnu/...`) and that ModemManager was
 built with `systemd udev qmi mbim qrtr`.
 
-## Plasma Mobile shell, later
+## Plasma Mobile shell
 
-Boot Plasma desktop first and get modem/audio/connsys verified.
-Then compile the Plasma Mobile shell components in this overlay as
-separate ebuilds on top of the in-tree KWin/Plasma stack.
-Do not block the Gentoo boot on the mobile shell.
+`kde-plasma/plasma-mobile-6.7.6` in this overlay builds the Plasma
+Mobile shell matching Plasma 6.7.6. It declares Vulkan headers/loader
+required through KWin CMake config, and its `src_prepare` adds the
+missing `include(ECMQmlModule)` upstream omits, without which
+`ecm_add_qml_module` is unknown in waydroidintegrationplugin.
+
+Verified by emerge in Gentoo chroot: plasma-mobile installed and
+`plasma-mobile.desktop` present in `/usr/share/wayland-sessions/`.
+
+Connsys Wi-Fi/Bluetooth firmware is not in this overlay. It lives in
+`initramfs/lib/firmware/` in the main repo and is staged by init to
+`/run/firmware` with `firmware_class.path` handoff.
