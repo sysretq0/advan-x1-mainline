@@ -43,7 +43,8 @@ RDEPEND="
 	net-misc/networkmanager[modemmanager]
 	sys-apps/systemd
 	audio? (
-		media-video/pipewire
+		media-sound/alsa-utils
+		media-video/pipewire[pipewire-alsa,sound-server]
 		media-video/wireplumber
 	)
 	modemmanager? ( net-misc/modemmanager[mbim,policykit,qmi,qrtr,systemd,udev] )
