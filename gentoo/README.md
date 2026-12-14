@@ -44,6 +44,16 @@ Sources in `tools/` are not modified.
    CFLAGS are `-O2 -mcpu=cortex-a76.cortex-a55`. `-O3` compiles these
    daemons clean, but they are I/O bound; do not set global `-O3`.
 
+   `VIDEO_CARDS="panfrost"` is required. A prebuilt Mesa without
+   Panfrost falls back to llvmpipe on the Mali-G57. Mesa therefore
+   compiles from source once, with its mesa_clc build dependency;
+   Qt/Plasma stay binary. Do not add libdrm for this: Mesa's
+   Panfrost dependency does not select a libdrm VIDEO_CARDS flag,
+   and kmsro is not a separate Gentoo VIDEO_CARDS value. After
+   installing, verify both DRI entry points exist:
+   `/usr/lib64/dri/panfrost_dri.so` for rendering and
+   `/usr/lib64/dri/mediatek_dri.so` for the display controller.
+
 4. Add this overlay. Point Portage at this directory, for example
    `/etc/portage/repos.conf/advan-x1.conf`:
 
@@ -67,7 +77,9 @@ Sources in `tools/` are not modified.
    ```
    emerge --ask --getbinpkg kde-plasma/plasma-meta
    emerge --ask kde-plasma/plasma-mobile kde-plasma/plasma-keyboard
+   emerge --ask kde-apps/qmlkonsole
    emerge --ask sys-apps/advan-x1-support
+   emerge --ask --changed-use media-libs/mesa
    ```
 
    In a chroot, bind-mount proc, sys and dev before emerging, and
