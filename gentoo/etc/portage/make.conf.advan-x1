@@ -14,6 +14,11 @@ FFLAGS="${COMMON_FLAGS}"
 FEATURES="getbinpkg binpkg-request-signature"
 EMERGE_DEFAULT_OPTS="--jobs=4 --load-average=6 --getbinpkg --usepkg"
 
+# Mali-G57 (Valhall v9). Without this a prebuilt Mesa has no Panfrost
+# Gallium driver and KWin falls back to llvmpipe. Mesa compiles from
+# source with this set; that one compile is expected.
+VIDEO_CARDS="panfrost"
+
 # systemd + Plasma desktop profile is selected with eselect, not here:
 #   eselect profile set default/linux/arm64/23.0/desktop/plasma/systemd
 # (use the exact name eselect profile list shows on your stage3)

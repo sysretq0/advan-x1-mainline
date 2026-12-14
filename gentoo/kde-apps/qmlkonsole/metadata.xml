@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>sysretq0@proton.me</email>
+		<name>sysretq0</name>
+	</maintainer>
+	<longdescription>
+		Touch terminal for Plasma Mobile, Kirigami window around a
+		terminal widget with a toolbar of keys a phone keyboard lacks
+		(Tab, Ctrl, Esc, arrows). Not in Gentoo main tree.
+	</longdescription>
+</pkgmetadata>
