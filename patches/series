@@ -52,6 +52,7 @@ spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
 nvmem/0001-dt-bindings-nvmem-mediatek-efuse-add-mt6789-compatib.patch
 nvmem/0002-dt-bindings-nvmem-mediatek-add-mt6358-mt6366-pmic-ef.patch
 nvmem/0003-nvmem-add-mediatek-mt6358-mt6366-pmic-efuse-driver.patch
+nvmem/0004-nvmem-mediatek-take-phase3-efuse-binding-and-unalign.patch
 maintainers/0001-maintainers-add-mt6789-and-mt6358-mt6366-entries.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
