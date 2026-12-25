@@ -1,8 +1,6 @@
-From 227c457efa1dfc85bf8c0ce96b90ce94ea84ea82 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:45 +0000
-Subject: [PATCH] thermal/drivers/mediatek/lvts: Add per-SoC zero-MSR guard and
- start settle delay
+Subject: [PATCH 02/05] thermal/drivers/mediatek/lvts: add per-SoC zero-MSR guard and start settle delay
 
 Gate the raw-zero MSR -EAGAIN guard in lvts_get_temp() and the
 post-enable settle sleep in lvts_ctrl_start() behind per-SoC fields
@@ -15,7 +13,7 @@ sensor returns -EIO rather than masking thermal faults indefinitely.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/thermal/mediatek/lvts_thermal.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ 1 file changed, 18 insertions(+), 0 deletions(-)
 
 diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
 index 82707be..405b18d 100644
@@ -67,6 +65,3 @@ index 82707be..405b18d 100644
  	return 0;
  }
  
--- 
-2.43.0
-

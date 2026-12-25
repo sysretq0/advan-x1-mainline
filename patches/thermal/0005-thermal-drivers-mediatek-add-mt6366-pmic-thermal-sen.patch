@@ -1,8 +1,6 @@
-From 5fae3dcf5fde53617ebce484cd12c675f96aca95 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
-Subject: [PATCH] thermal/drivers/mediatek: Add MT6366 PMIC thermal sensor
- driver
+Subject: [PATCH 05/05] thermal/drivers/mediatek: add MT6366 PMIC thermal sensor driver
 
 Add a thermal sensor driver for the four on-die temperature channels of
 the MediaTek MT6366 PMIC (PMU die, VCORE, VPROC, and VGPU bucks). Reads
@@ -11,10 +9,10 @@ eFuse slope/intercept parameters from mt6366_e_data.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/thermal/mediatek/Kconfig          |   9 +
- drivers/thermal/mediatek/Makefile         |   1 +
- drivers/thermal/mediatek/mt6366_thermal.c | 232 ++++++++++++++++++++++
- 3 files changed, 242 insertions(+)
+ drivers/thermal/mediatek/Kconfig | 9 +++++++++
+ drivers/thermal/mediatek/Makefile | 1 +
+ drivers/thermal/mediatek/mt6366_thermal.c | 232 ++++++++++++++++++++
+ 3 files changed, 242 insertions(+), 0 deletions(-)
  create mode 100644 drivers/thermal/mediatek/mt6366_thermal.c
 
 diff --git a/drivers/thermal/mediatek/Kconfig b/drivers/thermal/mediatek/Kconfig
@@ -281,6 +279,3 @@ index 0000000..e15186b
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6366 PMIC thermal sensor driver");
 +MODULE_LICENSE("GPL");
--- 
-2.43.0
-

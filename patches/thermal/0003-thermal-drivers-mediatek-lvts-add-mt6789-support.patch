@@ -1,7 +1,6 @@
-From 37e3d417bae76ce314e5fdb8c089b64d95ff2b39 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:46 +0000
-Subject: [PATCH] thermal/drivers/mediatek/lvts: Add MT6789 support
+Subject: [PATCH 03/05] thermal/drivers/mediatek/lvts: add MT6789 support
 
 Add LVTS thermal controller data, V5 manual RCK calibration, and OF match
 entry for the MediaTek MT6789 SoC (4 controllers, 13 sensors in filtered
@@ -9,8 +8,8 @@ mode).
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/thermal/mediatek/lvts_thermal.c | 249 ++++++++++++++++++++++++
- 1 file changed, 249 insertions(+)
+ drivers/thermal/mediatek/lvts_thermal.c | 249 ++++++++++++++++++++
+ 1 file changed, 249 insertions(+), 0 deletions(-)
 
 diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
 index 405b18d..3d123bf 100644
@@ -375,6 +374,3 @@ index 405b18d..3d123bf 100644
  	{ .compatible = "mediatek,mt7987-lvts-ap", .data = &mt7987_lvts_ap_data },
  	{ .compatible = "mediatek,mt7988-lvts-ap", .data = &mt7988_lvts_ap_data },
  	{ .compatible = "mediatek,mt8186-lvts", .data = &mt8186_lvts_data },
--- 
-2.43.0
-
