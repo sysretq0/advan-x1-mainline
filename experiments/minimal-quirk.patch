@@ -1,53 +1,44 @@
-Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass (add back Q01)
+Subject: [EXPERIMENT] MT6789 display: Q01+Q10+Q11+Q14+shadow-bypass (remove Q02/Q03/Q08/Q12)
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q01 + Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + Q14 + the
-shadow-bypass datapath mechanism (shadow bypass includes Q06
-gamma/COLOR/CCORR/AAL). Only Q09/Q13 removed. This restores the
-first-success cumulative set.
+End state: Q01 + Q10 + Q11 + Q14 + the shadow-bypass datapath
+mechanism (shadow bypass includes Q06 gamma/COLOR/CCORR/AAL).
+Q02/Q03/Q08/Q09/Q12/Q13 removed.
 
 First success was the Q14 cumulative set
 Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass, Q09/Q13
-removed (v2 1bc4870). Batch-removing Q01/Q02/Q03/Q08/Q12
+removed (v2 1bc4870), and restoring that exact set (v2 aca796c,
+Q01 added back) worked again. Batch-removing Q01/Q02/Q03/Q08/Q12
 (Q10+Q11+Q14+shadow only, v2 019efff) failed: boot
 a8cf4016a55d48cabf04bd9c36123970 showed static TV noise then
 froze; journal shows DSI bound, fb0 created, 38 vblank timeouts
-from the first fbcon commit, no TPS/panel/DSI/IOMMU error. So at
-least one batch-removed piece is needed for frame completion.
-Adding back Q02 DSC and Q08 ULPS (v2 2207361) also failed, and
-adding back Q03 postmask and Q12 SMI too (v2 8a1897b, only Q01
-removed) also failed. This step adds back Q01 bgclr as well,
-restoring the exact first-success cumulative set. If it succeeds
-counted boots, Q01 is necessary in combination with the rest and
-removing pieces singly can resume from a known-good set; if it
-fails, the Q14 success was intermittent and the set is still
-unreliable. Passthrough display works on
-full v2, so bootloader/handover state is not a variable.
+from the first fbcon commit, no TPS/panel/DSI/IOMMU error.
+Adding back Q02+Q08 (v2 2207361) failed, adding back Q03+Q12 too
+(v2 8a1897b, only Q01 removed) failed, and adding Q01 back
+(v2 aca796c) worked. That makes Q01 necessary in combination,
+assuming the results are not intermittent. It does not prove
+Q02/Q03/Q08/Q12 necessary: each failed to fix the display when
+added earlier, which only shows it was not sufficient then.
+This step removes those four together from the working set,
+keeping Q01. If it succeeds counted boots, all four are
+passengers. If it fails, at least one of the four, or an
+interaction among them, is needed with Q01/Q10/Q11/Q14+shadow,
+and bisect by adding back. Passthrough display works on full
+v2, so bootloader/handover state is not a variable.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
 
 Kept:
   Q01  crtc head bgclr_in_off stays (mtk_crtc.c untouched by
-       this patch). Added back: it was the only remaining
-       difference from the first-success cumulative set.
-  Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT write in
-       mtk_dsc_start stays (unconditional in v2).
-  Q03  postmask_ext_cfg stays true (mtk_ddp_comp.c untouched by
-       this patch); dither bypass_shadow kept, see below.
-       Added back: postmask relay sits in the datapath between
-       OVL and DSI, wrong relay mode can stall frame completion.
-  Q08  need_sleepout_ulps stays true, lane_ready clk_hs stays, PHY
-       power_on_signal keeps clock-lane-only config with lanes
-       SW-isolated until ULPS sleepout releases them (phy file
-       untouched by this patch).
-  Q12  SMI common mt6789 init table and .init stay (mtk-smi.c
-       untouched by this patch). Added back: SMI common init
-       is on the display DMA path.
+       this patch): clears OVL_BGCLR_SEL_IN on the head DDP
+       component so OVL0 uses its internal background color
+       instead of an external input. Necessary in combination
+       per the add-back sequence above.
   Q10  phy-mtk-mipi-dsi-mt6789 PLL prepare early return when
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
@@ -64,6 +55,22 @@ Kept:
        zero_fifo_threshold + mt6789_cold_start GMC/SRAM writes stay,
        gamma relay-default else-branch stays. These files are
        untouched by this patch.
+
+Ditched (removed in this step):
+  Q02  DSC need_obuf_sw off, DSC_FORCE_COMMIT in mtk_dsc_start removed
+       (unconditional in v2).
+  Q03  postmask_ext_cfg off (drm/0014,0015); dither bypass_shadow
+       kept, see above. Upstream DITHER_RELAY_MODE/
+       POSTMASK_RELAY_MODE writes remain.
+  Q08  need_sleepout_ulps off and the lane_ready clk_hs added with it
+       removed, restoring base direct ULP leave/enter; PHY
+       power_on_signal restored to pre-phy/0003 PRE_OE + SW_CTL_EN
+       release, otherwise cold-start lanes stay SW-isolated with no
+       sleepout sequence left to release them. set_mode submode
+       infrastructure is left in place, dead, as in phase3.
+  Q12  SMI common mt6789 init table and .init removed (smi-iommu/
+       0006); v2 mt6789 larb already has no larb_direct_to_common
+       mask, so that half of Q12 was already absent.
 
 Ditched (already removed before first success, stay removed):
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
@@ -83,18 +90,61 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q01+Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those v2
-  extras, not in isolation.
+  Q01+Q10+Q11+Q14+shadow-bypass plus those v2 extras, not in
+  isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
 and applied end-state flag check. No build or boot test was run for
 this experiment patch.
 ---
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+index 674713db6..a0bb65495 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+@@ -412,11 +412,6 @@ static void mtk_dsc_start(struct device *dev)
+ {
+ 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+ 
+-	if (priv->dsc)
+-		mtk_ddp_write_mask(NULL, DSC_FORCE_COMMIT, &priv->cmdq_reg,
+-				   priv->regs, DISP_REG_DSC_SHADOW,
+-				   DSC_FORCE_COMMIT);
+-
+ 	/* write with mask to reserve the value set in mtk_dsc_config */
+ 	mtk_ddp_write_mask(NULL, DSC_EN, &priv->cmdq_reg, priv->regs, DISP_REG_DSC_CON, DSC_EN);
+ }
+@@ -1001,15 +996,15 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct mtk_ddp_comp_data mt6789_dither_driver_data = {
+ 	.bypass_shadow = true,
+ };
+ 
+ static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
+-	.need_obuf_sw = true,
++	.need_obuf_sw = false,
+ };
+ 
+ static const struct mtk_ddp_comp_data mt6789_postmask_driver_data = {
+-	.postmask_ext_cfg = true,
++	.postmask_ext_cfg = false,
+ };
+ 
+ static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
+index 677821aa4..cbbb7c63e 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -929,18 +929,6 @@
+@@ -820,7 +820,6 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
+ 		dsi->lanes_ready = true;
+ 		mtk_dsi_rxtx_control(dsi);
+ 		usleep_range(30, 100);
+-		mtk_dsi_clk_hs_mode(dsi, 0);
+ 		mtk_dsi_reset_dphy(dsi);
+ 		if (dsi->driver_data->need_sleepout_ulps) {
+ 			u32 wake_up_prd = (dsi->data_rate / 1000) / (1024 * 8) + 1;
+@@ -929,18 +928,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  		       dsi->regs + dsi->driver_data->reg_shadow_dbg_off);
  	}
  
@@ -113,7 +163,7 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_d
  	mtk_dsi_reset_engine(dsi);
  	/*
  	 * mtk_dsi_reset_engine() leaves DSI_MODE_CTRL alone, so a video mode
-@@ -950,9 +938,6 @@
+@@ -950,9 +937,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	 */
  	mtk_dsi_set_cmd_mode(dsi);
  
@@ -123,7 +173,7 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_d
  	mtk_dsi_phy_timconfig(dsi);
  
  	mtk_dsi_ps_control(dsi, true);
-@@ -1215,45 +1200,6 @@
+@@ -1215,45 +1199,6 @@ unsigned int mtk_dsi_encoder_index(struct device *dev)
  	return encoder_index;
  }
  
@@ -169,7 +219,7 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_d
  static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
  {
  	int ret;
-@@ -1264,8 +1210,6 @@
+@@ -1264,8 +1209,6 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
  	if (ret)
  		return ret;
  
@@ -178,21 +228,22 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_d
  	return device_reset_optional(dev);
  }
  
-@@ -1648,8 +1592,8 @@
+@@ -1647,7 +1590,7 @@ static const struct mtk_dsi_driver_data mt6789_dsi_driver_data = {
+ 	.has_shadow_ctl = true,
  	.has_size_ctl = true,
  	.cmdq_long_packet_ctl = true,
- 	.need_sleepout_ulps = true,
+-	.need_sleepout_ulps = true,
 -	.mt6789_dphy_timing = true,
 -	.poll_for_idle = true,
++	.need_sleepout_ulps = false,
 +	.mt6789_dphy_timing = false,
 +	.poll_for_idle = false,
  };
- 
- static const struct mtk_dsi_driver_data mt8186_dsi_driver_data = {
 diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
+index a3aa1c3ff..da649d137 100644
 --- a/drivers/i2c/busses/i2c-mt65xx.c
 +++ b/drivers/i2c/busses/i2c-mt65xx.c
-@@ -530,8 +530,7 @@
+@@ -530,8 +530,7 @@ static const struct mtk_i2c_compatible mt6789_compat = {
  	.auto_restart = 1,
  	.aux_len_reg = 1,
  	.timing_adjust = 1,
@@ -202,7 +253,7 @@ diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
  	.ltiming_adjust = 1,
  	.apdma_sync = 1,
  	.max_dma_support = 36,
-@@ -1430,16 +1429,12 @@
+@@ -1430,16 +1429,12 @@ static int mtk_i2c_probe(struct platform_device *pdev)
  	i2c->adap.quirks = i2c->dev_comp->quirks;
  	i2c->adap.timeout = 2 * HZ;
  	i2c->adap.retries = 1;
@@ -225,3 +276,68 @@ diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
  	}
  
  	ret = mtk_i2c_parse_dt(pdev->dev.of_node, i2c);
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 1271f3e6c..e936e78a4 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -953,15 +953,6 @@ static struct platform_driver mtk_smi_larb_driver = {
+ 	}
+ };
+ 
+-static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
+-	{SMI_L1LEN, 0xb},
+-	{SMI_M4U_TH, 0xe100e10},
+-	{SMI_FIFO_TH1, 0x90a090a},
+-	{SMI_FIFO_TH2, 0x506090a},
+-	{SMI_DCM, 0x4f1},
+-	{SMI_DUMMY, 0x1},
+-};
+-
+ static const struct mtk_smi_reg_pair mtk_smi_sub_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
+ 	{SMI_L1LEN, 0xa},
+ 	{SMI_PREULTRA_MASK1, 0x2105},
+@@ -1019,7 +1010,6 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
+ 	.has_gals = true,
+ 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(4) |
+ 		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
+-	.init     = mtk_smi_common_mt6789_init,
+ };
+ 
+ static const struct mtk_smi_common_plat mtk_smi_sub_common_mt6789 = {
+diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
+index 2d5bb8b72..670559d7e 100644
+--- a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
++++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
+@@ -166,10 +166,29 @@ static void mtk_mipi_tx_power_on_signal_mt6789(struct phy *phy)
+ 	void __iomem *base = mipi_tx->regs;
+ 
+ 	/*
+-	 * Configure clock-lane mode only. On cold-start or resume, lanes stay
+-	 * isolated under SW_CTL_EN until mtk_dsi sequences PRE_OE and releases
+-	 * SW_CTL_EN during ULPS sleepout.
++	 * Only toggle PRE_OE if lanes were isolated in SW control (cold start
++	 * or resume from power-off). Live bootloader handover keeps PRE_OE as
++	 * programmed by LK.
+ 	 */
++	if (readl(base + MIPITX_D0_SW_CTL_EN) & DSI_SW_CTL_EN) {
++		mtk_phy_set_bits(base + MIPITX_D2_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D2C_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D0_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D0C_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_CK_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_CKC_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D1_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D1C_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D3_SW_LPTX_PRE_OE, BIT(0));
++		mtk_phy_set_bits(base + MIPITX_D3C_SW_LPTX_PRE_OE, BIT(0));
++
++		mtk_phy_clear_bits(base + MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
++		mtk_phy_clear_bits(base + MIPITX_D1_SW_CTL_EN, DSI_SW_CTL_EN);
++		mtk_phy_clear_bits(base + MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
++		mtk_phy_clear_bits(base + MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
++		mtk_phy_clear_bits(base + MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
++	}
++
+ 	mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+ }
+ 
