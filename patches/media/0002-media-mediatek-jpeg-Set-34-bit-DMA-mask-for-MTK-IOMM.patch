@@ -1,7 +1,7 @@
 From 097d72a3d893ff26bf601089576dc93438a8f3c3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:12:00 +0700
-Subject: [PATCH] media: mediatek: jpeg: Set 34-bit DMA mask when IOMMU-mapped
+Subject: [PATCH 02/04] media: mediatek: jpeg: Set 34-bit DMA mask when IOMMU-mapped
  on 64-bit DMA
 
 On MediaTek 34-bit M4U platforms (such as MT6789 and MT8186), LARB7

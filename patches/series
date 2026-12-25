@@ -153,10 +153,10 @@ scp/0002-remoteproc-mediatek-add-MT6789-SCP-RV55-support.patch
 scp/0003-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
 scp/0004-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
 rtc/0001-rtc-mt6397-Use-1968-year-epoch-offset-matching-Media.patch
-04-peripherals/0072-dt-bindings-media-Add-MT6789-JPEG-encoder-compatible.patch
-04-peripherals/0073-media-mediatek-jpeg-Set-34-bit-DMA-mask-for-MTK-IOMM.patch
-04-peripherals/0074-dt-bindings-media-Add-MediaTek-MT6789-stateless-vdec.patch
-04-peripherals/0075-media-mediatek-Add-MT6789-stateless-H264-video-decod.patch
+media/0001-dt-bindings-media-Add-MT6789-JPEG-encoder-compatible.patch
+media/0002-media-mediatek-jpeg-Set-34-bit-DMA-mask-for-MTK-IOMM.patch
+media/0003-dt-bindings-media-Add-MediaTek-MT6789-stateless-vdec.patch
+media/0004-media-mediatek-Add-MT6789-stateless-H264-video-decod.patch
 07-dts/0001-dt-bindings-arm-mediatek-Add-MT6789-SoC-and-Advan-X1.patch
 07-dts/0002-arm64-dts-mediatek-Add-MT6789-SoC-base-device-tree.patch
 07-dts/0003-arm64-dts-mediatek-Add-Advan-X1-board-device-tree.patch
