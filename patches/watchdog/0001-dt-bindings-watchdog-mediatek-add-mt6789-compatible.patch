@@ -1,8 +1,6 @@
-From f4d2c63d98cd40501f03d1b10e7d0b03c93ba01a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:42 +0000
-Subject: [PATCH] dt-bindings: watchdog: mediatek: Add MT6789 compatible and
- reboot-mode
+Subject: [PATCH 01/01] dt-bindings: watchdog: mediatek: add MT6789 compatible and reboot-mode
 
 Document mediatek,mt6789-wdt in mediatek,mtk-wdt.yaml, including the
 syscon/simple-mfd compatible form and optional reboot-mode child node
@@ -11,8 +9,8 @@ reboot reasons.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml   | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ ...n/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+), 0 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
 index 55e687b..d4d8d97 100644
@@ -48,6 +46,3 @@ index 55e687b..d4d8d97 100644
  required:
    - compatible
    - reg
--- 
-2.43.0
-

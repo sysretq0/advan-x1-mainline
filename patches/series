@@ -32,6 +32,7 @@ pmdomain/0007-pmdomain-mediatek-keep-mt6789-multimedia-domains-def.patch
 soc/0001-soc-mediatek-socinfo-add-mt6789-soc-support.patch
 soc/0002-dt-bindings-soc-mediatek-add-mt6366-dcxo-clock-buffe.patch
 soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
+watchdog/0001-dt-bindings-watchdog-mediatek-add-mt6789-compatible.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -50,7 +51,6 @@ soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
 04-peripherals/0003-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
 04-peripherals/0004-i2c-mt65xx-Add-MT6789-I2C-support.patch
 04-peripherals/0005-dt-bindings-nvmem-mediatek-efuse-Add-MT6789-compatib.patch
-04-peripherals/0006-dt-bindings-watchdog-mediatek-Add-MT6789-compatible.patch
 04-peripherals/0007-dt-bindings-thermal-mediatek-lvts-Add-MT6789-support.patch
 04-peripherals/0008-thermal-drivers-mediatek-lvts-Add-per-SoC-zero-MSR-g.patch
 04-peripherals/0009-thermal-drivers-mediatek-lvts-Add-MT6789-support.patch

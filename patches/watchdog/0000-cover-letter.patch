@@ -1,0 +1,23 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] dt-bindings: watchdog: mediatek: add MT6789 compatible
+
+Consolidation of the old 04-peripherals watchdog binding into
+a topic series. Content is the old hardware-tested patch
+unchanged: mediatek,mt6789-wdt in the main enum, the
+syscon/simple-mfd compatible form, and the optional
+reboot-mode child. The upstream mt6797-wdt deprecated-fallback
+form is preserved as the rebase resolved it; mt6797 is not
+re-added to the fallback enum.
+
+Delta not taken: phase3 carries only the enum entry, without
+the syscon form or reboot-mode; the old binding is kept for
+zero diff. The DTS companion stays in the 07-dts group until
+the arm64-dts consolidation, since the SoC DTS file is
+created there.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
