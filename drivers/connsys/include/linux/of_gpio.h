@@ -47,6 +47,11 @@ static inline int of_get_named_gpio(const struct device_node *np,
 	return desc_to_gpio(desc);
 }
 
+static inline int of_get_gpio(const struct device_node *np, int index)
+{
+	return of_get_named_gpio(np, "gpios", index);
+}
+
 static inline int of_gpio_named_count(const struct device_node *np,
 				      const char *propname)
 {
