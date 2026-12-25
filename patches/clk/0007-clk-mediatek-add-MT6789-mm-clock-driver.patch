@@ -1,7 +1,7 @@
 From 177e54bb337019541c0b361faf76ee3c4b399880 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:29 +0000
-Subject: [PATCH 07/16] clk: mediatek: add MT6789 mm clock driver
+Subject: [PATCH 07/20] clk: mediatek: add MT6789 mm clock driver
 
 Add the MediaTek MT6789 MMSYS display subsystem clock driver.
 

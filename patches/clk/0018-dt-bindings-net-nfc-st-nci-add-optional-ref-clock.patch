@@ -1,0 +1,37 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 18/20] dt-bindings: net: nfc: st-nci: add optional ref clock
+
+Some boards feed the ST21NFC reference clock input from a switchable
+source, such as a PMIC DCXO clock buffer output, instead of an
+always-on oscillator. Document an optional single "ref" clock so the
+driver can enable it before releasing reset. Boards with an always-on
+reference clock simply omit it.
+
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ .../devicetree/bindings/net/nfc/st,st-nci.yaml     | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/nfc/st,st-nci.yaml b/Documentation/devicetree/bindings/net/nfc/st,st-nci.yaml
+index 1dcbddb..41efdb0 100644
+--- a/Documentation/devicetree/bindings/net/nfc/st,st-nci.yaml
++++ b/Documentation/devicetree/bindings/net/nfc/st,st-nci.yaml
+@@ -12,6 +12,17 @@ properties:
+       - st,st21nfcb-spi
+       - st,st21nfcc-i2c
+ 
++  clocks:
++    maxItems: 1
++    description: |
++      Optional reference clock for the controller, for boards where it
++      comes from a switchable source such as a PMIC clock buffer
++      output rather than an always-on oscillator.
++
++  clock-names:
++    items:
++      - const: ref
++
+   reset-gpios:
+     description: Output GPIO pin used for resetting the controller
+ 

@@ -203,9 +203,9 @@ Register data is still inherited and unproven.
 | adc | 3 | bindings split per device; MT6366=MT6358 and MT6789=MT6765 identities unproven |
 | mmc | 1 | binding only, fallback form; only mmc1 |
 | cpufreq | 1 | DTS companion only; generic mediatek,cpufreq-hw |
-| soc (half) | 1 of 3 | socinfo is exact upstream form |
+| soc | 1 | socinfo is exact upstream form |
 | thermal (half) | 3 of 6 | LVTS binding, generic mechanisms, MT6789 data |
-| clk | 15 | per-subsystem tristates, single CLK_IS_CRITICAL (66M AP bus), phase3 _ck parent names; boot-tested 2026-12-25 |
+| clk | 19 | per-subsystem tristates, single CLK_IS_CRITICAL (66M AP bus), phase3 _ck parent names; boot-tested 2026-12-25. MT6366 DCXO clock provider (xo_soc/wcn/nfc/cel, CLK_IGNORE_UNUSED) + st-nci optional ref clock moved from soc, provider/consumer path unbooted |
 | pinctrl | 3 | phase3 tables/binding, generated equivalence 222 pins 0 reg diffs; debounce mt6878 (vendor table), boot-needed wake test |
 
 ### Upstream-shaped shell, re-homed or phase3 content
@@ -224,7 +224,6 @@ Register data is still inherited and unproven.
 | leds | 3 | generic vin-supply split out in batch 3; no DTS in topic |
 | nvmem | 3 | mt6366-efuse fallback wired in DTS, dead mt6359p dropped, stride=2 guarantees even offsets |
 | watchdog | 1 | binding only; syscon+simple-mfd+reboot-mode is required mechanism (NONRST_REG2 0x24, values match Loki U-Boot), timeout-sec 31 explicit, bark IRQ unproven and omitted like mt8183/8186/8188/8192/8195 |
-| soc (half) | 2 of 3 | clkbuf invented ABI: mediatek,xo-buf-enable, not a clock provider, no precedent in tree |
 | usb | 4 | generic musb patches separated in batch 3; tphy force-OTG bits and sleeps remain |
 | thermal (half) | 3 of 6 | PMIC driver re-homed with phase3 naming; binding/driver/DTS now agree, probe unproven |
 | pwrap | 3 | arbiter guard separated in batch 3; binding/driver/DTS now agree, four-clock form unbooted |

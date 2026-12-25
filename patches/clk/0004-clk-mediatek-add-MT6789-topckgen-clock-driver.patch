@@ -1,7 +1,7 @@
 From 55b73d0f1448cf2fcdc32ee6246417b87de607ec Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 13:40:48 +0000
-Subject: [PATCH 04/16] clk: mediatek: add MT6789 topckgen clock driver
+Subject: [PATCH 04/20] clk: mediatek: add MT6789 topckgen clock driver
 
 Add the MediaTek MT6789 topckgen mux and divider clock driver.
 

@@ -18,6 +18,10 @@ clk/0012-clk-mediatek-add-MT6789-mdp-clock-driver.patch
 clk/0013-clk-mediatek-add-MT6789-cam-clock-driver.patch
 clk/0014-clk-mediatek-add-MT6789-img-clock-driver.patch
 clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
+clk/0016-dt-bindings-clock-mediatek-add-mt6366-dcxo-clock-buffer.patch
+clk/0017-clk-mediatek-add-mt6366-dcxo-clock-buffer-provider.patch
+clk/0018-dt-bindings-net-nfc-st-nci-add-optional-ref-clock.patch
+clk/0019-nfc-st-nci-enable-optional-ref-clock.patch
 pinctrl/0001-dt-bindings-pinctrl-mediatek-add-MT6789-pinctrl-bindings.patch
 pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
 pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch
@@ -32,8 +36,6 @@ pmdomain/0005-pmdomain-mediatek-keep-MT6789-MD-power-domain-active.patch
 pmdomain/0006-pmdomain-mediatek-configure-MT6789-CONN-power-domain.patch
 pmdomain/0007-pmdomain-mediatek-keep-MT6789-multimedia-domains-def.patch
 soc/0001-soc-mediatek-socinfo-add-mt6789-soc-support.patch
-soc/0002-dt-bindings-soc-mediatek-add-mt6366-dcxo-clock-buffe.patch
-soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
 watchdog/0001-dt-bindings-watchdog-mediatek-add-mt6789-compatible.patch
 thermal/0001-dt-bindings-thermal-mediatek-lvts-add-MT6789-support.patch
 thermal/0002-thermal-drivers-mediatek-lvts-add-per-SoC-zero-MSR-g.patch
@@ -160,7 +162,7 @@ media/0004-media-mediatek-Add-MT6789-stateless-H.264-video-deco.patch
 arm64-dts/0001-dt-bindings-arm-mediatek-add-MT6789-SoC-and-Advan-X1.patch
 arm64-dts/0002-arm64-dts-mediatek-add-MT6789-SoC-base.patch
 arm64-dts/0003-arm64-dts-mediatek-add-Advan-X1-board-base.patch
-clk/0016-arm64-dts-mediatek-clk.patch
+clk/0020-arm64-dts-mediatek-clk.patch
 pinctrl/0004-arm64-dts-mediatek-pinctrl.patch
 pwrap/0004-arm64-dts-mediatek-pwrap.patch
 pmdomain/0008-arm64-dts-mediatek-pmdomain.patch
@@ -173,7 +175,7 @@ leds/0004-arm64-dts-mediatek-leds.patch
 spi/0004-arm64-dts-mediatek-spi.patch
 nvmem/0004-arm64-dts-mediatek-nvmem.patch
 cpufreq/0001-arm64-dts-mediatek-cpufreq.patch
-soc/0004-arm64-dts-mediatek-i2c-serial.patch
+soc/0002-arm64-dts-mediatek-i2c-serial.patch
 display/drm/0018-arm64-dts-mediatek-display.patch
 mmc/0002-arm64-dts-mediatek-mmc.patch
 power/0010-arm64-dts-mediatek-power.patch

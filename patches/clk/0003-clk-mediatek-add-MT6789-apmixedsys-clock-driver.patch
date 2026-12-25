@@ -1,7 +1,7 @@
 From 4329f38bff999e3a37666a5bc5eae2a55e5f6f94 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 13:40:48 +0000
-Subject: [PATCH 03/16] clk: mediatek: add MT6789 apmixedsys clock driver
+Subject: [PATCH 03/20] clk: mediatek: add MT6789 apmixedsys clock driver
 
 Add the MediaTek MT6789 apmixedsys PLL clock driver.
 COMMON_CLK_MT6789 covers the basic controllers

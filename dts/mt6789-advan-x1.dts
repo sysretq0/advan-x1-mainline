@@ -481,6 +481,9 @@
 	nfc@8 {
 		compatible = "st,st21nfcb-i2c";
 		reg = <0x08>;
+		/* XO_NFC (DCXO EXTBUF3, index 2) reference clock */
+		clocks = <&mt6366_clkbuf 2>;
+		clock-names = "ref";
 		pinctrl-names = "default";
 		pinctrl-0 = <&nfc_pins>;
 		interrupt-parent = <&pio>;
@@ -636,8 +639,7 @@
 
 		mt6366_clkbuf: clock-buffer {
 			compatible = "mediatek,mt6366-clkbuf";
-			/* Enable XO_NFC (DCXO EXTBUF3, index 2) for ST21NFC */
-			mediatek,xo-buf-enable = <2>;
+			#clock-cells = <1>;
 		};
 
 		pmic_efuse: efuse {

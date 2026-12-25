@@ -37,15 +37,16 @@ index f5e41ccac..9c7bbec2b 100644
 +L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
 +L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
 +S:	Maintained
++F:	Documentation/devicetree/bindings/clock/mediatek,mt6366-clkbuf.yaml
 +F:	Documentation/devicetree/bindings/clock/mediatek,mt6789-*.yaml
 +F:	Documentation/devicetree/bindings/display/panel/chipone,icnl9922c.yaml
 +F:	Documentation/devicetree/bindings/iio/mediatek,mt6789-scp-sensorhub.yaml
 +F:	Documentation/devicetree/bindings/input/touchscreen/chipone,icnl9922c-ts.yaml
 +F:	Documentation/devicetree/bindings/pinctrl/mediatek,mt6789-pinctrl.yaml
 +F:	Documentation/devicetree/bindings/remoteproc/mediatek,mt6789-scp.yaml
-+F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml
 +F:	arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 +F:	arch/arm64/boot/dts/mediatek/mt6789.dtsi
++F:	drivers/clk/mediatek/clk-mt6366.c
 +F:	drivers/clk/mediatek/clk-mt6789-*.c
 +F:	drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 +F:	drivers/iio/common/mtk_scp_sensors/
@@ -56,7 +57,6 @@ index f5e41ccac..9c7bbec2b 100644
 +F:	drivers/pmdomain/mediatek/mt6789-pm-domains.h
 +F:	drivers/remoteproc/mtk_scp_rv55.c
 +F:	drivers/soc/mediatek/mt6789-mmsys.h
-+F:	drivers/soc/mediatek/mtk-mt6366-clkbuf.c
 +F:	include/dt-bindings/clock/mt6789-*.h
 +F:	include/dt-bindings/gce/mt6789-gce.h
 +F:	include/dt-bindings/memory/mediatek,mt6789-memory-port.h

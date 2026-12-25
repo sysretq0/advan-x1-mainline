@@ -41,7 +41,7 @@ index 0556253..673df49 100644
 +
    clock-buffer:
      type: object
-     $ref: /schemas/soc/mediatek/mediatek,mt6366-clkbuf.yaml#
+     $ref: /schemas/clock/mediatek,mt6366-clkbuf.yaml#
 diff --git a/Documentation/devicetree/bindings/power/supply/bq25890.yaml b/Documentation/devicetree/bindings/power/supply/bq25890.yaml
 index cac61f1..c11d0ba 100644
 --- a/Documentation/devicetree/bindings/power/supply/bq25890.yaml
