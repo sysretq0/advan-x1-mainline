@@ -212,7 +212,7 @@ Register data is still inherited and unproven.
 
 | Topic | Patches | Notes |
 |---|---|---|
-| display | 41 + 2 DTS | split per subsystem (soc/drm/phy/panel/i2c/pwm/smi-iommu/mailbox/regulator) with DTS companions in drm and mailbox; DDP per-component split sound, minimal quirk set Q01+Q10+Q11+Q14 folded in, PHY per-SoC file with old content verbatim |
+| display | 42 + 2 DTS | split per subsystem (soc/drm/phy/panel/i2c/pwm/smi-iommu/mailbox/regulator) with DTS companions in drm and mailbox; DDP per-component split sound, minimal quirk set Q01+Q10+Q11+Q14 folded in, PHY per-SoC file with old content verbatim |
 | arm64-dts | 3 | SoC binding and SoC/board base only; per-topic DTS companions moved into subsystem topics, boundary-only |
 | touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
 | power | 9 | phase3 per-chip quirk split since batch 2, rename-first; real deltas boot-needed |
@@ -333,9 +333,9 @@ intermittent-failure rate still needs counted boots.
 
 ## Open decisions
 
-- Identity: of the 184 series patches, 147 are authored
+- Identity: of the 185 series patches, 147 are authored
   sysretq0@proton.me, 24 Diky Vinus
-  <dikyvinus@gmail.com>, 13 the GitHub noreply address.
+  <dikyvinus@gmail.com>, 14 the GitHub noreply address.
   Squashing in batch 3 spread Diky Vinus Signed-off-by
   trailers onto the patches that absorbed phase3 delta
   content (clk infracfg_ao, pwrap, pmdomain header,

@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 18/18] arm64: dts: mediatek: add MT6789 display support
+Subject: [PATCH 19/19] arm64: dts: mediatek: add MT6789 display support
 
 DDP pipeline, DSI/PHY, SMI commons and 2x1 sub-commons,
 IOMMU, panel, backlight and TPS65132 lcd_bias on I2C6,

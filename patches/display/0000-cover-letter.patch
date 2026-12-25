@@ -12,8 +12,8 @@ panel, DSI/DSC, support bus drivers, then the old proven
 fixes as their own patches. The phase3 mmsys clock patch
 is not repeated; it already landed in the clk topic. DTS
 companions are the last patches of the drm and
-mailbox subtopics. The 43 patches are split per
-subsystem under patches/display/: soc (6), drm (17
+mailbox subtopics. The 44 patches are split per
+subsystem under patches/display/: soc (6), drm (18
 plus DTS companion), phy (3), panel (2), i2c (2),
 pwm (2), smi-iommu (6), mailbox (2 plus GCE DTS
 node), regulator (1), each with its own cover
@@ -43,7 +43,11 @@ unproven Q08/Q10 code, which was not taken.
 
 Quirk decision, explicit: the proven minimal set
 Q01+Q10+Q11+Q14 is folded into the series (2026-12-26).
-Q01 is the DDP bgclr input programming, Q10 the PHY
+Q01 is the DDP bgclr input programming, extracted as
+the separate generic drm patch 02/19 which programs
+the bgclr select by pipeline topology (head internal,
+later external where supported) on every hw_init, Q10
+the PHY
 locked-PLL busywait, Q11 the IOMMU runtime-resume
 restore fix, and Q14 the panel prepare/unprepare
 sequencing delays. Q02/Q03/Q06/Q08/Q09/Q12/Q13 and the
@@ -72,10 +76,10 @@ the author-identity decision; all other patches keep
 their old authorship as-is.
 
 Proof: applying patches/series onto the pinned baseline
-a79543c10b20 gives a tree byte-identical to the
-previous series plus the minimal-quirk experiment patch
-(tree a2f077fb0b9d), and the board DTB is unchanged
-(56941 bytes). Boot-needed items are counted boots for
+a79543c10b20 gives a tree differing from the folded
+minimal-set tree (a2f077fb0b9d) only in the bgclr
+topology programming in mtk_crtc.c, and the board DTB
+is unchanged (56941 bytes). Boot-needed items are counted boots for
 intermittent-failure rate and the phase3 PHY
 file/content if ever taken.
 
