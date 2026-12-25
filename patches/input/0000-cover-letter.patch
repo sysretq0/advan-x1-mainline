@@ -1,0 +1,20 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] Input: mtk-pmic-keys: fix MT6358 long-press reset bits
+
+Consolidation of the old input patch into a topic series.
+The old series carries only the mtk-pmic-keys long-press
+reset fix; content is unchanged and the fix survives.
+
+Deltas not taken, deferred: the phase3 input bindings
+(mediatek,pmic-keys MT6366 compatible, mt6779-keypad MT6789
+compatible) and its keypad/haptic DTS nodes are content
+additions with no old equivalent; they are listed here and
+not taken silently. DTS companions stay in the 07-dts group
+until the arm64-dts consolidation.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
