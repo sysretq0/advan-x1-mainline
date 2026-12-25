@@ -1,23 +1,28 @@
-Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q01 + Q02 + Q03 + Q06 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
+End state: Q01 + Q02 + Q03 + Q06 + Q08 + Q10 + Q11 + Q12 + Q14 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
 Shadow bypass, Q02 DSC, Q08 ULPS, Q12 SMI, Q03
 postmask/dither relay and Q01 bgclr were not enough
 (lit-but-blank, vblank timeout, also on passthrough).
-Q06 gamma relay is now named explicitly, but it is not a
-new kernel change: gamma GAMMA_RELAY_MODE else-branch and
-the Q06 COLOR/CCORR/AAL bypass/relay items were already
-kept untouched under shadow bypass since that step, so
-this set is kernel-identical to the Q01 set that failed.
-Rebuilding/booting it again tests nothing new. Bootloader
+Q06 gamma relay was named explicitly in the previous
+step, but that was not a new kernel change: gamma
+GAMMA_RELAY_MODE else-branch and the Q06
+COLOR/CCORR/AAL bypass/relay items were already kept
+untouched under shadow bypass, so that set was
+kernel-identical to the Q01 set that failed.
+Q14 panel prepare/unprepare delays are now kept as the
+next single variable: all 12 delay lines stay (the
+panel file is untouched by this patch). Q13 I2C
+dma_sync stays ditched as suspect harmful, Q09 stays
+removed. Bootloader
 state is irrelevant: passthrough without bl2_ext display init
 works on full v2.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
@@ -42,7 +47,10 @@ Kept:
        bypass_shadow (CM1/CM2 clear, COLOR_OUT_SEL),
        CCORR/AAL bypass_shadow
        and relay defaults stay, untouched. Already kept
-       under shadow bypass; naming it changes no code.
+       under shadow bypass; naming it changed no code.
+  Q14  all 12 panel prepare/unprepare delay lines stay,
+       untouched (panel-chipone-icnl9922c.c not in this
+       patch), including the drm/0017 0xac exit command.
   Shadow-bypass datapath (the shadow parts of Q03/Q04/Q05):
        dither bypass_shadow stays true, OVL
        bypass_shadow + force_relay_mode stay true (relay/GCLAST/
@@ -63,15 +71,13 @@ Ditched:
        idle+CMD_DONE polling all off (drm/0012,0015,0016,0017).
   Q13  i2c vbus-supply guard reverted to upstream unconditional
        lookup, mt6789 dma_sync 1 -> 0.
-  Q14  all 12 panel prepare/unprepare delay lines removed; the
-       drm/0017 0xac exit command in unprepare is kept.
 
 Not Q-mapped, kept as-is (possible confounds, decide separately):
   TPS65132 regulator sync/poll, DSI runtime-PM (drm/0013 items 1-2),
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
+  Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -176,68 +182,6 @@ index 677821aa4..cbbb7c63e 100644
 +	.mt6789_dphy_timing = false,
 +	.poll_for_idle = false,
  };
-diff --git a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
-index 01f314dd3..fcc6338ea 100644
---- a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
-+++ b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
-@@ -360,7 +360,6 @@ static int icnl9922c_prepare(struct drm_panel *panel)
- 
- 	if (ctx->ldo18_gpio) {
- 		gpiod_set_value_cansleep(ctx->ldo18_gpio, 1);
--		usleep_range(5000, 10000);
- 	}
- 
- 	if (ctx->vsp) {
-@@ -369,7 +368,6 @@ static int icnl9922c_prepare(struct drm_panel *panel)
- 			dev_err(dev, "Failed to enable vsp regulator: %d\n", ret);
- 			goto err_vsp;
- 		}
--		usleep_range(5000, 10000);
- 	}
- 
- 	if (ctx->vsn) {
-@@ -378,19 +376,14 @@ static int icnl9922c_prepare(struct drm_panel *panel)
- 			dev_err(dev, "Failed to enable vsn regulator: %d\n", ret);
- 			goto err_vsn;
- 		}
--		usleep_range(15000, 20000);
- 	}
- 
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
--	msleep(20);
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
--	msleep(150);
- 
- 	icnl9922c_init_sequence(&dsi_ctx);
- 	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
--	mipi_dsi_msleep(&dsi_ctx, 120);
- 	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
--	mipi_dsi_msleep(&dsi_ctx, 20);
- 	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xac, 0x05, 0x00);
- 
- 	if (dsi_ctx.accum_err) {
-@@ -420,21 +413,16 @@ static int icnl9922c_unprepare(struct drm_panel *panel)
- 
- 	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xac, 0x0a, 0x00);
- 	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
--	mipi_dsi_msleep(&dsi_ctx, 20);
- 	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
--	mipi_dsi_msleep(&dsi_ctx, 120);
- 
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
--	usleep_range(10000, 11000);
- 
- 	if (ctx->vsn) {
- 		regulator_disable(ctx->vsn);
--		usleep_range(5000, 10000);
- 	}
- 
- 	if (ctx->vsp) {
- 		regulator_disable(ctx->vsp);
--		usleep_range(5000, 10000);
- 	}
- 
- 	if (ctx->ldo18_gpio)
 diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
 index a3aa1c3ff..da649d137 100644
 --- a/drivers/i2c/busses/i2c-mt65xx.c
