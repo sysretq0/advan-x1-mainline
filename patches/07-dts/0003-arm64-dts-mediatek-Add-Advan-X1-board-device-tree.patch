@@ -607,7 +607,7 @@ index 0000000..bca9188
 +		#interrupt-cells = <2>;
 +
 +		pmic_adc: adc {
-+			compatible = "mediatek,mt6358-auxadc";
++			compatible = "mediatek,mt6366-auxadc", "mediatek,mt6358-auxadc";
 +			#io-channel-cells = <1>;
 +		};
 +

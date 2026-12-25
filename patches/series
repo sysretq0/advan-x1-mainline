@@ -45,6 +45,7 @@ input/0002-dt-bindings-input-mediatek-add-mt6366-keys-and-mt678.patch
 leds/0001-dt-bindings-leds-sgm3140-add-awinic-aw3641e.patch
 leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
+adc/0002-dt-bindings-iio-adc-mediatek-add-mt6366-and-mt6789-a.patch
 spi/0001-dt-bindings-spi-mediatek-add-mt6789-spi-compatible.patch
 spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
 nvmem/0001-dt-bindings-nvmem-mediatek-efuse-add-mt6789-compatib.patch
