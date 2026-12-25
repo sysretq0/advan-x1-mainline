@@ -1,20 +1,21 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
+End state: Q01 + Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
-Shadow bypass, Q02 DSC, Q08 ULPS and Q12 SMI were not enough
-(lit-but-blank, vblank timeout, also on passthrough; IOMMU
-larb0 port2 splash faults are weak evidence, seen on working
-boots too), so Q03 postmask/dither relay is kept as the next
-single variable: postmask sits in the datapath between OVL
-and DSI, wrong relay mode can stall frame completion. Bootloader
+Shadow bypass, Q02 DSC, Q08 ULPS, Q12 SMI and Q03
+postmask/dither relay were not enough (lit-but-blank, vblank
+timeout, also on passthrough; IOMMU larb0 port2 splash faults
+are weak evidence, seen on working boots too), so Q01 bgclr
+is kept as the next single variable: crtc head bgclr_in_off
+is in the datapath head, wrong background-clear input state
+can stall frame completion. Bootloader
 state is irrelevant: passthrough without bl2_ext display init
 works on full v2.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
@@ -22,6 +23,7 @@ to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
 
 Kept:
+  Q01  crtc head bgclr_in_off (drm/0012) stays, untouched.
   Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT in
        mtk_dsc_start stays (unconditional in v2), untouched.
   Q03  postmask_ext_cfg stays true (drm/0014,0015) and dither
@@ -44,7 +46,6 @@ Kept:
        untouched by this patch.
 
 Ditched:
-  Q01  crtc head bgclr_in_off (drm/0012).
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
        the poweron bootloader MODE-stop branch, clk_hs and INTEN/
        INTSTA clear from drm/0012; upstream reset+set_cmd_mode kept.
@@ -64,28 +65,13 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
+  Q01+Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
 and applied end-state flag check. No build or boot test was run for
 this experiment patch.
 ---
-diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
-index d263cf992..12810cf61 100644
---- a/drivers/gpu/drm/mediatek/mtk_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -418,9 +418,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
- 
- 		mtk_ddp_comp_set_dsc(comp, dsc);
- 
--		if (i == 0)
--			mtk_ddp_comp_bgclr_in_off(comp);
--		else if (i == 1)
-+		if (i == 1)
- 			mtk_ddp_comp_bgclr_in_on(comp);
- 
- 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
 index 677821aa4..cbbb7c63e 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
