@@ -1,0 +1,31 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] MAINTAINERS: add MT6789 entries
+
+MAINTAINERS entries for MT6789 and the MT6358/MT6366
+PMIC eFuse and thermal drivers. F: lines cover the
+MT6789-specific files this series carries, including
+the SoC dtsi and board DTS, the SCP remoteproc binding
+and driver, the MT6789 DSI PHY file and the clkbuf
+binding and driver. Shared binding and driver files
+that this series only extends (spi, auxadc,
+drm/mediatek, pwrap, LVTS, the generic
+power-controller binding) are deliberately not claimed,
+so this entry does not route other SoCs' changes; the
+earlier power-controller.yaml F: line is removed for
+that reason. There is no defconfig in this series to
+claim. CW2217 is dropped; upstream merged its own.
+Maintainer identity lines are as phase3 carries them,
+pending the author-identity decision.
+
+AI assistance: this topic originates in the advan-x1-linux
+rewrite, done with Hermes Agent
+(deepseek-v4.1-flash-1214) at xhigh effort; there is no
+original Gemini neon code layer here. The adaptation to
+the consolidated topics and this cover letter were done by
+CoreShift (Muse Spark) during the mt6789-linux
+consolidation. Per-patch Assisted-by trailers record
+which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
