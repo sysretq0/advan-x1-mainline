@@ -1,6 +1,7 @@
+From fcaa679590889a290115af006ae62b01f3f098bf Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:17 +0000
-Subject: [PATCH 05/07] iommu/mediatek: Add MT6789 IOMMU support
+Subject: [PATCH 05/06] iommu/mediatek: Add MT6789 IOMMU support
 
 Add platform data for the MediaTek MT6789 multimedia IOMMU (disp_iommu
 at 0x14016000) supporting 34-bit IOVA / 35-bit physical address
@@ -18,7 +19,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 30 insertions(+)
 
 diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index 4236d31..3e7d621 100644
+index 4236d3190..3e7d621b3 100644
 --- a/drivers/iommu/mtk_iommu.c
 +++ b/drivers/iommu/mtk_iommu.c
 @@ -168,6 +168,7 @@
@@ -72,6 +73,3 @@ index 4236d31..3e7d621 100644
  	{ .compatible = "mediatek,mt6795-m4u", .data = &mt6795_data},
  	{ .compatible = "mediatek,mt6893-iommu-mm", .data = &mt6893_data},
  	{ .compatible = "mediatek,mt8167-m4u", .data = &mt8167_data},
--- 
-2.43.0
-

@@ -1,6 +1,6 @@
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:16:56 +0000
-Subject: [PATCH 02/07] dt-bindings: memory: mediatek: Add MT6789 SMI
+Subject: [PATCH 02/06] dt-bindings: memory: mediatek: Add MT6789 SMI
  compatibles
 
 Document mediatek,mt6789-smi-common, mediatek,mt6789-smi-larb, and

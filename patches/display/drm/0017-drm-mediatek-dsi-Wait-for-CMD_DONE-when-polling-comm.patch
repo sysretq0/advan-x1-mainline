@@ -1,7 +1,8 @@
+From 0f65dba679c2ce3b62d78ecc3c9d56601e65b38f Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 25 Dec 2026 10:17:35 +0000
-Subject: [PATCH 17/18] drm/mediatek: dsi: Wait for CMD_DONE when polling
- commands on MT6789
+Subject: [PATCH 17/18] drm/mediatek: dsi: Wait for CMD_DONE when polling commands on
+ MT6789
 
 On MediaTek MT6789, mtk_dsi_host_send_cmd() previously polled
 !(DSI_INTSTA & DSI_BUSY) immediately after mtk_dsi_start(). Because
@@ -31,7 +32,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  2 files changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index fa9fee2..677821a 100644
+index 59a317baf..2909f999d 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -731,12 +731,12 @@ static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
@@ -64,7 +65,7 @@ index fa9fee2..677821a 100644
  		ret = readl_poll_timeout(dsi->regs + DSI_INTSTA, val,
  					 !(val & DSI_BUSY), 100, t * 1000);
  		if (ret) {
-@@ -1428,8 +1430,22 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
+@@ -1371,8 +1373,22 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
  		u32 val;
  		int ret;
  
@@ -90,7 +91,7 @@ index fa9fee2..677821a 100644
  			drm_warn(dsi->bridge.dev,
  				 "DSI command timeout: intsta=0x%08x dbg6=0x%08x\n",
 diff --git a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
-index 83bc0d6..01f314d 100644
+index 83bc0d642..01f314dd3 100644
 --- a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 +++ b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 @@ -418,6 +418,7 @@ static int icnl9922c_unprepare(struct drm_panel *panel)
@@ -101,6 +102,3 @@ index 83bc0d6..01f314d 100644
  	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
  	mipi_dsi_msleep(&dsi_ctx, 20);
  	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
--- 
-2.43.0
-

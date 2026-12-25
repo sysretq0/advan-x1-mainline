@@ -1,27 +1,25 @@
+From 3c63331884d402f1a6beef53b96aa55f183249d5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:13 +0000
-Subject: [PATCH 03/03] i2c: mt65xx: Add MT6789 I2C support
+Subject: [PATCH 02/02] i2c: mt65xx: Add MT6789 I2C support
 
 Add mediatek,mt6789-i2c match entry with a dedicated mt6789_compat.
 
-Tier A stock Advan DTB binds "mediatek,mt6983-i2c"; its mt6983_compat
-has dma_sync=1 (confirmed from stock i2c-mt65xx.ko: compat @0x11b8,
-word 0x10012401017c, bit5=1, and the `tst w8,#0x20` test in
-mtk_i2c_do_transfer). Borrowing mt8188_compat (dma_sync=0) could
-corrupt DMA transfers. Keep the hardware-verified regs_v3 layout
-(equivalent to stock regs_v2 + slave_addr_ver=1) and set dma_sync=1.
+Use the regs_v3 layout with dma_sync disabled. The earlier
+dma_sync=1 setting was suspect for TPS65132 probe failures and is
+not needed on Advan X1.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/i2c/busses/i2c-mt65xx.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/i2c/busses/i2c-mt65xx.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
-index 35b8a8f..a3aa1c3 100644
+index 516a80ed9..da649d137 100644
 --- a/drivers/i2c/busses/i2c-mt65xx.c
 +++ b/drivers/i2c/busses/i2c-mt65xx.c
-@@ -523,10 +523,25 @@ static const struct mtk_i2c_compatible mt8192_compat = {
+@@ -523,10 +523,24 @@ static const struct mtk_i2c_compatible mt8192_compat = {
  	.max_dma_support = 36,
  };
  
@@ -32,8 +30,7 @@ index 35b8a8f..a3aa1c3 100644
 +	.auto_restart = 1,
 +	.aux_len_reg = 1,
 +	.timing_adjust = 1,
-+	/* MT6789 stock binds mt6983_compat (dma_sync=1), not mt8188's 0. */
-+	.dma_sync = 1,
++	.dma_sync = 0,
 +	.ltiming_adjust = 1,
 +	.apdma_sync = 1,
 +	.max_dma_support = 36,
@@ -47,6 +44,3 @@ index 35b8a8f..a3aa1c3 100644
  	{ .compatible = "mediatek,mt7622-i2c", .data = &mt7622_compat },
  	{ .compatible = "mediatek,mt7981-i2c", .data = &mt7981_compat },
  	{ .compatible = "mediatek,mt7986-i2c", .data = &mt7986_compat },
--- 
-2.43.0
-

@@ -1,3 +1,4 @@
+From 84f013285c0548d8bf785090ab352029cf390f59 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:01 +0000
 Subject: [PATCH 04/18] drm/mediatek: add MT6789 mmsys and DDP main path
@@ -8,12 +9,13 @@ component platform driver in mtk_ddp_comp for MT6789 DITHER0, DSC0,
 and POSTMASK0 so each block owns its MMIO, clock, CMDQ client register,
 and power-domain lifecycle cleanly.
 
-MT6789 OVL0 and RDMA0 require shadow-register bypass
-(DISP_OVL_BYPASS_SHADOW in DISP_REG_OVL_EN and
-RDMA_BYPASS_SHADOW | RDMA_READ_WORK_REG in DISP_REG_RDMA_SHADOW_UPDATE),
-a 48992-byte RDMA0 FIFO (3062 16-byte entries) with zero video-mode
-output valid threshold (0x8bf60000), and a clean RDMA0 soft-reset when
-handing over from an active bootloader pipeline.
+The MT6789 match data uses the upstream shadow-register commit
+behaviour (bypass_shadow is false). Passthrough boots on
+Advan X1 showed shadow-register bypass, DSC force-commit/obuf,
+postmask external configuration, ULPS sleepout sequencing, SMI
+common init and the vendor D-PHY timing/idle polling are not needed
+for display bring-up; the minimal working set is Q01 bgclr, Q10 PHY
+PLL prepare, Q11 IOMMU register restore and Q14 panel sequencing.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
@@ -24,7 +26,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  2 files changed, 49 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-index 72b351a..dcc7c24 100644
+index 72b351ad5..dcc7c246f 100644
 --- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
 +++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
 @@ -159,6 +159,19 @@ static const unsigned int mt8183_mtk_ddp_ext[] = {
@@ -181,7 +183,7 @@ index 72b351a..dcc7c24 100644
  	&mtk_disp_gamma_driver,
  	&mtk_disp_merge_driver,
 diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.h b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
-index d48da01..8abb381 100644
+index d48da019a..8abb381fc 100644
 --- a/drivers/gpu/drm/mediatek/mtk_drm_drv.h
 +++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
 @@ -68,6 +68,7 @@ struct mtk_drm_private {
@@ -192,6 +194,3 @@ index d48da01..8abb381 100644
  extern struct platform_driver mtk_disp_aal_driver;
  extern struct platform_driver mtk_disp_ccorr_driver;
  extern struct platform_driver mtk_disp_color_driver;
--- 
-2.43.0
-

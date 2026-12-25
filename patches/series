@@ -62,7 +62,6 @@ nvmem/0003-nvmem-add-MediaTek-MT6358-MT6366-PMIC-eFuse-driver.patch
 maintainers/0001-MAINTAINERS-add-MT6789-and-MT6358-MT6366-entries.patch
 display/soc/0001-soc-mediatek-mutex-Defer-when-mutex-device-is-not-pr.patch
 display/drm/0001-drm-mediatek-Defer-probe-until-disp-mutex-device-is-.patch
-display/i2c/0001-i2c-mt65xx-Avoid-looking-up-child-vbus-supply-as-bus.patch
 display/smi-iommu/0001-iommu-mediatek-Restore-IOMMU-registers-even-when-wr_.patch
 display/soc/0002-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 display/soc/0003-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -70,7 +69,7 @@ display/drm/0002-dt-bindings-display-mediatek-add-MT6789-DDP-compatib.patch
 display/drm/0003-dt-bindings-display-mediatek-dsi-add-MT6789-compatib.patch
 display/panel/0001-dt-bindings-display-panel-Add-Chipone-ICNL9922C-bind.patch
 display/phy/0001-dt-bindings-phy-mediatek-dsi-phy-Add-MT6789-compatib.patch
-display/i2c/0002-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
+display/i2c/0001-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
 display/pwm/0001-dt-bindings-pwm-mediatek-disp-Add-MT6789-compatible.patch
 display/smi-iommu/0002-dt-bindings-memory-mediatek-Add-MT6789-SMI-compatibl.patch
 display/smi-iommu/0003-dt-bindings-memory-mediatek-Document-MT6789-SMI-2x1-.patch
@@ -88,17 +87,16 @@ display/drm/0011-drm-mediatek-aal-add-MT6789-support.patch
 display/phy/0002-phy-mediatek-mipi-dsi-Add-MT6789-MIPI-TX-PHY-support.patch
 display/panel/0002-drm-panel-Add-Chipone-ICNL9922C-MIPI-DSI-panel-drive.patch
 display/drm/0012-drm-mediatek-Add-MT6789-DSI-and-hardware-DSC-1.1-sup.patch
-display/i2c/0003-i2c-mt65xx-Add-MT6789-I2C-support.patch
+display/i2c/0002-i2c-mt65xx-Add-MT6789-I2C-support.patch
 display/pwm/0002-pwm-mediatek-disp-Add-MT6789-DISP-PWM-support.patch
 display/smi-iommu/0004-memory-mtk-smi-Add-MT6789-SMI-support.patch
 display/smi-iommu/0005-iommu-mediatek-Add-MT6789-IOMMU-support.patch
 display/mailbox/0002-mailbox-mediatek-add-MT6789-GCE-platform-data.patch
-display/smi-iommu/0006-memory-mtk-smi-Initialize-MT6789-SMI-common-arbiter-.patch
-display/smi-iommu/0007-memory-mtk-smi-Support-MT6789-2x1-SMI-sub-commons-an.patch
+display/smi-iommu/0006-memory-mtk-smi-Support-MT6789-2x1-SMI-sub-commons-an.patch
 display/soc/0006-soc-mediatek-mutex-mmsys-Restore-MT6789-DSI0-mutex-m.patch
 display/phy/0003-phy-mediatek-mipi-dsi-Sequence-MT6789-ULPS-lane-isol.patch
 display/drm/0013-drm-mediatek-dsi-Fix-MT6789-runtime-PM-and-suspend-r.patch
-display/drm/0014-drm-mediatek-Bypass-MT6789-DDP-shadow-registers-on-c.patch
+display/drm/0014-drm-mediatek-Add-MT6789-DDP-shadow-bypass-data-disab.patch
 display/drm/0015-drm-mediatek-Restore-MT6789-OVL-COLOR-POSTMASK-and-D.patch
 display/drm/0016-drm-mediatek-Restore-MT6789-RDMA-OVL-and-DSI-cold-st.patch
 display/drm/0017-drm-mediatek-dsi-Wait-for-CMD_DONE-when-polling-comm.patch

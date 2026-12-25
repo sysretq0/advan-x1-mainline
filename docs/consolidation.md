@@ -212,7 +212,7 @@ Register data is still inherited and unproven.
 
 | Topic | Patches | Notes |
 |---|---|---|
-| display | 43 + 2 DTS | split per subsystem (soc/drm/phy/panel/i2c/pwm/smi-iommu/mailbox/regulator) with DTS companions in drm and mailbox; DDP per-component split sound, quirk layer parked in effect, PHY per-SoC file with old content verbatim |
+| display | 41 + 2 DTS | split per subsystem (soc/drm/phy/panel/i2c/pwm/smi-iommu/mailbox/regulator) with DTS companions in drm and mailbox; DDP per-component split sound, minimal quirk set Q01+Q10+Q11+Q14 folded in, PHY per-SoC file with old content verbatim |
 | arm64-dts | 3 | SoC binding and SoC/board base only; per-topic DTS companions moved into subsystem topics, boundary-only |
 | touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
 | power | 9 | phase3 per-chip quirk split since batch 2, rename-first; real deltas boot-needed |
@@ -309,13 +309,17 @@ Display success is picture on repeated boots, TPS65132-ok
 and DSI-bound, not one clean run. The vblank stall and
 TPS65132 -ENXIO are intermittent and independent; group
 bisect at 2-3 boots cannot discriminate. Touch phase3
-needs counted suspend/resume cycles. Any minimal
-quirk-set reduction (absorb Q09-Q11, ditch the rest) is
-this category, not the one-boot list.
+needs counted suspend/resume cycles. The minimal
+quirk set Q01+Q10+Q11+Q14 was folded into the series
+2026-12-26 after the experiment series; its
+intermittent-failure rate still needs counted boots.
 
 ### Separate experiments (not in this series)
 
-- Minimal quirk set: Q01-Q14 equivalents all retained.
+- Minimal quirk set: folded into the series
+  (Q01+Q10+Q11+Q14); disabled quirk infrastructure
+  remains as dead flag-gated data, removal is
+  separate cleanup.
 - Phase3 display PHY content (different code, not the
   file split): counted boots + resume cycles if ever.
 - SCP remoteproc enabling: set CONFIG_MTK_SCP_RV55,

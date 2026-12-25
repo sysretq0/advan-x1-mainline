@@ -1,20 +1,18 @@
+From b78d45ea44ecd2561c00692c482b0f02d43d7e23 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 25 Dec 2026 10:17:34 +0000
-Subject: [PATCH 16/18] drm/mediatek: Restore MT6789 RDMA, OVL, and DSI
- cold-start registers
+Subject: [PATCH 16/18] drm/mediatek: Restore MT6789 RDMA, OVL, and DSI cold-start
+ registers
 
-When MT6789_POWER_DOMAIN_DISP powers off during s2idle system suspend,
-bootloader-initialized display pipeline registers reset to 0x0. Restore
-the remaining RDMA0, OVL0, and DSI0 cold-start registers verified
-against live MT6789 stock Android mtcmos-on state and mediatek_v2:
+Add MT6789 RDMA cold-start register definitions and the gated
+restore path for RDMA pixel format, GMC and SRAM cascade values,
+following downstream MT6789 register values.
 
-- RDMA0: set RDMA_RG_PIXEL_10_BIT in DISP_REG_RDMA_GLOBAL_CON (MT6789
-  OVL0 outputs 10-bit to RDMA0 regardless of panel bpc) and restore
-  DISP_RDMA_MEM_GMC_SETTING_0/1/2 and DISP_RDMA_SRAM_CASCADE.
-- OVL0: restore DISP_REG_OVL_RDMA_GMC and DISP_REG_OVL_RDMA_FIFO_CTRL
-  for each layer in mtk_ovl_start().
-- DSI0: set MM_RST_SEL in DSI_DEBUG_SEL alongside
-  DSI_CM_WAIT_FIFO_FULL_EN in mtk_dsi_enable().
+mt6789_cold_start is false for MT6789, and the DSI MM_RST_SEL /
+command FIFO writes are gated by the disabled vendor D-PHY timing
+flag: counted passthrough boots on Advan X1 showed these are not
+needed for display bring-up. The OVL RDMA GMC write in
+mtk_ovl_start() remains unconditional.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
@@ -25,7 +23,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  3 files changed, 37 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index 2d597f4..cfd8f26 100644
+index 77e313666..c60eac5ad 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -45,6 +45,9 @@
@@ -61,7 +59,7 @@ index 2d597f4..cfd8f26 100644
  	if (ovl->data->bypass_shadow)
  		en |= DISP_OVL_BYPASS_SHADOW;
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
-index 09343a4..8f29227 100644
+index 9fd5e217d..a7963e4c4 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
 @@ -29,6 +29,7 @@
@@ -121,14 +119,14 @@ index 09343a4..8f29227 100644
  static unsigned int rdma_fmt_convert(struct mtk_disp_rdma *rdma,
 @@ -409,6 +429,7 @@ static const struct mtk_disp_rdma_data mt6789_rdma_driver_data = {
  	.num_formats = ARRAY_SIZE(mt8173_formats),
- 	.bypass_shadow = true,
- 	.zero_fifo_threshold = true,
-+	.mt6789_cold_start = true,
+ 	.bypass_shadow = false,
+ 	.zero_fifo_threshold = false,
++	.mt6789_cold_start = false,
  };
  
  static const struct mtk_disp_rdma_data mt8173_rdma_driver_data = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index a550cc1..fa9fee2 100644
+index 888c8bdf8..59a317baf 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -163,6 +163,8 @@
@@ -153,6 +151,3 @@ index a550cc1..fa9fee2 100644
  }
  
  static void mtk_dsi_disable(struct mtk_dsi *dsi)
--- 
-2.43.0
-

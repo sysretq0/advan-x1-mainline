@@ -1,3 +1,4 @@
+From c145c24e3b92d1a25074d6cc7991b3a3db05ae48 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:02 +0000
 Subject: [PATCH 05/18] drm/mediatek: add MT6789 DDP component and DSC support
@@ -8,12 +9,13 @@ component platform driver in mtk_ddp_comp for MT6789 DITHER0, DSC0,
 and POSTMASK0 so each block owns its MMIO, clock, CMDQ client register,
 and power-domain lifecycle cleanly.
 
-MT6789 OVL0 and RDMA0 require shadow-register bypass
-(DISP_OVL_BYPASS_SHADOW in DISP_REG_OVL_EN and
-RDMA_BYPASS_SHADOW | RDMA_READ_WORK_REG in DISP_REG_RDMA_SHADOW_UPDATE),
-a 48992-byte RDMA0 FIFO (3062 16-byte entries) with zero video-mode
-output valid threshold (0x8bf60000), and a clean RDMA0 soft-reset when
-handing over from an active bootloader pipeline.
+The MT6789 match data uses the upstream shadow-register commit
+behaviour (bypass_shadow is false). Passthrough boots on
+Advan X1 showed shadow-register bypass, DSC force-commit/obuf,
+postmask external configuration, ULPS sleepout sequencing, SMI
+common init and the vendor D-PHY timing/idle polling are not needed
+for display bring-up; the minimal working set is Q01 bgclr, Q10 PHY
+PLL prepare, Q11 IOMMU register restore and Q14 panel sequencing.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
@@ -24,7 +26,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  2 files changed, 83 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index 2826145..fab2a93 100644
+index 282614507..fab2a936d 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 @@ -7,6 +7,8 @@
@@ -129,7 +131,7 @@ index 2826145..fab2a93 100644
 +	},
 +};
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
-index 3f3d43f..4652472 100644
+index 3f3d43f43..465247212 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
 @@ -350,6 +350,7 @@ static inline void mtk_ddp_comp_encoder_index_set(struct mtk_ddp_comp *comp)
@@ -140,6 +142,3 @@ index 3f3d43f..4652472 100644
  int mtk_ddp_comp_init(struct device *dev, struct device_node *comp_node, struct mtk_ddp_comp *comp,
  		      unsigned int comp_id);
  enum mtk_ddp_comp_type mtk_ddp_comp_get_type(unsigned int comp_id);
--- 
-2.43.0
-
