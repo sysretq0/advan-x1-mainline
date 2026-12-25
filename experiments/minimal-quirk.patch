@@ -1,16 +1,17 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q10+Q11+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q02+Q08+Q10+Q11+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q10 + Q11 + the shadow-bypass datapath mechanism only.
+End state: Q02 + Q08 + Q10 + Q11 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
-Shadow bypass alone was not enough (lit-but-blank), so Q02 DSC is
-kept as the next single variable.
+Shadow bypass and Q02 DSC were not enough (lit-but-blank,
+vblank timeout, also on passthrough), so Q08 ULPS is kept as
+the next single variable.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
@@ -18,6 +19,9 @@ are removed, restoring upstream-base behavior where one exists.
 Kept:
   Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT in
        mtk_dsc_start stays (unconditional in v2), untouched.
+  Q08  need_sleepout_ulps stays true, lane_ready clk_hs stays,
+       PHY power_on_signal stays clock-lane mode only with lanes
+       SW-isolated until ULPS sleepout releases them, untouched.
   Q10  phy-mtk-mipi-dsi-mt6789 PLL prepare early return when
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
@@ -39,12 +43,6 @@ Ditched:
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
        the poweron bootloader MODE-stop branch, clk_hs and INTEN/
        INTSTA clear from drm/0012; upstream reset+set_cmd_mode kept.
-  Q08  need_sleepout_ulps off and the lane_ready clk_hs added with it
-       removed, restoring base direct ULP leave/enter; PHY
-       power_on_signal restored to pre-phy/0003 PRE_OE + SW_CTL_EN
-       release, otherwise cold-start lanes stay SW-isolated with no
-       sleepout sequence left to release them. set_mode submode
-       infrastructure is left in place, dead, as in phase3.
   Q09  mt6789_dphy_timing + poll_for_idle flipped false: vendor
        D-PHY timing/CONT_DET=3, DSI_CM_WAIT_FIFO_FULL_EN,
        MM_RST_SEL, DIS_EOT suppression, DSI_WMEM_CONTI,
@@ -64,7 +62,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
+  Q02+Q08+Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -111,15 +109,7 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_d
 index 677821aa4..cbbb7c63e 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -820,7 +820,6 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
- 		dsi->lanes_ready = true;
- 		mtk_dsi_rxtx_control(dsi);
- 		usleep_range(30, 100);
--		mtk_dsi_clk_hs_mode(dsi, 0);
- 		mtk_dsi_reset_dphy(dsi);
- 		if (dsi->driver_data->need_sleepout_ulps) {
- 			u32 wake_up_prd = (dsi->data_rate / 1000) / (1024 * 8) + 1;
-@@ -929,18 +928,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -929,18 +929,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  		       dsi->regs + dsi->driver_data->reg_shadow_dbg_off);
  	}
  
@@ -138,7 +128,7 @@ index 677821aa4..cbbb7c63e 100644
  	mtk_dsi_reset_engine(dsi);
  	/*
  	 * mtk_dsi_reset_engine() leaves DSI_MODE_CTRL alone, so a video mode
-@@ -950,9 +937,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -950,9 +938,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	 */
  	mtk_dsi_set_cmd_mode(dsi);
  
@@ -148,7 +138,7 @@ index 677821aa4..cbbb7c63e 100644
  	mtk_dsi_phy_timconfig(dsi);
  
  	mtk_dsi_ps_control(dsi, true);
-@@ -1215,45 +1199,6 @@ unsigned int mtk_dsi_encoder_index(struct device *dev)
+@@ -1215,45 +1200,6 @@ unsigned int mtk_dsi_encoder_index(struct device *dev)
  	return encoder_index;
  }
  
@@ -194,7 +184,7 @@ index 677821aa4..cbbb7c63e 100644
  static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
  {
  	int ret;
-@@ -1264,8 +1209,6 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
+@@ -1264,8 +1210,6 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
  	if (ret)
  		return ret;
  
@@ -203,14 +193,13 @@ index 677821aa4..cbbb7c63e 100644
  	return device_reset_optional(dev);
  }
  
-@@ -1647,7 +1590,7 @@ static const struct mtk_dsi_driver_data mt6789_dsi_driver_data = {
+@@ -1647,7 +1591,7 @@ static const struct mtk_dsi_driver_data mt6789_dsi_driver_data = {
  	.has_shadow_ctl = true,
  	.has_size_ctl = true,
  	.cmdq_long_packet_ctl = true,
--	.need_sleepout_ulps = true,
+ 	.need_sleepout_ulps = true,
 -	.mt6789_dphy_timing = true,
 -	.poll_for_idle = true,
-+	.need_sleepout_ulps = false,
 +	.mt6789_dphy_timing = false,
 +	.poll_for_idle = false,
  };
@@ -341,40 +330,3 @@ index 1271f3e6c..e936e78a4 100644
  };
  
  static const struct mtk_smi_common_plat mtk_smi_sub_common_mt6789 = {
-diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
-index 2d5bb8b72..670559d7e 100644
---- a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
-+++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt6789.c
-@@ -166,10 +166,29 @@ static void mtk_mipi_tx_power_on_signal_mt6789(struct phy *phy)
- 	void __iomem *base = mipi_tx->regs;
- 
- 	/*
--	 * Configure clock-lane mode only. On cold-start or resume, lanes stay
--	 * isolated under SW_CTL_EN until mtk_dsi sequences PRE_OE and releases
--	 * SW_CTL_EN during ULPS sleepout.
-+	 * Only toggle PRE_OE if lanes were isolated in SW control (cold start
-+	 * or resume from power-off). Live bootloader handover keeps PRE_OE as
-+	 * programmed by LK.
- 	 */
-+	if (readl(base + MIPITX_D0_SW_CTL_EN) & DSI_SW_CTL_EN) {
-+		mtk_phy_set_bits(base + MIPITX_D2_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D2C_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D0_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D0C_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_CK_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_CKC_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D1_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D1C_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D3_SW_LPTX_PRE_OE, BIT(0));
-+		mtk_phy_set_bits(base + MIPITX_D3C_SW_LPTX_PRE_OE, BIT(0));
-+
-+		mtk_phy_clear_bits(base + MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
-+		mtk_phy_clear_bits(base + MIPITX_D1_SW_CTL_EN, DSI_SW_CTL_EN);
-+		mtk_phy_clear_bits(base + MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
-+		mtk_phy_clear_bits(base + MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
-+		mtk_phy_clear_bits(base + MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
-+	}
-+
- 	mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
- }
- 
