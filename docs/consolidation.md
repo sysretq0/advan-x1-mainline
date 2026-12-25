@@ -137,6 +137,57 @@ _ck parent-name fix).
 - No full kernel build was run for this branch; CI
   builds it.
 
+## Arm64-dts node audit vs phase3 (2026-12-25)
+
+Node-by-node comparison of the v2 DTS (`dts/mt6789.dtsi`
+2,209 lines + `dts/mt6789-advan-x1.dts` 1,372 lines)
+against the phase3-quirks DTS synced onto the same
+baseline (1,006 + 1,336 lines), matching nodes by path
+or unique label and comparing direct properties.
+Method limit: SoC and board files are merged before
+comparison, so board overrides appear as `&label` nodes;
+child nodes are counted separately. Counts: v2 471
+nodes, phase3 366 nodes; 173 identical properties,
+22 phase3-subset, 3 v2-subset, 68 differing, 205
+v2-only, 100 phase3-only.
+
+Taken: nothing. The 173 identical nodes are already
+identical, so there is no smaller phase3 form to take.
+The 22 phase3-subset nodes are not identical: phase3
+omits properties v2 carries, and none was proven to be
+a binding default, so taking them would change the DTB
+and is boot-needed, not equivalence. The omissions are
+the display/SPI aliases, `cpu-idle-states` on all 8
+CPUs, `mediatek,pad-select` on spi0, i2c6 and
+TPS65132 pinctrl, `regulator-boot-on` on TPS65132
+outp/outn, pwrap `status = "okay"`, six PMIC
+`regulator-ramp-delay` values, and the sensorhub
+`memory-region`. Several are known load-bearing
+(TPS65132 wakeup, idle states), so the subset form is
+rejected, not deferred as cleanup.
+
+Differing nodes (68), listed boot-needed, not taken:
+`/psci`, `/timer`, `/soc/performance-controller@11bc10`, `/soc/interrupt-controller@c000000`, `/soc/clock-controller@10000000`, `/soc/clock-controller@10001000`, `/soc/syscon@10006000`, `/soc/clock-controller@1000c000`, `/soc/pinctrl@10005000`, `/soc/watchdog@10007000`, `/soc/keyboard@10010000`, `/soc/mailbox@10228000`, `/soc/pwrap@10026000`, `/soc/sensorhub@10724000`, `/soc/serial@11002000`, `/soc/spi@1100a000`, `/soc/auxadc@11001000`, `/soc/thermal-sensor@1100b000`, `/soc/pwm@1100e000`, `/soc/gpu@13000000`, `/soc/clock-controller@13fbf000`, `/soc/efuse@11c10000`, `/soc/clock-controller@1101b000`, `/soc/clock-controller@11e02000`, `/soc/clock-controller@11eb4000`, `/soc/clock-controller@11f01000`, `/soc/i2c@11e00000`, `/soc/i2c@11017000`, `/soc/i2c@1101a000`, `/soc/dsi-phy@11f60000`, `/soc/syscon@14000000`, `/soc/mutex@14001000`, `/soc/smi@14002000`, `/soc/smi@14003000`, `/soc/smi@14004000`, `/soc/ovl@14005000`, `/soc/rdma@14007000`, `/soc/color@14009000`, `/soc/ccorr@1400b000`, `/soc/aal@1400c000`, `/soc/gamma@1400d000`, `/soc/postmask@1400e000`, `/soc/dither@1400f000`, `/soc/dsc@14012000`, `/soc/dsi@14013000`, `/soc/iommu@14016000`, `/soc/smi@1401b000`, `/soc/smi@1401c000`, `/chosen`, `/backlight`, `/reserved-memory/ramoops@48090000`, `/reserved-memory/memory@8c000000`, `/reserved-memory/memory@8e000000`, `/reserved-memory/memory@8f000000`, `/reserved-memory/memory@bf800000`, `/reserved-memory/memory@dc000000`, `/reserved-memory/memory@ddc00000`, `/reserved-memory/memory@de800000`, `/reserved-memory/memory@e3200000`, `/memory@40000000`, `/&uart0`, `/&pwrap/pmic`, `/&pwrap/pmic/efuse`, `/&pwrap/pmic/regulators/vmodem`, `/&pwrap/pmic/regulators/vsram-others`, `/&pwrap/pmic/regulators/vsram-proc11`, `/&pwrap/pmic/regulators/vsram-proc12`, `/&pwrap/pmic/regulators/vsram-core`.
+
+V2-only (205) is mostly the completeness phase3 lacks:
+79 soc nodes (multimedia, modem, connsys, audio, media
+and their clocks/SMI), 45 pinctrl states, 23
+reserved-memory carveouts, 20 PMIC/regulator nodes,
+idle-states, sound, usb and mmc nodes. Phase3-only
+(100) is mostly placement form, not missing hardware:
+60 soc nodes including display `ports/port/endpoint`
+graph nodes and power-domain nodes named by
+`MT6789_POWER_DOMAIN_*` unit addresses, 12 pinctrl
+pin-group children, 6 thermal zones (ap/ltepa NTC and
+PMIC pmu/vcore/vproc/vgpu), 2 reserved-memory regions.
+Adopting any of those forms changes node paths or
+properties and is a boot-needed delta per topic, to be
+taken only where a log diff or binding argument
+implicates it, not as a bulk shrink. Conclusion: the
+2,342 vs 3,581 line gap is completeness and proven
+properties, not removable fat; no equivalence-proven
+shrink exists.
+
 ## Classification
 
 ### Upstream-shaped
