@@ -6,6 +6,7 @@ Subject: [PATCH 03/04] dt-bindings: iio: Add MediaTek MT6789 SCP RV55 sensorhub
 Add devicetree schema for the MediaTek MT6789 System Control Processor
 (SCP RV55) hardware mailbox and DRAM ring-buffer sensorhub interface.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../iio/mediatek,mt6789-scp-sensorhub.yaml    | 89 +++++++++++++++++++

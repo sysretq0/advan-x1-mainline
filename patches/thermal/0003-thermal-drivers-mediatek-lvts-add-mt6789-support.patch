@@ -6,6 +6,7 @@ Add LVTS thermal controller data, V5 manual RCK calibration, and OF match
 entry for the MediaTek MT6789 SoC (4 controllers, 13 sensors in filtered
 mode).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/thermal/mediatek/lvts_thermal.c | 249 ++++++++++++++++++++

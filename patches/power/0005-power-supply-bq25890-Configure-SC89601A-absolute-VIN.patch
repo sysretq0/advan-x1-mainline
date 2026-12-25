@@ -16,6 +16,7 @@ absolute VINDPM from the TCPM supplier's negotiated voltage (8.2 V for
 9 V USB-PD, 4.3 V for 5 V/unplugged) while clamping IINLIM to SC89601A's
 3.0 A hardware maximum.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/power/supply/bq25890_charger.c | 45 ++++++++++++++++++++++++--

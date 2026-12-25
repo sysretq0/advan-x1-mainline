@@ -7,7 +7,7 @@ firmware images through the remoteproc framework, loads the reserved SCP
 DRAM window, writes the SRAM boot copy and region information words, and
 controls the SRAM power and core reset registers directly.
 
-AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  drivers/remoteproc/Kconfig        |   9 +

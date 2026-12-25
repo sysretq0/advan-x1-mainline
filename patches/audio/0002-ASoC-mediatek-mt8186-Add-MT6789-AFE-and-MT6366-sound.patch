@@ -15,6 +15,7 @@ including AFE_AUD_PAD_TOP) to mt8186-afe-pcm, and add the mt6789-mt6366
 machine driver with common FE playback/capture ops, PCM constraints,
 and AFE runtime PM resume across card registration.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/mediatek/Kconfig                 |  11 +

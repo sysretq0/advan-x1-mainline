@@ -20,6 +20,7 @@ AVCVLD, AVCMV, PP, and MISC MMIO blocks directly:
 - Uses the AVCVLD hardware barrel shifter and reordering/weight-table
   engines for slice header parsing and triggers GIC SPI 458 completion.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../media/platform/mediatek/vcodec/Kconfig    |    2 +

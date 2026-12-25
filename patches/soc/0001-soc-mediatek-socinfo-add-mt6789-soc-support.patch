@@ -5,6 +5,7 @@ Subject: [PATCH 01/03] soc: mediatek: socinfo: add MT6789 SoC support
 Add MediaTek MT6789 (Helio G99) entry to the socinfo lookup table
 matching the non-secure eFuse words at offsets 0x4c and 0x50.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/soc/mediatek/mtk-socinfo.c | 1 +

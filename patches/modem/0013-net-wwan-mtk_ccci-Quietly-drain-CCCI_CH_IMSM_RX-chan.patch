@@ -10,6 +10,7 @@ and hex dumps in dmesg.
 
 Define CCCI_CH_IMSM_RX (169) and drain it quietly at debug level.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      | 1 +

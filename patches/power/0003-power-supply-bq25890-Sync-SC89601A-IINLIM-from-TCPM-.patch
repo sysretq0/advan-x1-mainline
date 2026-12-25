@@ -23,6 +23,7 @@ VREGN), causing the BQ25890 thermistor table to report a bogus -21.0 C
 temperature and register a bogus thermal zone. Omit POWER_SUPPLY_PROP_TEMP
 when SC89601A reports F_TSPCT == 0x7f at init.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/power/supply/bq25890_charger.c | 102 +++++++++++++++++++++++++

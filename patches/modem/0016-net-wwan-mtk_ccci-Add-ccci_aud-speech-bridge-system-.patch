@@ -17,6 +17,7 @@ SMS, and VoLTE):
 - Wire a platform .shutdown callback to quiesce CCIF/DPMAIF IRQs and
   WWAN interfaces cleanly on reboot without powering off live MD MTCMOS.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/Makefile          |   2 +-

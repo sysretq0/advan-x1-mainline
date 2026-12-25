@@ -22,6 +22,7 @@ Add MTK_SCPD_ACTIVE_WAKEUP to MT6789_POWER_DOMAIN_MD so genpd leaves MD
 MTCMOS on across s2idle when the modem is running (while keeping it off
 when the modem is parked via runtime PM).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 3 ++-

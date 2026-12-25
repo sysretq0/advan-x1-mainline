@@ -9,6 +9,7 @@ devm_work_autocancel() (dropping the custom cancel_work_sync devm
 action), and guard/scoped_guard(mutex) from <linux/cleanup.h> while
 preserving the unlock-before-disable_irq() ordering.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/input/touchscreen/chipone_icnl9922c.c | 192 +++++++++---------

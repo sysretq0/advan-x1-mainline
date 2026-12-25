@@ -12,6 +12,7 @@ MT6789 MFG1 power domain hardware-resets MFG_TOP_CONFIG (0x13fbf000)
 back to gated BG3D and default external CG settings, which must be
 restored before GPU_CMD_SOFT_RESET.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/gpu/drm/panfrost/panfrost_drv.c | 10 ++++++++++

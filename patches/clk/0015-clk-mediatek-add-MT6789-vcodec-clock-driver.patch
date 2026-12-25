@@ -5,6 +5,7 @@ Subject: [PATCH 15/15] clk: mediatek: add MT6789 vcodec clock driver
 
 Add the MediaTek MT6789 vcodec multimedia clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile            |   2 +-

@@ -5,7 +5,7 @@ Subject: [PATCH 01/04] dt-bindings: remoteproc: mediatek: add MT6789 SCP
 Document the MT6789 SCP RV55 node with its SRAM, core, clock and system
 registers plus the two raw firmware images.
 
-AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  .../remoteproc/mediatek,mt6789-scp.yaml       | 76 +++++++++++++++++++

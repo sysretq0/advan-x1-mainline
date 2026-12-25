@@ -14,6 +14,7 @@ inadvertently disabling hardware long-press reset.
 
 Use the correct bit positions for mt6358_regs.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/input/keyboard/mtk-pmic-keys.c | 10 +++++++---

@@ -19,6 +19,7 @@ Apply the 68-year offset directly on register read/write and advertise
 the full hardware 1968..2095 range so MediaTek bootloader, Android, and
 mainline Linux share the hardware RTC consistently.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/rtc/rtc-mt6397.c | 19 +++++++++++--------

@@ -7,6 +7,7 @@ thermal sensor driver. Split out of the old combined
 nvmem/thermal bindings patch during consolidation; the eFuse
 and accdet binding parts stay with their topics.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...tree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml | 70 ++++++++++++++++++++

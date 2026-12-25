@@ -5,6 +5,7 @@ Subject: [PATCH 04/15] clk: mediatek: add MT6789 topckgen clock driver
 
 Add the MediaTek MT6789 topckgen mux and divider clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile              |   2 +-

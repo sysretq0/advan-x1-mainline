@@ -12,6 +12,7 @@ one clock, the 66M AP bus clock, matching phase3. Unused-clock
 gating behavior for scp_sel changes and needs a boot test.
 Listed, not hidden.
 
+Assisted-by: CoreShift:muse-spark-1.3
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/clk-mt6789-topckgen.c | 6 +-----

@@ -15,6 +15,7 @@ generic GENPD_FLAG_NO_ATTACH_POWER_ON flag in pm_domain.h / pmdomain/core.c
 and wire MTK_SCPD_NO_ATTACH_POWER_ON + MTK_SCPD_ACTIVE_WAKEUP on
 MT6789_POWER_DOMAIN_CONN.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pmdomain/core.c | 2 +-

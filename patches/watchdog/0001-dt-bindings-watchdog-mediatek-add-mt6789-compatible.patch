@@ -7,6 +7,7 @@ syscon/simple-mfd compatible form and optional reboot-mode child node
 used by TOPRGU WDT_NONRST_REG (offset 0x24) for bootloader/recovery
 reboot reasons.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...n/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 9 +++++++++

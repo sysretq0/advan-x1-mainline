@@ -5,6 +5,7 @@ Subject: [PATCH 06/15] clk: mediatek: add MT6789 imp_iic_wrap clock driver
 
 Add the MediaTek MT6789 IMP I2C wrapper clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile                 |  2 +-

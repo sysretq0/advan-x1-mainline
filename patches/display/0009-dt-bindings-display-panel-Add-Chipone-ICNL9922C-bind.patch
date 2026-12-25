@@ -6,6 +6,7 @@ Subject: [PATCH 09/43] dt-bindings: display: panel: Add Chipone ICNL9922C
 Add devicetree schema for the Chipone ICNL9922C 1080x2460 MIPI-DSI
 LCD panel.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../display/panel/chipone,icnl9922c.yaml      | 72 +++++++++++++++++++

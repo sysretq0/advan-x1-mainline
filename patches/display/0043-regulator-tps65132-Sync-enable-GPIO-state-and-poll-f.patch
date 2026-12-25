@@ -21,6 +21,7 @@ the I2C slave is awake and fails permanently with -ENXIO.
   -ETIMEDOUT after ENP is confirmed high so slow cold wakeups or a
   first-transfer bus reset recover cleanly instead of failing probe.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/regulator/tps65132-regulator.c | 45 ++++++++++++++++++++++++++

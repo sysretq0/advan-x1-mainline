@@ -7,6 +7,7 @@ Subject: [PATCH 01/05] dt-bindings: power: supply: bq25890: Add Southchip SC8960
 Add the Southchip vendor prefix and document the register-compatible
 Southchip SC89601A battery charger in the BQ25890 binding.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  Documentation/devicetree/bindings/power/supply/bq25890.yaml | 1 +

@@ -5,6 +5,7 @@ Subject: [PATCH 14/15] clk: mediatek: add MT6789 img clock driver
 
 Add the MediaTek MT6789 img multimedia clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile         |  3 +-

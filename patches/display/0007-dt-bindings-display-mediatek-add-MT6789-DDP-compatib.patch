@@ -6,6 +6,7 @@ Subject: [PATCH 07/43] dt-bindings: display: mediatek: add MT6789 DDP
 Document MediaTek MT6789 display pipeline compatibles (OVL, RDMA,
 COLOR, CCORR, AAL, GAMMA, POSTMASK, DITHER, DSC, and DSI).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../devicetree/bindings/display/mediatek/mediatek,aal.yaml    | 1 +

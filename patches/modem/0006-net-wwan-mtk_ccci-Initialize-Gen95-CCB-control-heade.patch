@@ -13,6 +13,7 @@ Without these headers, md1rom's ccci_shm_bm (RT_FEAT_CCB_SHM) polls
 NC_OFF_CCB_CTRL for 3s on CCCI_SHM_BM_TIMER and asserts at
 mcu/service/hif/cccisrv/ccci_shm_bm/src/ccci_shm_bm.c:594.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      | 20 +++++++++

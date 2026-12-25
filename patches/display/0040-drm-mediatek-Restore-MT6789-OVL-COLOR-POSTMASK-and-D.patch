@@ -25,6 +25,7 @@ mediatek_v2 drivers:
 - mtk_dsi: set DSI_CM_WAIT_FIFO_FULL_EN (BIT(27)) in DSI_CON_CTRL when
   enabling MT6789 DSI0, matching downstream need_wait_fifo = true.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

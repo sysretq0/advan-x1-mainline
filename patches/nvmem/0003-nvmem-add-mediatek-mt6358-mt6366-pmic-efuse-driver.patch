@@ -7,6 +7,7 @@ OTP eFuse array (128 x 16-bit rows = 256 bytes) and register its MFD cell
 in mt6397-core.c. Provides per-unit calibration cells for MT6366 PMIC
 thermal sensors and MT6358/MT6366 ACCDET.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/mfd/mt6397-core.c | 3 +++

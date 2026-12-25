@@ -10,6 +10,7 @@ other MediaTek SoCs untouched.
 Bound consecutive raw-zero retries per sensor so a permanently dead
 sensor returns -EIO rather than masking thermal faults indefinitely.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/thermal/mediatek/lvts_thermal.c | 18 ++++++++++++++++++

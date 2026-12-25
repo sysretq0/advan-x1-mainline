@@ -6,6 +6,7 @@ Subject: [PATCH 10/43] dt-bindings: phy: mediatek: dsi-phy: Add MT6789
 Document the mediatek,mt6789-mipi-tx compatible string in
 mediatek,dsi-phy.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  Documentation/devicetree/bindings/phy/mediatek,dsi-phy.yaml | 1 +

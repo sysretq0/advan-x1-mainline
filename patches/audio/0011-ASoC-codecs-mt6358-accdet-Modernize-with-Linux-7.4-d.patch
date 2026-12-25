@@ -8,6 +8,7 @@ Convert mt6358-accdet.c to devm_kzalloc_obj(), devm_mutex_init(),
 guard/scoped_guard(mutex), and alloc_ordered_workqueue() instead of
 deprecated create_singlethread_workqueue().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/codecs/mt6358-accdet.c | 63 ++++++++++++++++----------------

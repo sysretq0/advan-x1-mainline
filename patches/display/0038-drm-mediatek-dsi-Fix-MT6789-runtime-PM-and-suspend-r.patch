@@ -21,6 +21,7 @@ DSI command timeouts after S3 resume:
    DSI video mode stays active across panel_unprepare() until
    mtk_crtc_atomic_disable() finishes drm_crtc_wait_one_vblank()).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/gpu/drm/mediatek/mtk_dsi.c | 94 +++++++++++++++++++++++++-----

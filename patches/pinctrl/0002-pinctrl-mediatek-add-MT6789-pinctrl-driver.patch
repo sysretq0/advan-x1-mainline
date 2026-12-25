@@ -6,6 +6,7 @@ Subject: [PATCH 2/3] pinctrl: mediatek: add MT6789 pinctrl driver
 Add PARIS pinctrl, GPIO, and EINT driver support for the MediaTek
 MT6789 SoC across its 189 pins and 7 IOCFG register banks.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pinctrl/mediatek/Kconfig              |   12 +

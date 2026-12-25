@@ -12,3 +12,16 @@ them, pending the author-identity decision.
 Proof: applying patches/series onto the pinned baseline
 differs from the pre-consolidation applied tree only in
 MAINTAINERS, board DTB byte-identical.
+
+AI assistance: this topic originates in the advan-x1-linux
+rewrite, done with Hermes Agent
+(deepseek-v4.1-flash-1214) at xhigh effort; there is no
+original Gemini neon code layer here. The adaptation to
+the consolidated topics and this cover letter were done by
+CoreShift (Muse Spark) during the mt6789-linux
+consolidation. Per-patch Assisted-by trailers record
+which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

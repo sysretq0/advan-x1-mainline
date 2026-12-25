@@ -20,6 +20,7 @@ on power-on and asserts the U2PHYDTM1 OTG force/session bits in
 u2_phy_instance_power_on() and u2_phy_instance_set_mode(), matching the
 downstream MT6789 PHY initialization sequence.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/phy/mediatek/phy-mtk-tphy.c | 64 ++++++++++++++++++++++++++++-

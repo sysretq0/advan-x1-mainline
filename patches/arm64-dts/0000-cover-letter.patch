@@ -51,3 +51,18 @@ Board DTB: 55,931 bytes before, 56,457 bytes after;
 decompiled diff is exactly the mailbox@10228000 and
 scp@10500000 nodes plus phandle renumbering. dtc clean,
 no warnings. Checkpatch 0 errors on the series patches.
+
+AI assistance: the original hardware-tested device tree
+content was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+phase3 placement and the GCE and SCP remoteproc nodes come
+from the advan-x1-linux rewrite, done with Hermes Agent
+(deepseek-v4.1-flash-1214) at xhigh effort. The node
+extraction into this topic series, the consolidation into
+mt6789-linux, and this cover letter were done by CoreShift
+(Muse Spark). Per-patch Assisted-by trailers record
+which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

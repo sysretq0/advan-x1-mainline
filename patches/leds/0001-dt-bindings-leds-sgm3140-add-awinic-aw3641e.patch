@@ -6,6 +6,7 @@ Document the Awinic AW3641E LED torch/flash controller in the
 leds-sgm3140 binding. Split out of the old combined leds patch
 during consolidation; the driver part follows in this series.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...mentation/devicetree/bindings/leds/leds-sgm3140.yaml | 1 +

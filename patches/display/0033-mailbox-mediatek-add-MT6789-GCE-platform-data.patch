@@ -6,7 +6,7 @@ MT6789 has one GCE with 24 threads and the shifted physical address
 window used by the MT6779 generation. The values match the downstream
 GCE platform description for this SoC.
 
-AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  drivers/mailbox/mtk-cmdq-mailbox.c | 8 ++++++++

@@ -8,6 +8,7 @@ Register the mt6358-accdet MFD sub-device in mt6397-core with its
 MT6358_IRQ_ACCDET/EINT0/EINT1 interrupts, and add the MT6358/MT6366
 ACCDET ASoC jack and multi-button detection driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/mfd/mt6397-core.c        |  11 +

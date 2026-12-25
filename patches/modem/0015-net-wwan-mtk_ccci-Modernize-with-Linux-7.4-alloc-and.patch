@@ -7,6 +7,7 @@ Subject: [PATCH 15/18] net: wwan: mtk_ccci: Modernize with Linux 7.4 alloc and
 Convert mtk_ccci_core.c and mtk_ccci_dpmaif.c to devm_kzalloc_obj(),
 devm_kzalloc_objs(), and devm_pm_runtime_enable().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci_core.c   | 12 +++++++-----

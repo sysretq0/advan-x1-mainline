@@ -4,6 +4,7 @@ Subject: [PATCH 01/02] dt-bindings: spi: mediatek: add MT6789 SPI compatible
 
 Document the mediatek,mt6789-spi compatible string in spi-mt65xx.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...ion/devicetree/bindings/spi/mediatek,spi-mt65xx.yaml | 1 +

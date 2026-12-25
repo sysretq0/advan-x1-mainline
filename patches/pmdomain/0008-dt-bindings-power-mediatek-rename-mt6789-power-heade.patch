@@ -6,6 +6,8 @@ phase3 name. Header content unchanged; DTS and driver
 includes updated. Behavior-free. The parked keep-active
 policy and generic core.c change are untouched.
 
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 2 +-

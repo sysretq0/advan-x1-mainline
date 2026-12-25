@@ -6,6 +6,7 @@ Add MIPI-DSI panel driver for the Chipone ICNL9922C 1080x2460 4-lane
 VESA DSC 1.1 video-mode LCD panel (60/90/120 Hz) found on the
 Advan X1.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/gpu/drm/panel/Kconfig                 |  10 +

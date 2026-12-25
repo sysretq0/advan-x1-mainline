@@ -14,6 +14,7 @@ subsystems:
   MD RGU watchdog, SCPSYS MD power domain, CCIF mailboxes, DPMAIF data
   engine, modem supplies, and EMI MPU reserved memory regions.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/net/mediatek,mt6789-ccci.yaml    | 136 ++++++++++++++++++

@@ -19,6 +19,7 @@ MT6789 D-PHY submodes for PRE_OE enable, SW_CTL_EN release, and ULPS
 enter isolation while preserving live bootloader handover when
 SW_CTL_EN is already clear.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../phy/mediatek/phy-mtk-mipi-dsi-mt8183.c    | 79 +++++++++++++------

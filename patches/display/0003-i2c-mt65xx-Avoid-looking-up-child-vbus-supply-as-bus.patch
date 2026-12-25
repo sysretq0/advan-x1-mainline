@@ -19,6 +19,7 @@ Check of_property_present(pdev->dev.of_node, "vbus-supply") before
 requesting the optional bus regulator, and log deferred/error reasons
 via dev_err_probe().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/i2c/busses/i2c-mt65xx.c | 16 ++++++++++------

@@ -5,6 +5,7 @@ Subject: [PATCH 01/07] dt-bindings: power: mediatek: add MT6789 power domain IDs
 Add devicetree bindings and power domain ID header for the MediaTek
 MT6789 SCPSYS power controller.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...cetree/bindings/power/mediatek,power-controller.yaml | 1 +

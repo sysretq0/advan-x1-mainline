@@ -7,6 +7,7 @@ the MediaTek MT6366 PMIC (PMU die, VCORE, VPROC, and VGPU bucks). Reads
 12-bit raw counts from mt6359-auxadc and converts them using per-unit
 eFuse slope/intercept parameters from mt6366_e_data.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/thermal/mediatek/Kconfig | 9 +++++++++

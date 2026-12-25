@@ -11,6 +11,7 @@ bootloader OVL_BGCLR_SEL_IN on the head DDP component (i == 0) in
 mtk_crtc_ddp_hw_init() so OVL0 uses its internal background color
 rather than stalling on a clock-gated bootloader OVL0_2L.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

@@ -6,6 +6,7 @@ Add MT6789 MMSYS routing table and platform data to mtk-mmsys for the
 OVL0 -> RDMA0 -> COLOR0 -> CCORR0 -> AAL0 -> GAMMA0 -> POSTMASK0 ->
 DITHER0 -> DSC_WRAP0 -> DSI0 display pipeline.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/soc/mediatek/mt6789-mmsys.h | 70 +++++++++++++++++++++++++++++

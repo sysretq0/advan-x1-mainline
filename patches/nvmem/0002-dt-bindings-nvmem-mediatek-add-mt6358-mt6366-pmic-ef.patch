@@ -8,6 +8,7 @@ mediatek,mt6397.yaml. Split out of the old combined bindings
 patch during consolidation; the accdet binding part stays in
 04-peripherals for the audio topic.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...ntation/devicetree/bindings/mfd/mediatek,mt6397.yaml | 6 +++++-

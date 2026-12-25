@@ -13,6 +13,7 @@ Clear F_CHG_CFG before enabling F_OTG_CFG in bq25890_vbus_enable(),
 and restore F_CHG_CFG after disabling F_OTG_CFG in
 bq25890_vbus_disable(), matching the downstream Southchip OTG sequence.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/power/supply/bq25890_charger.c | 17 +++++++++++++++++

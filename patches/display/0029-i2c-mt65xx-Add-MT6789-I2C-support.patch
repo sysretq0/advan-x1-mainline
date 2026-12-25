@@ -11,6 +11,7 @@ mtk_i2c_do_transfer). Borrowing mt8188_compat (dma_sync=0) could
 corrupt DMA transfers. Keep the hardware-verified regs_v3 layout
 (equivalent to stock regs_v2 + slave_addr_ver=1) and set dma_sync=1.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/i2c/busses/i2c-mt65xx.c | 15 +++++++++++++++

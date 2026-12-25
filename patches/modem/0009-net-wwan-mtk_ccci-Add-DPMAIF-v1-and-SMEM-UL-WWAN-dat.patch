@@ -20,6 +20,7 @@ and the modem enters MTK_CCCI_STATE_READY so wwan0 and /dev/wwan0at0
 attach under the same WWAN device. Expose dpmaif_rx_pkts, dpmaif_tx_pkts,
 and dpmaif_rx_irqs sysfs counters.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

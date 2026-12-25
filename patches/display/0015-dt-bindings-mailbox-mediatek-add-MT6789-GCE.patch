@@ -6,7 +6,7 @@ Add the MT6789 Global Command Engine compatible and the subsystem and
 event IDs used by the display clients. The IDs come from the MT6789
 GCE header of the downstream driver.
 
-AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  .../mailbox/mediatek,gce-mailbox.yaml         |   1 +

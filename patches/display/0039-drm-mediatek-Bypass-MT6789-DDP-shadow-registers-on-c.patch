@@ -31,6 +31,7 @@ permanent ovl0 runtime resume failure (-EINVAL) on subsequent enables.
 - mtk_ddp_comp: add mt6789_dither_driver_data with bypass_shadow and set
   DITHER_BYPASS_SHADOW (BIT(0) in 0x0100) in mtk_dither_config().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

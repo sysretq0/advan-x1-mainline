@@ -8,6 +8,7 @@ Add an ASoC auxiliary component driver for the FourSemi FS1599
 I2C-controlled Class-K boost analog-input speaker amplifier used on
 MediaTek MT6789 boards (driven from the MT6366 PMIC LINEOUT output).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/codecs/Kconfig  |  13 ++

@@ -10,6 +10,7 @@ mediatek,ccif-hw-reset-ver (default 0, INFRACFG_AO RST3_SET/CLR) from the
 CCIF0 devicetree node instead of hardcoding MTK_CCIF_SRAM_SIZE and reset
 version 0.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      |  2 ++

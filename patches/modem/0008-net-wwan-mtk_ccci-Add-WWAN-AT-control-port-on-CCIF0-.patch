@@ -15,6 +15,7 @@ retry on transient ringbuffer -ENOSPC, ratelimited logging for early
 closed-port URCs (e.g. +EIND: 64 / +EIND: 128), and at_rx_count /
 at_tx_count sysfs telemetry.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/Kconfig                  |   4 +-

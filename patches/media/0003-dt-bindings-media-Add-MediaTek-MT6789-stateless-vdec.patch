@@ -9,6 +9,7 @@ decoder (VDEC) block programmed via direct CPU MMIO without auxiliary
 VPU/VCU firmware, using VDECSYS syscon, SMI LARB4 M4U ports, VDEC power
 domain, and GIC SPI 458 interrupt.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../media/mediatek,mt6789-vcodec-dec.yaml     | 99 +++++++++++++++++++

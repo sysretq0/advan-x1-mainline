@@ -7,6 +7,7 @@ Document MediaTek MT6789 compatible strings for UFS host controller
 (including its 7 clocks, optional resets/reset-names, and optional
 external M-PHY node), MUSB controller, and USB2 T-PHY v2.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/phy/mediatek,tphy.yaml           |  1 +

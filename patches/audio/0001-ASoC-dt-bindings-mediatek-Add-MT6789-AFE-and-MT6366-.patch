@@ -8,6 +8,7 @@ Extend the MT8186 AFE PCM binding with the compatible MediaTek MT6789
 audio front-end (power-domains and optional reset) and add the MT6789
 with MT6366 PMIC ASoC sound card binding.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../sound/mediatek,mt6789-mt6366-sound.yaml   | 68 +++++++++++++++++++

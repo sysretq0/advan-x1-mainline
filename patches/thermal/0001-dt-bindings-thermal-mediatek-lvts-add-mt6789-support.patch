@@ -5,6 +5,7 @@ Subject: [PATCH 01/05] dt-bindings: thermal: mediatek: lvts: add MT6789 support
 Document the mediatek,mt6789-lvts compatible string and add MT6789
 thermal sensor IDs to mediatek,lvts-thermal.h.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...vicetree/bindings/thermal/mediatek,lvts-thermal.yaml | 2 ++
