@@ -1,7 +1,7 @@
 From 59c8446869c64069964e896127e9e606d5592de0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
-Subject: [PATCH 03/04] dt-bindings: iio: Add MediaTek MT6789 SCP RV55 sensorhub
+Subject: [PATCH 03/06] dt-bindings: iio: Add MediaTek MT6789 SCP RV55 sensorhub
 
 Add devicetree schema for the MediaTek MT6789 System Control Processor
 (SCP RV55) hardware mailbox and DRAM ring-buffer sensorhub interface.

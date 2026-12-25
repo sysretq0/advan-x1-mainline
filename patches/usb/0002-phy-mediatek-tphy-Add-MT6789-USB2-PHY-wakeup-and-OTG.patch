@@ -1,7 +1,7 @@
 From c5a8904a68b6afea44847beecc7d904c6c041462 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 21:42:00 +0000
-Subject: [PATCH 02/04] phy: mediatek: tphy: Add MT6789 USB2 PHY wakeup and OTG
+Subject: [PATCH 02/05] phy: mediatek: tphy: Add MT6789 USB2 PHY wakeup and OTG
  session forcing
 
 On MediaTek MT6789 (Helio G99), the USB2 T-PHY OTG VBUS comparator is

@@ -1,0 +1,18 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/07] memory/iommu: mediatek: MT6789 SMI and IOMMU
+
+Per-subsystem split of the former 43-patch display
+topic, boundary-only: patch content and application
+order in patches/series are unchanged, only the
+directory and [PATCH n/m] numbering changed, so the
+applied tree and board DTB are identical. Content,
+provenance, quirk decision and boot-needed items are
+as recorded in the display cover letter
+(patches/display/0000-cover-letter.patch).
+AI assistance: see the display cover letter
+(patches/display/0000-cover-letter.patch) for the
+three-layer provenance; per-patch Assisted-by trailers
+record which layer each patch came from. The tools did
+not add Signed-off-by tags; the human author remains
+responsible for the code and the DCO. No hardware
+testing was performed by the tools.

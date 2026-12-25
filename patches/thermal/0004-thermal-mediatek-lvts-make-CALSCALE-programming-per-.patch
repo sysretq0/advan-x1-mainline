@@ -1,7 +1,7 @@
 From df639ac98f89be7fb349f115b9e3ec1078a72a1f Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Fri, 25 Dec 2026 11:23:44 +0000
-Subject: [PATCH 04/06] thermal: mediatek: lvts: make CALSCALE programming
+Subject: [PATCH 04/07] thermal: mediatek: lvts: make CALSCALE programming
  per-SoC
 
 Generic LVTS change, split out of the MT6789 series: add a

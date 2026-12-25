@@ -1,7 +1,7 @@
 From 29f2008af72280f6ec1ae92141be5c54cdc55db5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 03:10:47 +0700
-Subject: [PATCH 16/18] net: wwan: mtk_ccci: Add ccci_aud speech bridge, system RX,
+Subject: [PATCH 16/19] net: wwan: mtk_ccci: Add ccci_aud speech bridge, system RX,
  DPMAIF PM and shutdown
 
 Prepare the MT6789 CCCI transport for full modem bring-up (data, voice,

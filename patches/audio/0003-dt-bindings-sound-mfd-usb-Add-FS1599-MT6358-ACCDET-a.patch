@@ -1,7 +1,7 @@
 From fb184674b21db95f5c20fd827527c834f87c1a06 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:27 +0000
-Subject: [PATCH 03/12] dt-bindings: sound/mfd/usb: Add FS1599, MT6358 ACCDET, and
+Subject: [PATCH 03/13] dt-bindings: sound/mfd/usb: Add FS1599, MT6358 ACCDET, and
  OTG properties
 
 Add device tree bindings for the FourSemi FS1599 analog speaker amplifier

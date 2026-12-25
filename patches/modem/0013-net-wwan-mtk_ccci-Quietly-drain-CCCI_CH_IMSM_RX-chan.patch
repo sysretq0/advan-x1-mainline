@@ -1,7 +1,7 @@
 From 16df6c4a1313ced5806ddf1837be04ccc03e316a Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 22:50:00 +0700
-Subject: [PATCH 13/18] net: wwan: mtk_ccci: Quietly drain CCCI_CH_IMSM_RX channel
+Subject: [PATCH 13/19] net: wwan: mtk_ccci: Quietly drain CCCI_CH_IMSM_RX channel
 
 The MT6789 Gen95 modem periodically sends 32-byte IMS service status
 packets on logical channel 169 (CCCI_IMSM_RX). Without an IMS daemon

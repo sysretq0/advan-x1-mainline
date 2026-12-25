@@ -1,7 +1,7 @@
 From 68fc354a3c458463b3e45bfcfabb9ce49eef69e1 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:25 +0700
-Subject: [PATCH 08/15] clk: mediatek: add MT6789 mfgcfg clock driver
+Subject: [PATCH 08/16] clk: mediatek: add MT6789 mfgcfg clock driver
 
 Add the MediaTek MT6789 MFGCFG clock driver.
 

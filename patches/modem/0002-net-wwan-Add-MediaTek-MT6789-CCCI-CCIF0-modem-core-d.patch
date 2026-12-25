@@ -1,7 +1,7 @@
 From 0bafa449976440f0feb1b0e7ccb062c1bc88dcd6 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 03:47:43 +0000
-Subject: [PATCH 02/18] net: wwan: Add MediaTek MT6789 CCCI/CCIF0 modem core driver
+Subject: [PATCH 02/19] net: wwan: Add MediaTek MT6789 CCCI/CCIF0 modem core driver
 
 Add clean mainline driver for the MediaTek MT6789 (Helio G99 / Gen95)
 integrated cellular modem (Phase 5.2):

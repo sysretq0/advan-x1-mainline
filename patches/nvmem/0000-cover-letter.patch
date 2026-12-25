@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] nvmem: mediatek: MT6789 and MT6358/MT6366 eFuse
+Subject: [PATCH 00/04] nvmem: mediatek: MT6789 and MT6358/MT6366 eFuse
 
 MT6789 SoC eFuse binding, then the MT6358/MT6366 PMIC
 eFuse binding and driver in final form: the former delta

@@ -1,7 +1,7 @@
 From 70a0b9f1779ad9907152ff538362286e67a58a94 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sun, 20 Dec 2026 14:20:00 +0000
-Subject: [PATCH 06/09] power: supply: bq25890: hide TEMP when SC89601A TS pin is open
+Subject: [PATCH 06/10] power: supply: bq25890: hide TEMP when SC89601A TS pin is open
 
 Add a default-off per-chip quirk that selects an explicit property list
 without POWER_SUPPLY_PROP_TEMP when the TS pin is unconnected or pulled

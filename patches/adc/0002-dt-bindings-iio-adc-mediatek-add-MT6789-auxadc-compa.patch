@@ -1,7 +1,7 @@
 From 4e99ae5de4a061ac55b95b6d7d0ae0f0e22670f9 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Fri, 25 Dec 2026 11:23:46 +0000
-Subject: [PATCH 02/03] dt-bindings: iio: adc: mediatek: add MT6789 auxadc
+Subject: [PATCH 02/04] dt-bindings: iio: adc: mediatek: add MT6789 auxadc
  compatible
 
 Document mediatek,mt6789-auxadc with the

@@ -1,7 +1,7 @@
 From c9dc3fa2a5bad0c6e9b28f30e5c661bc75713593 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:36:00 +0700
-Subject: [PATCH 14/15] clk: mediatek: add MT6789 img clock driver
+Subject: [PATCH 14/16] clk: mediatek: add MT6789 img clock driver
 
 Add the MediaTek MT6789 img multimedia clock driver.
 

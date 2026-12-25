@@ -1,7 +1,7 @@
 From 63caa250eb3bf2e2970077303d1094134f579703 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:36:00 +0700
-Subject: [PATCH 13/15] clk: mediatek: add MT6789 cam clock driver
+Subject: [PATCH 13/16] clk: mediatek: add MT6789 cam clock driver
 
 Add the MediaTek MT6789 cam multimedia clock driver.
 

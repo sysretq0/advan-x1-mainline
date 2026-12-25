@@ -1,7 +1,7 @@
 From d036f016de5055a629f94ec2f6796c8a459ce272 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
-Subject: [PATCH 04/04] iio: common: Add MediaTek MT6789 SCP RV55 sensorhub driver
+Subject: [PATCH 04/06] iio: common: Add MediaTek MT6789 SCP RV55 sensorhub driver
 
 Add a Linux IIO driver interfacing with the preloaded MediaTek MT6789
 SCP RV55 sensorhub 2.0 firmware over hardware mailboxes (mbox1..3),

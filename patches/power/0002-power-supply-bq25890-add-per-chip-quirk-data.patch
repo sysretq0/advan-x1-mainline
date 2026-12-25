@@ -1,7 +1,7 @@
 From 553133c9f5919c4a71bbeeaa8dbd6c7b7a8b1af7 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sun, 20 Dec 2026 14:00:00 +0000
-Subject: [PATCH 02/09] power: supply: bq25890: add per-chip quirk data
+Subject: [PATCH 02/10] power: supply: bq25890: add per-chip quirk data
 
 Introduce a per-chip data table selected after chip detection so chip
 specific behavior can be keyed off matched chip data instead of

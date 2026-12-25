@@ -1,7 +1,7 @@
 From fbfd64c37e3444651d426659c00a1720ac1aecc2 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Wed, 9 Dec 2026 18:14:32 +0700
-Subject: [PATCH 01/03] dt-bindings: pinctrl: mediatek: add MT6789 pinctrl bindings
+Subject: [PATCH 01/04] dt-bindings: pinctrl: mediatek: add MT6789 pinctrl bindings
 
 Add the device tree schema for the MT6789 pin controller and the pin
 function definitions used by the board device trees.

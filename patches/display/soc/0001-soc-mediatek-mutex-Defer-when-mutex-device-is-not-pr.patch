@@ -1,0 +1,37 @@
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 25 Dec 2026 10:16:43 +0000
+Subject: [PATCH 01/06] soc: mediatek: mutex: Defer when mutex device is not
+ probed yet
+
+mtk_mutex_get() dereferences dev_get_drvdata(dev) without checking if
+the disp-mutex platform device has finished probing. When the display
+power domain controller defers (for example waiting for a domain-supply
+regulator), mediatek-drm can reach mtk_mutex_get() while the mutex
+platform_device exists in DT but its driver has not bound yet, causing a
+NULL pointer dereference at offset 0x19 (mtx->mutex[0].claimed).
+
+Return ERR_PTR(-EPROBE_DEFER) if dev_get_drvdata(dev) is NULL.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/soc/mediatek/mtk-mutex.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/soc/mediatek/mtk-mutex.c b/drivers/soc/mediatek/mtk-mutex.c
+index 6d4e475..fb64312 100644
+--- a/drivers/soc/mediatek/mtk-mutex.c
++++ b/drivers/soc/mediatek/mtk-mutex.c
+@@ -850,6 +850,9 @@ struct mtk_mutex *mtk_mutex_get(struct device *dev)
+ 	struct mtk_mutex_ctx *mtx = dev_get_drvdata(dev);
+ 	int i;
+ 
++	if (!mtx)
++		return ERR_PTR(-EPROBE_DEFER);
++
+ 	for (i = 0; i < MTK_MUTEX_MAX_HANDLES; i++)
+ 		if (!mtx->mutex[i].claimed) {
+ 			mtx->mutex[i].claimed = true;
+-- 
+2.43.0
+

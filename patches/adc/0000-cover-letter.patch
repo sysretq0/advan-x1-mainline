@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] iio: adc: mediatek: MT6789/MT6366 auxadc
+Subject: [PATCH 00/04] iio: adc: mediatek: MT6789/MT6366 auxadc
 
 Patch 1 is the generic mt6359-auxadc VCDT request
 bit-shift fix for the MT6358 channel descriptor, kept
@@ -8,7 +8,7 @@ split per device: mediatek,mt6789-auxadc with the
 mt6765 fallback, and mediatek,mt6366-auxadc with the
 mt6358 fallback. Drivers match the fallbacks with the
 same data, so both identities are asserted, not proven.
-The DTS compatibles are in the arm64-dts topic.
+The DTS companion is the last patch in this topic.
 
 AI assistance: the original hardware-tested code in this
 series was written nearly all with Gemini neon at high

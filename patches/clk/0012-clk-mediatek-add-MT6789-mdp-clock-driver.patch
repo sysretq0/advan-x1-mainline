@@ -1,7 +1,7 @@
 From 67f76396c7721896562fb114baa315bb24ee57b0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:36:00 +0700
-Subject: [PATCH 12/15] clk: mediatek: add MT6789 mdp clock driver
+Subject: [PATCH 12/16] clk: mediatek: add MT6789 mdp clock driver
 
 Add the MediaTek MT6789 mdp multimedia clock driver.
 

@@ -1,7 +1,7 @@
 From 78aed7d04f2e0d254f9cead65da9147a01778e6f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:27 +0000
-Subject: [PATCH 02/15] dt-bindings: clock: mediatek: add MT6789 clock
+Subject: [PATCH 02/16] dt-bindings: clock: mediatek: add MT6789 clock
  controllers
 
 Add bindings for the MT6789 clock controllers.

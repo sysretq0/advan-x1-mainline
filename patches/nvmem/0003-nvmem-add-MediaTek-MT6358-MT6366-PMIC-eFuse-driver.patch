@@ -1,7 +1,7 @@
 From 0dbb4063f24caaa10a9928fb81b6c23dc82c55ec Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
-Subject: [PATCH 03/03] nvmem: add MediaTek MT6358/MT6366 PMIC eFuse driver
+Subject: [PATCH 03/04] nvmem: add MediaTek MT6358/MT6366 PMIC eFuse driver
 
 Add a read-only NVMEM provider driver for the MediaTek MT6358/MT6366 PMIC
 OTP eFuse array (128 x 16-bit rows = 256 bytes) and register its MFD cell

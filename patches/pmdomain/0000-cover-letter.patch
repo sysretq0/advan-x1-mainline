@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/07] pmdomain: mediatek: add MT6789 power domains
+Subject: [PATCH 00/08] pmdomain: mediatek: add MT6789 power domains
 
 MT6789 power domains: ID header (mediatek,mt6789-power.h,
 the former rename delta squashed into patch 1), SCPSYS

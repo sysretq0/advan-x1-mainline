@@ -1,7 +1,7 @@
 From d62780f76f5f271373ecbbe5dd80c9031a46b4a0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:24:44 +0700
-Subject: [PATCH 10/15] clk: mediatek: mt6789: add top_aud_1 factor clock for
+Subject: [PATCH 10/16] clk: mediatek: mt6789: add top_aud_1 factor clock for
  audsys
 
 The shared MT8186/MT6789 audsys clock driver registers aud_tdm_clk with

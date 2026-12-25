@@ -1,7 +1,7 @@
 From a684ff72f20dc372811d4be79dd16fe9e509c993 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:27 +0700
-Subject: [PATCH 04/12] ASoC: codecs: Add FourSemi FS1599 analog speaker amplifier
+Subject: [PATCH 04/13] ASoC: codecs: Add FourSemi FS1599 analog speaker amplifier
  driver
 
 Add an ASoC auxiliary component driver for the FourSemi FS1599

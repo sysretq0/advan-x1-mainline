@@ -1,7 +1,7 @@
 From dba73a590cac7cb9fe86b27e8ce9d0f343ca5926 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:21:23 +0700
-Subject: [PATCH 01/03] iio: adc: mt6359-auxadc: fix MT6358 VCDT request bit
+Subject: [PATCH 01/04] iio: adc: mt6359-auxadc: fix MT6358 VCDT request bit
  shift
 
 In mt6358_auxadc_ch_desc[], the VCDT channel (ADC channel 2) specifies

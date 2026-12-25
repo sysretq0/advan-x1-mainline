@@ -1,7 +1,7 @@
 From 021de22044ebe3fd44c00031222f70d0d9938bab Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:04:16 +0000
-Subject: [PATCH 02/03] dt-bindings: nvmem: mediatek: add MT6358/MT6366 PMIC
+Subject: [PATCH 02/04] dt-bindings: nvmem: mediatek: add MT6358/MT6366 PMIC
  eFuse binding
 
 Add devicetree bindings for the MediaTek MT6358/MT6366 PMIC

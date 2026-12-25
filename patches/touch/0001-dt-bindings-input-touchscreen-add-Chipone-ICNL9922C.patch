@@ -1,7 +1,7 @@
 From d7e4e2ad346a0833068b3f7d8ceaca77f92e381b Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sat, 19 Dec 2026 05:31:41 +0000
-Subject: [PATCH 01/02] dt-bindings: input: touchscreen: add Chipone ICNL9922C
+Subject: [PATCH 01/03] dt-bindings: input: touchscreen: add Chipone ICNL9922C
 
 Document the Chipone ICNL9922C SPI TDDI touchscreen controller,
 including its optional shared-panel link and firmware file name.

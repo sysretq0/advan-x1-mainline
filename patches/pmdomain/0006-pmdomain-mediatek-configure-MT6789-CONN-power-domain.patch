@@ -1,7 +1,7 @@
 From aa9ae30a006d5b588c37e74edd82fe34094c716e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:37:00 +0700
-Subject: [PATCH 06/07] pmdomain: mediatek: configure MT6789 CONN power domain
+Subject: [PATCH 06/08] pmdomain: mediatek: configure MT6789 CONN power domain
  via generic NO_ATTACH_POWER_ON flag
 
 MediaTek MT6789's integrated CONNSYS connectivity subsystem

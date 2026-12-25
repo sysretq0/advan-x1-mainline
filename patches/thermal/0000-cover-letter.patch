@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/06] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
+Subject: [PATCH 00/07] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
 
 MT6789 LVTS and MT6366 PMIC thermal support,
 reconsolidated after the shape audit.
@@ -16,7 +16,7 @@ Patch 5: MT6366 PMIC thermal binding
 pmu/vcore/vproc/vgpu, nvmem-cell-names "calibration").
 Patch 6: the PMIC thermal driver matching that binding.
 
-Binding, driver and board DTS node (arm64-dts topic)
+Binding, driver and board DTS node (last patch in this topic)
 agree on names; the earlier mismatch, where the driver
 could not probe against the DTS, is fixed. Boot-needed:
 thermal zones register, calibration path and

@@ -1,7 +1,7 @@
 From db217b2f46c1aae26f6a20a7b31128e82f711527 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:46 +0000
-Subject: [PATCH 03/06] thermal/drivers/mediatek/lvts: add MT6789 support
+Subject: [PATCH 03/07] thermal/drivers/mediatek/lvts: add MT6789 support
 
 Add LVTS thermal controller data, V5 manual RCK calibration, and OF match
 entry for the MediaTek MT6789 SoC (4 controllers, 13 sensors in filtered

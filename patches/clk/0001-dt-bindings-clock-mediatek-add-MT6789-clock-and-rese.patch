@@ -1,7 +1,7 @@
 From 913716fc0dd04f27adb02e0649e27c9311f88dce Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:27 +0000
-Subject: [PATCH 01/15] dt-bindings: clock: mediatek: add MT6789 clock and
+Subject: [PATCH 01/16] dt-bindings: clock: mediatek: add MT6789 clock and
  reset IDs
 
 Add the MT6789 clock ID and reset ID headers.

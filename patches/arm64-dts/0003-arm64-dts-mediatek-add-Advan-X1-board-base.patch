@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 03/30] arm64: dts: mediatek: add Advan X1 board base
+Subject: [PATCH 03/03] arm64: dts: mediatek: add Advan X1 board base
 
 Board model, chosen, memory and the reserved-memory
 carveouts not owned by a later topic (ramoops, BL31, TEE,

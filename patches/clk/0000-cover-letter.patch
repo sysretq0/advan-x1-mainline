@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/15] clk: mediatek: add MT6789 clock support
+Subject: [PATCH 00/16] clk: mediatek: add MT6789 clock support
 
 MT6789 clock support: clock and reset IDs, controller
 bindings, one driver per patch (apmixedsys, topckgen,

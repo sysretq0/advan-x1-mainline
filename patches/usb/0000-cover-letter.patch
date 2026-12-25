@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/04] usb: mediatek: add MT6789 USB and UFS PHY support
+Subject: [PATCH 00/05] usb: mediatek: add MT6789 USB and UFS PHY support
 
 MT6789 USB/UFS support: bindings (the UFS binding in
 the phase3 form, phys:false for MT6789), TPHY wakeup
@@ -13,8 +13,7 @@ and the musb gadget host-session preservation, which
 affects every musb user. Their settle sleeps and
 behaviour on other SoCs are unproven, stated in the
 patches. The TPHY force-OTG bits and sleeps are
-re-homed old content. DTS nodes are in the arm64-dts
-topic.
+re-homed old content. DTS companion is the last patch in this topic.
 
 AI assistance: the original hardware-tested code in this
 series was written nearly all with Gemini neon at high

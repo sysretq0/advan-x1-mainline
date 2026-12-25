@@ -1,7 +1,7 @@
 From 2b9785684942389ccabf84c74dd5a9f146f895c2 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 01:19:06 +0700
-Subject: [PATCH 03/04] usb: musb: mediatek: Cleanly tear down, settle, and start
+Subject: [PATCH 03/05] usb: musb: mediatek: Cleanly tear down, settle, and start
  MUSB on OTG swaps
 
 In dual-role OTG mode, drivers/usb/musb/mediatek.c has four bugs that
