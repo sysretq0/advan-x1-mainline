@@ -41,6 +41,8 @@ thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
 gpu/0001-dt-bindings-gpu-arm-mali-bifrost-add-mt6789-compatib.patch
 gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
+leds/0001-dt-bindings-leds-sgm3140-add-awinic-aw3641e.patch
+leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -113,7 +115,6 @@ input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
 04-peripherals/0068-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
 04-peripherals/0069-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
 04-peripherals/0070-rtc-mt6397-Use-1968-year-epoch-offset-matching-Media.patch
-04-peripherals/0071-leds-sgm3140-Add-Awinic-AW3641E-support-and-optional.patch
 04-peripherals/0072-dt-bindings-media-Add-MT6789-JPEG-encoder-compatible.patch
 04-peripherals/0073-media-mediatek-jpeg-Set-34-bit-DMA-mask-for-MTK-IOMM.patch
 04-peripherals/0074-dt-bindings-media-Add-MediaTek-MT6789-stateless-vdec.patch
