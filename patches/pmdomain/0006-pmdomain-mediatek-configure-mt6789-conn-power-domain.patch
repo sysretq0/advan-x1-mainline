@@ -1,8 +1,6 @@
-From 4c63ebd67f2d7849e09d549205d0b23ada71640c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:37:00 +0700
-Subject: [PATCH] pmdomain: mediatek: Configure MT6789 CONN power domain via
- generic NO_ATTACH_POWER_ON flag
+Subject: [PATCH 06/07] pmdomain: mediatek: configure MT6789 CONN power domain via generic NO_ATTACH_POWER_ON flag
 
 MediaTek MT6789's integrated CONNSYS connectivity subsystem
 (mediatek,mt6789-consys) requires its SCPSYS power domain
@@ -19,11 +17,11 @@ MT6789_POWER_DOMAIN_CONN.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/pmdomain/core.c                       | 2 +-
+ drivers/pmdomain/core.c | 2 +-
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 4 +++-
- drivers/pmdomain/mediatek/mtk-pm-domains.c    | 3 +++
- drivers/pmdomain/mediatek/mtk-pm-domains.h    | 1 +
- include/linux/pm_domain.h                     | 8 ++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 3 +++
+ drivers/pmdomain/mediatek/mtk-pm-domains.h | 1 +
+ include/linux/pm_domain.h | 8 ++++++++
  5 files changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
@@ -106,6 +104,3 @@ index a585504..e966cfa 100644
  
  enum gpd_status {
  	GENPD_STATE_ON = 0,	/* PM domain is on */
--- 
-2.43.0
-

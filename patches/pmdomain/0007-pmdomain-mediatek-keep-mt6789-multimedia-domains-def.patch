@@ -1,8 +1,6 @@
-From 0f2e543f4bdc367816559b8b93305070b26b140d Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:38:00 +0700
-Subject: [PATCH] pmdomain: mediatek: Keep MT6789 multimedia domains default
- off
+Subject: [PATCH 07/07] pmdomain: mediatek: keep MT6789 multimedia domains default off
 
 Mark MT6789 ISP, IPE, VDEC, VENC, CAM, CAM_RAWA, and CAM_RAWB power
 domains with MTK_SCPD_KEEP_DEFAULT_OFF (matching upstream MT8186 and
@@ -12,7 +10,7 @@ remain powered down at boot until requested by consumers.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+ 1 file changed, 7 insertions(+), 0 deletions(-)
 
 diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 index 644069b..2bb5c0e 100644
@@ -74,6 +72,3 @@ index 644069b..2bb5c0e 100644
  	},
  };
  
--- 
-2.43.0
-

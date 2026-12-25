@@ -1,31 +1,17 @@
-From d3377e959ea3ec9c74b4b18b88e8e2b476ef77a9 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH] dt-bindings: power: mediatek: Add MT6789 power domains
+Subject: [PATCH 01/07] dt-bindings: power: mediatek: add MT6789 power domain IDs
 
 Add devicetree bindings and power domain ID header for the MediaTek
 MT6789 SCPSYS power controller.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../bindings/mfd/mediatek,mt8195-scpsys.yaml  |  1 +
- .../power/mediatek,power-controller.yaml      |  1 +
- include/dt-bindings/power/mt6789-power.h      | 26 +++++++++++++++++++
- 3 files changed, 28 insertions(+)
+ ...cetree/bindings/power/mediatek,power-controller.yaml | 1 +
+ include/dt-bindings/power/mt6789-power.h | 26 ++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 0 deletions(-)
  create mode 100644 include/dt-bindings/power/mt6789-power.h
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-index 9f073d0..3f080cd 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-@@ -19,6 +19,7 @@ properties:
-   compatible:
-     items:
-       - enum:
-+          - mediatek,mt6789-scpsys
-           - mediatek,mt6795-scpsys
-           - mediatek,mt6893-scpsys
-           - mediatek,mt8167-scpsys
 diff --git a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
 index d03e4a9..43a425a 100644
 --- a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
@@ -70,6 +56,3 @@ index 0000000..bafc363
 +#define MT6789_POWER_DOMAIN_NR				15
 +
 +#endif /* _DT_BINDINGS_POWER_MT6789_POWER_H */
--- 
-2.43.0
-

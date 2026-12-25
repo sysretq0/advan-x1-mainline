@@ -22,9 +22,13 @@ pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
 pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch
 pwrap/0001-dt-bindings-soc-mediatek-pwrap-add-mt6789-compatible.patch
 pwrap/0002-soc-mediatek-pwrap-add-mt6789-pmic-wrapper-support.patch
-03-soc-power/0001-dt-bindings-power-mediatek-Add-MT6789-power-domains.patch
-03-soc-power/0002-pmdomain-mediatek-Add-MT6789-power-domains-support.patch
-03-soc-power/0005-soc-mediatek-regulator-coupler-Add-MT6789-support.patch
+pmdomain/0001-dt-bindings-power-mediatek-add-mt6789-power-domain-i.patch
+pmdomain/0002-dt-bindings-mfd-mediatek-add-mt6789-scpsys-compatibl.patch
+pmdomain/0003-pmdomain-mediatek-add-mt6789-power-domains-support.patch
+pmdomain/0004-soc-mediatek-regulator-coupler-add-mt6789-support.patch
+pmdomain/0005-pmdomain-mediatek-keep-mt6789-md-power-domain-active.patch
+pmdomain/0006-pmdomain-mediatek-configure-mt6789-conn-power-domain.patch
+pmdomain/0007-pmdomain-mediatek-keep-mt6789-multimedia-domains-def.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -39,9 +43,6 @@ pwrap/0002-soc-mediatek-pwrap-add-mt6789-pmic-wrapper-support.patch
 03-soc-power/0017-soc-mediatek-mutex-mmsys-Restore-MT6789-DSI0-mutex-m.patch
 03-soc-power/0018-dt-bindings-memory-mediatek-Document-MT6789-SMI-sub-.patch
 03-soc-power/0019-memory-mtk-smi-Support-MT6789-SMI-sub-commons-and-la.patch
-03-soc-power/0020-pmdomain-mediatek-Keep-MT6789-MD-power-domain-active.patch
-03-soc-power/0021-pmdomain-mediatek-Configure-MT6789-CONN-power-domain.patch
-03-soc-power/0022-pmdomain-mediatek-Keep-MT6789-multimedia-domains-def.patch
 04-peripherals/0001-dt-bindings-spi-mediatek-Add-MT6789-compatible.patch
 04-peripherals/0002-spi-spi-mt65xx-Add-MT6789-SPI-support.patch
 04-peripherals/0003-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch

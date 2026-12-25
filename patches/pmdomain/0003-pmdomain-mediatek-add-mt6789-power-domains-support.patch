@@ -1,7 +1,6 @@
-From b9ea5268a4371ca9f7074821ef3f65a7c44612e9 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH] pmdomain: mediatek: Add MT6789 power domains support
+Subject: [PATCH 03/07] pmdomain: mediatek: add MT6789 power domains support
 
 Add complete MT6789 SCPSYS power domain definitions (MD, CONN, MFG0-MFG3,
 ISP, IPE, VDEC, VENC, DISP, AUDIO, CAM, CAM_RAWA, CAM_RAWB) and explicit
@@ -16,8 +15,8 @@ TOP_AXI_PROT_EN_MD.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/pmdomain/mediatek/mt6789-pm-domains.h | 344 ++++++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.c    |  10 +-
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 344 ++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 10 ++++++++--
  2 files changed, 352 insertions(+), 2 deletions(-)
  create mode 100644 drivers/pmdomain/mediatek/mt6789-pm-domains.h
 
@@ -407,6 +406,3 @@ index 6ec77ed..376ae4b 100644
  	{
  		.compatible = "mediatek,mt6795-power-controller",
  		.data = &mt6795_scpsys_data,
--- 
-2.43.0
-
