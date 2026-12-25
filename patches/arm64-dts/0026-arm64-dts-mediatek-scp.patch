@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 26/30] arm64: dts: mediatek: add MT6789 SCP sensorhub and remoteproc
+
+Sensorhub node, board enable and SCP reserved-memory,
+extracted unchanged. The RV55 remoteproc node itself is
+the following patch.
+
+Assisted-by: Gemini:neon
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+--- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+@@ -852,6 +852,23 @@
+ 			clocks = <&infracfg_ao CLK_IFRAO_CCIF2_AP>,
+ 				 <&infracfg_ao CLK_IFRAO_CCIF2_MD>;
+ 			clock-names = "ccif2-ap", "ccif2-md";
++			status = "disabled";
++		};
++
++		scp_sensorhub: sensorhub@10724000 {
++			compatible = "mediatek,mt6789-scp-sensorhub";
++			reg = <0x00 0x10724000 0x00 0x1000>,
++			      <0x00 0x107fc000 0x00 0x1000>,
++			      <0x00 0x107fd000 0x00 0x1000>,
++			      <0x00 0x107fe000 0x00 0x1000>;
++			reg-names = "cfg", "mbox1", "mbox2", "mbox3";
++			interrupts = <GIC_SPI 469 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 470 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 471 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "mbox1", "mbox2", "mbox3";
++			clocks = <&topckgen CLK_TOP_SCP_SEL>;
++			clock-names = "scp";
++			mediatek,infracfg = <&infracfg_ao>;
+ 			status = "disabled";
+ 		};
+ 
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+--- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
++++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+@@ -175,6 +175,11 @@
+ 			no-map;
+ 		};
+ 
++		scp_share_mem: memory@8f000000 {
++			reg = <0x00 0x8f000000 0x00 0x007a0000>;
++			no-map;
++		};
++
+ 		sspm_share_mem: memory@9fd60000 {
+ 			reg = <0x00 0x9fd60000 0x00 0x00110000>;
+ 			no-map;
+@@ -193,6 +198,11 @@
+ 
+ 		ccci_tag_mem: memory@bf7f0000 {
+ 			reg = <0x00 0xbf7f0000 0x00 0x00010000>;
++			no-map;
++		};
++
++		scp_mem: memory@bf800000 {
++			reg = <0x00 0xbf800000 0x00 0x00600000>;
+ 			no-map;
+ 		};
+ 
+@@ -1008,6 +1018,16 @@
+ 	status = "okay";
+ };
+ 
++&scp_sensorhub {
++	pinctrl-names = "default";
++	pinctrl-0 = <&scp_sensorhub_pins>;
++	memory-region = <&scp_share_mem>;
++	mount-matrix = "-1", "0", "0",
++		       "0", "-1", "0",
++		       "0", "0", "1";
++	status = "okay";
++};
++
+ &pio {
+ 	charger_pins: charger-default-pins {
+ 		pins-irq {

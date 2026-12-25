@@ -308,15 +308,14 @@
 	};
 
 	mt6366_temp: pmic-thermal {
-		compatible = "mediatek,mt6366-pmic-temp";
+		compatible = "mediatek,mt6366-pmic-thermal";
 		io-channels = <&pmic_adc MT6358_AUXADC_CHIP_TEMP>,
 			      <&pmic_adc MT6358_AUXADC_VCORE_TEMP>,
 			      <&pmic_adc MT6358_AUXADC_VPROC_TEMP>,
 			      <&pmic_adc MT6358_AUXADC_VGPU_TEMP>;
-		io-channel-names = "pmic6366_ts1", "pmic6366_ts2",
-				   "pmic6366_ts3", "pmic6366_ts4";
+		io-channel-names = "pmu", "vcore", "vproc", "vgpu";
 		nvmem-cells = <&mt6366_thermal_efuse>;
-		nvmem-cell-names = "mt6366_e_data";
+		nvmem-cell-names = "calibration";
 		#thermal-sensor-cells = <1>;
 	};
 };
@@ -602,7 +601,7 @@
 		#interrupt-cells = <2>;
 
 		pmic_adc: adc {
-			compatible = "mediatek,mt6358-auxadc";
+			compatible = "mediatek,mt6366-auxadc", "mediatek,mt6358-auxadc";
 			#io-channel-cells = <1>;
 		};
 
@@ -982,7 +981,7 @@
 		};
 
 		mt6358keys: keys {
-			compatible = "mediatek,mt6358-keys";
+			compatible = "mediatek,mt6366-keys", "mediatek,mt6358-keys";
 			mediatek,long-press-mode = <1>;
 			power-off-time-sec = <0>;
 
@@ -1019,6 +1018,10 @@
 			      "md-mem0", "md-mem1", "md-mem2", "md-mem3";
 	vmodem-supply = <&mt6366_vmodem_reg>;
 	vsram-supply = <&mt6366_vsram_core_reg>;
+	status = "okay";
+};
+
+&scp {
 	status = "okay";
 };
 
