@@ -1,7 +1,6 @@
 # MT6789 patch application order.
 # Paths are relative to this directory. Cover letters (0000-*) are not applied.
-# Topic series first (clk, pinctrl, ...), then remaining numeric groups
-# in their original order until each is consolidated. See docs/consolidation.md.
+# Topic series in dependency order, arm64-dts last. See docs/consolidation.md.
 clk/0001-dt-bindings-clock-mediatek-add-MT6789-clock-and-rese.patch
 clk/0002-dt-bindings-clock-mediatek-add-MT6789-clock-controll.patch
 clk/0003-clk-mediatek-add-MT6789-apmixedsys-clock-driver.patch
@@ -158,13 +157,33 @@ media/0001-dt-bindings-media-Add-MT6789-JPEG-encoder-compatible.patch
 media/0002-media-mediatek-jpeg-Set-34-bit-DMA-mask-for-MTK-IOMM.patch
 media/0003-dt-bindings-media-Add-MediaTek-MT6789-stateless-vdec.patch
 media/0004-media-mediatek-Add-MT6789-stateless-H264-video-decod.patch
-07-dts/0001-dt-bindings-arm-mediatek-Add-MT6789-SoC-and-Advan-X1.patch
-07-dts/0002-arm64-dts-mediatek-Add-MT6789-SoC-base-device-tree.patch
-07-dts/0003-arm64-dts-mediatek-Add-Advan-X1-board-device-tree.patch
-07-dts/0004-arm64-dts-mediatek-mt6789-Add-DISP-SMI-2x1-sub-commo.patch
-07-dts/0005-arm64-dts-mediatek-mt6789-Add-CONNSYS-BTIF-and-Wi-Fi.patch
-07-dts/0006-arm64-dts-mediatek-mt6789-Add-multimedia-clocks-and-.patch
-07-dts/0007-arm64-dts-mediatek-mt6789-Add-SCP-RV55-sensorhub.patch
-07-dts/0008-arm64-dts-mediatek-mt6789-advan-x1-Add-AW3641E-LED-f.patch
-07-dts/0009-arm64-dts-mediatek-mt6789-Add-VDEC-VENC-LARBs-and-JP.patch
-07-dts/0010-arm64-dts-mediatek-mt6789-Add-stateless-VDEC-node.patch
+arm64-dts/0001-dt-bindings-arm-mediatek-add-MT6789-SoC-and-Advan-X1.patch
+arm64-dts/0002-arm64-dts-mediatek-add-MT6789-SoC-base.patch
+arm64-dts/0003-arm64-dts-mediatek-add-Advan-X1-board-base.patch
+arm64-dts/0004-arm64-dts-mediatek-clk.patch
+arm64-dts/0005-arm64-dts-mediatek-pinctrl.patch
+arm64-dts/0006-arm64-dts-mediatek-pwrap.patch
+arm64-dts/0007-arm64-dts-mediatek-pmdomain.patch
+arm64-dts/0008-arm64-dts-mediatek-watchdog.patch
+arm64-dts/0009-arm64-dts-mediatek-adc.patch
+arm64-dts/0010-arm64-dts-mediatek-thermal.patch
+arm64-dts/0011-arm64-dts-mediatek-gpu.patch
+arm64-dts/0012-arm64-dts-mediatek-input.patch
+arm64-dts/0013-arm64-dts-mediatek-leds.patch
+arm64-dts/0014-arm64-dts-mediatek-spi.patch
+arm64-dts/0015-arm64-dts-mediatek-nvmem.patch
+arm64-dts/0016-arm64-dts-mediatek-cpufreq.patch
+arm64-dts/0017-arm64-dts-mediatek-i2c-serial.patch
+arm64-dts/0018-arm64-dts-mediatek-display.patch
+arm64-dts/0019-arm64-dts-mediatek-mmc.patch
+arm64-dts/0020-arm64-dts-mediatek-power.patch
+arm64-dts/0021-arm64-dts-mediatek-touch.patch
+arm64-dts/0022-arm64-dts-mediatek-audio.patch
+arm64-dts/0023-arm64-dts-mediatek-usb.patch
+arm64-dts/0024-arm64-dts-mediatek-modem.patch
+arm64-dts/0025-arm64-dts-mediatek-connsys.patch
+arm64-dts/0026-arm64-dts-mediatek-scp.patch
+arm64-dts/0027-arm64-dts-mediatek-rtc.patch
+arm64-dts/0028-arm64-dts-mediatek-media.patch
+arm64-dts/0029-arm64-dts-mediatek-add-MT6789-GCE-node.patch
+arm64-dts/0030-arm64-dts-mediatek-add-MT6789-SCP-remoteproc-node.patch

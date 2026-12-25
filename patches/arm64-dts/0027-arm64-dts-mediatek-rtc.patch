@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 27/30] arm64: dts: mediatek: add MT6366 RTC node (parked)
+
+PMIC RTC child, extracted unchanged. The 1968 epoch
+remains parked, see the rtc cover letter.
+
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+--- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
++++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+@@ -671,6 +671,10 @@
+ 			};
+ 		};
+ 
++		mt6358rtc: rtc {
++			compatible = "mediatek,mt6366-rtc", "mediatek,mt6358-rtc";
++		};
++
+ 		mt6366regulator: regulators {
+ 			compatible = "mediatek,mt6366-regulator", "mediatek,mt6358-regulator";
+ 
