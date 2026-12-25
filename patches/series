@@ -46,6 +46,9 @@ leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
 spi/0001-dt-bindings-spi-mediatek-add-mt6789-spi-compatible.patch
 spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
+nvmem/0001-dt-bindings-nvmem-mediatek-efuse-add-mt6789-compatib.patch
+nvmem/0002-dt-bindings-nvmem-mediatek-add-mt6358-mt6366-pmic-ef.patch
+nvmem/0003-nvmem-add-mediatek-mt6358-mt6366-pmic-efuse-driver.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -61,7 +64,6 @@ spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
 03-soc-power/0019-memory-mtk-smi-Support-MT6789-SMI-sub-commons-and-la.patch
 04-peripherals/0003-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
 04-peripherals/0004-i2c-mt65xx-Add-MT6789-I2C-support.patch
-04-peripherals/0005-dt-bindings-nvmem-mediatek-efuse-Add-MT6789-compatib.patch
 04-peripherals/0010-dt-bindings-pwm-mediatek-disp-Add-MT6789-compatible.patch
 04-peripherals/0011-pwm-mediatek-disp-Add-MT6789-DISP-PWM-support.patch
 04-peripherals/0013-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
@@ -91,7 +93,6 @@ spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
 04-peripherals/0039-net-wwan-mtk_ccci-Add-system-suspend-resume-wakeup-s.patch
 04-peripherals/0040-net-wwan-mtk_ccci-Read-CCIF-SRAM-size-and-reset-vers.patch
 04-peripherals/0043-dt-bindings-nvmem-thermal-Add-MT6358-PMIC-eFuse-and-.patch
-04-peripherals/0044-nvmem-Add-MediaTek-MT6358-MT6366-PMIC-eFuse-driver.patch
 04-peripherals/0046-ASoC-codecs-mt6358-accdet-Add-PMIC-eFuse-offset-mois.patch
 04-peripherals/0047-Input-chipone-icnl9922c-Avoid-ABBA-deadlock-in-panel.patch
 04-peripherals/0048-net-wwan-mtk_ccci-Support-all-21-DPMAIF-net_if-IDs-a.patch

@@ -1,15 +1,14 @@
-From 5d0df3ac0a840702b666fe2255568995f800c12a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:41 +0000
-Subject: [PATCH] dt-bindings: nvmem: mediatek: efuse: Add MT6789 compatible
+Subject: [PATCH 01/03] dt-bindings: nvmem: mediatek: efuse: add MT6789 compatible
 
 Document the mediatek,mt6789-efuse compatible string in
 mediatek,efuse.yaml.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- Documentation/devicetree/bindings/nvmem/mediatek,efuse.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ ...tation/devicetree/bindings/nvmem/mediatek,efuse.yaml | 1 +
+ 1 file changed, 1 insertion(+), 0 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/nvmem/mediatek,efuse.yaml b/Documentation/devicetree/bindings/nvmem/mediatek,efuse.yaml
 index f9323b3..5f24fa4 100644
@@ -23,6 +22,3 @@ index f9323b3..5f24fa4 100644
                - mediatek,mt7622-efuse
                - mediatek,mt7623-efuse
                - mediatek,mt7981-efuse
--- 
-2.43.0
-

@@ -1,0 +1,17 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] nvmem: mediatek: add MT6789 and MT6358/MT6366 eFuse
+
+Consolidation of the old nvmem patches into a topic series,
+following the advan-x1-linux phase3-quirks shape (SoC efuse
+binding, PMIC eFuse binding, PMIC eFuse driver; both efuse
+blocks). Content is the old hardware-tested series
+unchanged. The accdet binding hunk of the old combined patch
+stays in 04-peripherals for the audio topic; the PMIC
+thermal binding already moved to the thermal topic.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
