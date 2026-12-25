@@ -204,9 +204,9 @@ Check in order; each line names what to look at.
    zones register, channel names pmu/vcore/vproc/vgpu,
    calibration cell read, temperatures plausible. LVTS
    CALSCALE is behavior-free on MT6789.
-4. GCE node: mailbox@10228000 probes (CONFIG_MTK_CMDQ=y),
-   no probe deferral loop; display unaffected (no CMDQ
-   client wiring taken).
+4. GCE node + CMDQ wiring: mailbox@10228000 probes
+   (CONFIG_MTK_CMDQ=y), no mmsys mbox parse error,
+   display commits via CMDQ path, picture holds.
 5. Upstream CW2217: fuel gauge probes, battery
    capacity/voltage/current plausible in
    /sys/class/power_supply.
@@ -251,8 +251,6 @@ this category, not the one-boot list.
 
 ### Separate experiments (not in this series)
 
-- Display CMDQ client wiring (mboxes,
-  mediatek,gce-client-reg): not taken.
 - Minimal quirk set: Q01-Q14 equivalents all retained.
 - Phase3 display PHY content (different code, not the
   file split): counted boots + resume cycles if ever.
