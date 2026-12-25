@@ -1,17 +1,19 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q08+Q10+Q11+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q02+Q08+Q10+Q11+Q12+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q08 + Q10 + Q11 + the shadow-bypass datapath mechanism only.
+End state: Q02 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
-Shadow bypass and Q02 DSC were not enough (lit-but-blank,
-vblank timeout, also on passthrough), so Q08 ULPS is kept as
-the next single variable.
+Shadow bypass, Q02 DSC and Q08 ULPS were not enough
+(lit-but-blank, vblank timeout, also on passthrough), so Q12
+SMI common init is kept as the next single variable. Bootloader
+state is irrelevant: passthrough without bl2_ext display init
+works on full v2.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
@@ -49,9 +51,6 @@ Ditched:
        BYPASS_SHADOW|READ_WORKING DSI shadow value (upstream
        FORCE_COMMIT|BYPASS_SHADOW returns) and switch/host-send
        idle+CMD_DONE polling all off (drm/0012,0015,0016,0017).
-  Q12  SMI common mt6789 init table and .init removed (smi-iommu/
-       0006); v2 mt6789 larb already has no larb_direct_to_common
-       mask, so that half of Q12 was already absent.
   Q13  i2c vbus-supply guard reverted to upstream unconditional
        lookup, mt6789 dma_sync 1 -> 0.
   Q14  all 12 panel prepare/unprepare delay lines removed; the
@@ -62,7 +61,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q08+Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
+  Q02+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -302,31 +301,3 @@ index a3aa1c3ff..da649d137 100644
  	}
  
  	ret = mtk_i2c_parse_dt(pdev->dev.of_node, i2c);
-diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-index 1271f3e6c..e936e78a4 100644
---- a/drivers/memory/mtk-smi.c
-+++ b/drivers/memory/mtk-smi.c
-@@ -953,15 +953,6 @@ static struct platform_driver mtk_smi_larb_driver = {
- 	}
- };
- 
--static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
--	{SMI_L1LEN, 0xb},
--	{SMI_M4U_TH, 0xe100e10},
--	{SMI_FIFO_TH1, 0x90a090a},
--	{SMI_FIFO_TH2, 0x506090a},
--	{SMI_DCM, 0x4f1},
--	{SMI_DUMMY, 0x1},
--};
--
- static const struct mtk_smi_reg_pair mtk_smi_sub_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
- 	{SMI_L1LEN, 0xa},
- 	{SMI_PREULTRA_MASK1, 0x2105},
-@@ -1019,7 +1010,6 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
- 	.has_gals = true,
- 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(4) |
- 		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
--	.init     = mtk_smi_common_mt6789_init,
- };
- 
- static const struct mtk_smi_common_plat mtk_smi_sub_common_mt6789 = {
