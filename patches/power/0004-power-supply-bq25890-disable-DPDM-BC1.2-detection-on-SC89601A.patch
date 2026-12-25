@@ -1,0 +1,52 @@
+From 66c3811ad20d2245d11395ba740a0c3f5525250c Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sun, 20 Dec 2026 14:10:00 +0000
+Subject: [PATCH 04/09] power: supply: bq25890: disable DPDM/BC1.2 detection on SC89601A
+
+Add a default-off per-chip quirk that clears ICO_EN, HVDCP_EN, MAXC_EN,
+FORCE_DPM and AUTO_DPDM_EN.  The charger shares USB D+/D- with the SoC
+USB2 PHY; charger-initiated BC1.2/HVDCP detection prevents the PHY from
+enumerating.  Existing chips leave the register bits untouched.
+
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index e2d9fabb9..cbee46f95 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -48,6 +48,7 @@ static const char *const bq25890_chip_name[] = {
+ struct bq25890_chip_data {
+ 	const char *manufacturer;
+ 	bool force_absolute_vindpm;
++	bool disable_dpdm_detection;
+ };
+ 
+ static const struct bq25890_chip_data bq25890_chips[] = {
+@@ -990,6 +991,20 @@ static int bq25890_hw_init(struct bq25890_device *bq)
+ 		return ret;
+ 	}
+ 
++	if (bq->chip_data->disable_dpdm_detection) {
++		static const enum bq25890_fields dpdm_fields[] = {
++			F_ICO_EN, F_HVDCP_EN, F_MAXC_EN, F_FORCE_DPM,
++			F_AUTO_DPDM_EN,
++		};
++		int i;
++
++		for (i = 0; i < ARRAY_SIZE(dpdm_fields); i++) {
++			ret = bq25890_field_write(bq, dpdm_fields[i], 0);
++			if (ret < 0)
++				return ret;
++		}
++	}
++
+ 	if (bq->chip_data->force_absolute_vindpm) {
+ 		ret = bq25890_set_absolute_vindpm(bq, 0);
+ 		if (ret < 0) {
+-- 
+2.47.3
+
