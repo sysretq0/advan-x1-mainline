@@ -46,8 +46,8 @@ index f5e41ccac..26bddbdff 100644
 +F:	drivers/soc/mediatek/mt6789-mmsys.h
 +F:	include/dt-bindings/clock/mt6789-*.h
 +F:	include/dt-bindings/memory/mediatek,mt6789-memory-port.h
-+F:	include/dt-bindings/pinctrl/mt6789-pinfunc.h
-+F:	include/dt-bindings/power/mt6789-power.h
++F:	include/dt-bindings/pinctrl/mediatek,mt6789-pinfunc.h
++F:	include/dt-bindings/power/mediatek,mt6789-power.h
 +
  ARM/Mediatek USB3 PHY DRIVER
  M:	Chunfeng Yun <chunfeng.yun@mediatek.com>
@@ -69,7 +69,7 @@ index f5e41ccac..26bddbdff 100644
 +L:	linux-pm@vger.kernel.org
 +L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml
++F:	Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-thermal.yaml
 +F:	drivers/thermal/mediatek/mt6366_thermal.c
 +
  MEDIATEK MT6735 CLOCK & RESET DRIVERS

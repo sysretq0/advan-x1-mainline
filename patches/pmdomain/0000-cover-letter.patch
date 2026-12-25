@@ -30,3 +30,7 @@ board DTB byte-identical. No boot test needed for this reshape.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
+
+Delta taken 2026-12-25 (patch 8): power header rename to
+mediatek,mt6789-power.h, behavior-free. Parked keep-active
+and core.c change untouched.

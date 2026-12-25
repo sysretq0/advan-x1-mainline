@@ -41,8 +41,8 @@ index 0000000..cae4e0c
 +#include <dt-bindings/reset/mt6789-resets.h>
 +#include <dt-bindings/phy/phy.h>
 +#include <dt-bindings/pinctrl/mt65xx.h>
-+#include <dt-bindings/pinctrl/mt6789-pinfunc.h>
-+#include <dt-bindings/power/mt6789-power.h>
++#include <dt-bindings/pinctrl/mediatek,mt6789-pinfunc.h>
++#include <dt-bindings/power/mediatek,mt6789-power.h>
 +#include <dt-bindings/thermal/thermal.h>
 +#include <dt-bindings/thermal/mediatek,lvts-thermal.h>
 +
