@@ -43,6 +43,7 @@ gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
 leds/0001-dt-bindings-leds-sgm3140-add-awinic-aw3641e.patch
 leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
+adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -98,7 +99,6 @@ leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 04-peripherals/0050-Input-chipone-icnl9922c-Clear-pending-IRQ-on-panel-r.patch
 04-peripherals/0051-net-wwan-mtk_ccci-Quietly-drain-CCCI_CH_IMSM_RX-chan.patch
 04-peripherals/0052-ASoC-codecs-mt6358-Implement-mt_lo_event-for-lineout.patch
-04-peripherals/0054-iio-adc-mt6359-auxadc-Fix-MT6358-VCDT-request-bit-sh.patch
 04-peripherals/0055-net-wwan-mtk_ccci-Quietly-drain-CCCI-IPC-and-IPC_UAR.patch
 04-peripherals/0056-power-supply-bq25890-Disable-charging-before-SC89601.patch
 04-peripherals/0057-usb-musb-mediatek-Balance-OTG-PHY-power-and-order-ph.patch

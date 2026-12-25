@@ -1,0 +1,18 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] iio: adc: mt6359-auxadc: fix MT6358 VCDT bit shift
+
+Consolidation of the old adc patch into a topic series.
+The old series carries only the mt6359-auxadc VCDT request
+bit-shift fix; content is unchanged and the fix survives.
+
+Deltas not taken, deferred: the phase3 adc bindings
+(mt6359-auxadc MT6366 compatible, mt2701-auxadc MT6789
+compatible) are content additions with no old equivalent;
+they are listed here and not taken silently.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
