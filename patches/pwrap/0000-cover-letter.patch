@@ -1,0 +1,34 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] soc: mediatek: add MT6789 pwrap support
+
+MT6789 PMIC wrapper support, reconsolidated after the
+shape audit. Patch 1 is the generic arbiter guard, split
+out as its own patch because it affects every
+PWRAP_CAP_ARB SoC; its justification and the unproven
+part for other arbiter SoCs are in the patch. Patch 2 is
+the binding in final form (four clocks spi/wrap/ulposc/
+ulposc_osc, no syscon fallback for MT6789). Patch 3 is
+the MT6789 register table and platform data plus the
+MT6366 slave type.
+
+The board DTS node (arm64-dts topic) uses the four-clock
+form, so binding, driver and DTS agree. Boot-needed:
+ulposc clocks become enabled by the bulk clock get, and
+probe-time register writes change on arbiter SoCs. PMIC
+probe, regulators, keys and thermal must be checked on
+hardware; not proven yet.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
