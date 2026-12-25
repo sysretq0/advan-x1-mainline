@@ -1,0 +1,20 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/00] arm64: dts: mediatek: MT6789 CPU DVFS (already in old DTS)
+
+Consolidation record for cpufreq. There is no applied
+patch in this topic yet: the old series already carries
+the full CPU DVFS content inside the 07-dts monolith
+(cpufreq-hw performance controller node, per-CPU
+performance-domains and #cooling-cells, cpu-supply for
+both clusters), verified against the advan-x1-linux
+cpufreq DTS patch, which adds the same nodes and
+properties. No content delta to take.
+
+Extracting those nodes into a cpufreq DTS companion patch
+is part of the arm64-dts consolidation, where DTS nodes
+move to their topic series node by node. Until then this
+cover letter is the topic record; nothing is deferred
+silently.
+
+Proof: no applied patch, series unchanged, board DTB
+byte-identical.
