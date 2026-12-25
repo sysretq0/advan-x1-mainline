@@ -44,6 +44,8 @@ input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
 leds/0001-dt-bindings-leds-sgm3140-add-awinic-aw3641e.patch
 leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
+spi/0001-dt-bindings-spi-mediatek-add-mt6789-spi-compatible.patch
+spi/0002-spi-spi-mt65xx-add-mt6789-spi-support.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -57,8 +59,6 @@ adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
 03-soc-power/0017-soc-mediatek-mutex-mmsys-Restore-MT6789-DSI0-mutex-m.patch
 03-soc-power/0018-dt-bindings-memory-mediatek-Document-MT6789-SMI-sub-.patch
 03-soc-power/0019-memory-mtk-smi-Support-MT6789-SMI-sub-commons-and-la.patch
-04-peripherals/0001-dt-bindings-spi-mediatek-Add-MT6789-compatible.patch
-04-peripherals/0002-spi-spi-mt65xx-Add-MT6789-SPI-support.patch
 04-peripherals/0003-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
 04-peripherals/0004-i2c-mt65xx-Add-MT6789-I2C-support.patch
 04-peripherals/0005-dt-bindings-nvmem-mediatek-efuse-Add-MT6789-compatib.patch
