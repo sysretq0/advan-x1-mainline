@@ -101,5 +101,63 @@ pmdomain keep-active policy and the generic core.c change.
   behavior-free until the arm64-dts node lands, then
   boot-needed. Every other topic zero-diff proven, DTB
   unchanged, checkpatch 0 errors on the patches.
-- Next: arm64-dts. DTS nodes move to their topic series
-  throughout, proven node by node.
+- Done: arm64-dts (30 patches + cover), the final topic.
+  The 07-dts monoliths are replaced by SoC binding, SoC
+  base, board base, then per-topic node extraction patches
+  in dependency order, old hardware-tested node content
+  extracted unchanged node by node (reserved-memory and
+  ramoops, PMIC/regulators, display/TPS65132, connsys,
+  modem, multimedia clocks, SMI sub-commons all preserved;
+  keypad/haptic already existed, no delta; cpufreq
+  extraction is patch 16). Two new nodes, both boot-needed:
+  GCE mailbox (patch 29, display CMDQ client wiring not
+  taken) and SCP RV55 remoteproc (patch 30,
+  bootloader-loaded, no kernel bootstrap). Final DTS files
+  differ from pre-consolidation in exactly those two
+  nodes; board DTB 55,931 -> 56,457 bytes, decompiled diff
+  is the two nodes plus phandle renumbering, dtc clean.
+  Series is now 186 applied patches, no numeric groups
+  remain.
+
+## Final status
+
+All topics consolidated. Mainline-convention topics: clk,
+pinctrl, pwrap, soc, watchdog, thermal, gpu, input, leds,
+adc, spi, nvmem, maintainers, cpufreq, display, mmc,
+power, touch, usb, scp, arm64-dts. Parked, documented in
+their cover letters with unpark triggers: modem/CCCI,
+connsys, audio, media jpeg/vdec, RTC 1968 epoch, and
+inside pmdomain the keep-active policy plus generic
+core.c change.
+
+Boot-needed list, complete in one place. One boot covers
+most of these together; display items need counted boots:
+
+- clk: CLK_IS_CRITICAL set is now the single 66M AP bus
+  clock (CPUM and SCP_SEL dropped, phase3 form).
+- pwrap: arbiter guard and MT6366 slave support,
+  probe-time writes change.
+- thermal: per-SoC LVTS_CALSCALE and PMIC thermal driver
+  variant.
+- display: GCE node enabling (mailbox probes; CMDQ client
+  wiring not taken), any minimal-quirk-set reduction
+  (Q09-Q11 absorb, rest ditch) with counted boots, phase3
+  PHY file/content if ever taken.
+- scp: RV55 remoteproc node enabling, sensorhub
+  interaction.
+- power: phase3 per-chip quirk split rewrite if ever
+  done (untested on board per its own cover letter).
+- Upstream CW2217 driver behaviour (dropped from both
+  series at rebase), connsys GPIO/proc conversion
+  function, and the union-resolved DSI poweron, all from
+  the rebase, still unproven on hardware.
+
+Identity flags, pending the author-identity decision:
+MAINTAINERS M: lines, the nvmem binding maintainer line,
+the two GCE display patches, the two SCP remoteproc
+patches, and arm64-dts patches 29 and 30 carry Diky Vinus
+<dikyvinus@gmail.com> authorship exactly as phase3 carries
+it. Everything else keeps old authorship; repository
+commits are CoreShift, GPG-signed. PR #1 on the rebase
+branch remains open and unmerged; this branch is local
+only until told to push.

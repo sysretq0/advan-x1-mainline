@@ -10,11 +10,11 @@ both clusters), verified against the advan-x1-linux
 cpufreq DTS patch, which adds the same nodes and
 properties. No content delta to take.
 
-Extracting those nodes into a cpufreq DTS companion patch
-is part of the arm64-dts consolidation, where DTS nodes
-move to their topic series node by node. Until then this
-cover letter is the topic record; nothing is deferred
-silently.
+Extraction done in the arm64-dts consolidation, patch 16
+there: performance controller, per-CPU performance-domains
+and CPU supplies, content unchanged. This cover letter
+remains the topic record.
 
-Proof: no applied patch, series unchanged, board DTB
-byte-identical.
+Proof: arm64-dts final DTS differs from pre-consolidation
+in exactly the GCE and SCP remoteproc nodes; see that
+cover letter.

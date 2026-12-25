@@ -5,8 +5,9 @@ Consolidation of the old 04-peripherals SCP sensorhub
 patches into a topic series, plus the phase3 RV55
 remoteproc binding and driver taken as a delta (patches 1
 and 2, phase3 shape: binding, then driver, then the old
-sensorhub binding and driver). DTS companions stay in
-07-dts until the arm64-dts consolidation.
+sensorhub binding and driver). DTS companions landed in
+the arm64-dts consolidation (scp patch 26 there,
+remoteproc node patch 30).
 
 Delta taken from phase3, behavior-free until DTS lands:
 the MT6789 SCP RV55 remoteproc binding and driver exist
@@ -14,10 +15,9 @@ only in phase3; the old series has the sensorhub only.
 The SCP is bootloader-loaded; there is no kernel-side SCP
 bootstrap or EMI MPU setup in this series (that phase3
 commit was removed on 2026-12-25 and is not reintroduced).
-The board DTS has no remoteproc node yet, so nothing
-probes; the node belongs to the arm64-dts consolidation
-and enabling it is boot-needed (SCP remoteproc presence,
-sensorhub interaction). Those two patches keep their
+The board DTS had no remoteproc node; it landed as
+arm64-dts patch 30 and enabling it is boot-needed (SCP
+remoteproc presence, sensorhub interaction). Those two patches keep their
 phase3 authorship, Diky Vinus <dikyvinus@gmail.com>,
 pending the author-identity decision; the sensorhub
 patches keep their old authorship as-is.
