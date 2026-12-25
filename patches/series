@@ -148,8 +148,10 @@ modem/0016-net-wwan-mtk_ccci-Add-ccci_aud-speech-bridge-system-.patch
 modem/0017-net-wwan-mtk_ccci-Trim-bring-up-debug-logging.patch
 modem/0018-soc-mediatek-Split-MT6789-CCCI-SoC-core-from-WWAN-la.patch
 connsys/0001-dt-bindings-soc-mediatek-Add-MT6789-CONNSYS-BTIF-and.patch
-04-peripherals/0068-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
-04-peripherals/0069-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
+scp/0001-dt-bindings-remoteproc-mediatek-add-MT6789-SCP.patch
+scp/0002-remoteproc-mediatek-add-MT6789-SCP-RV55-support.patch
+scp/0003-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
+scp/0004-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
 04-peripherals/0070-rtc-mt6397-Use-1968-year-epoch-offset-matching-Media.patch
 04-peripherals/0072-dt-bindings-media-Add-MT6789-JPEG-encoder-compatible.patch
 04-peripherals/0073-media-mediatek-jpeg-Set-34-bit-DMA-mask-for-MTK-IOMM.patch
