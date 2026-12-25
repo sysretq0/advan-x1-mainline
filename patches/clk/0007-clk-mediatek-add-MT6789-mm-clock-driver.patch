@@ -1,11 +1,9 @@
-From 017bb0d80726204f38f73b9ed3b902e8864dbf88 Mon Sep 17 00:00:00 2001
+From 9f2dcd8877b388ef1845071f74548cf3b381ff44 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:29 +0000
-Subject: [PATCH] clk: mediatek: Add MT6789 MMSYS clock driver
+Subject: [PATCH 07/15] clk: mediatek: add MT6789 mm clock driver
 
-Add MultiMedia subsystem (MMSYS) clock gate driver for MediaTek MT6789,
-providing clock gates for OVL, RDMA, COLOR, CCORR, AAL, GAMMA,
-POSTMASK, DITHER, DSC, DSI, mutex, and SMI blocks.
+Add the MediaTek MT6789 MMSYS display subsystem clock driver.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
@@ -15,7 +13,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/clk/mediatek/clk-mt6789-mm.c
 
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index b9fdaf2..5831ed3 100644
+index b9fdaf299..5831ed376 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
 @@ -24,7 +24,8 @@ obj-$(CONFIG_COMMON_CLK_MT6779_VENCSYS) += clk-mt6779-venc.o
@@ -30,7 +28,7 @@ index b9fdaf2..5831ed3 100644
  obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
 diff --git a/drivers/clk/mediatek/clk-mt6789-mm.c b/drivers/clk/mediatek/clk-mt6789-mm.c
 new file mode 100644
-index 0000000..da93e73
+index 000000000..da93e7371
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-mm.c
 @@ -0,0 +1,82 @@

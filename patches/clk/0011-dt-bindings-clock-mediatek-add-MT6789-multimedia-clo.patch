@@ -1,8 +1,10 @@
-From 7e8307a8e099a42014417c3e4c188b9b9d21b9ff Mon Sep 17 00:00:00 2001
+From 100d9dc27e4c9560a4c86da85e6dfbe73b7fee08 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:35:00 +0700
-Subject: [PATCH] dt-bindings: clock: mediatek: Add MT6789 multimedia clock
- controller compatibles
+Subject: [PATCH 11/15] dt-bindings: clock: mediatek: add MT6789 multimedia
+ clock compatibles
+
+controller compatibles
 
 Document the remaining MediaTek MT6789 multimedia subsystem functional
 clock controllers (camsys_main, camsys_rawa, camsys_rawb, imgsys1,
@@ -15,7 +17,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 8 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
-index 04ec9a7..8595256 100644
+index 04ec9a726..8595256d1 100644
 --- a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
 +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
 @@ -19,11 +19,19 @@ properties:
