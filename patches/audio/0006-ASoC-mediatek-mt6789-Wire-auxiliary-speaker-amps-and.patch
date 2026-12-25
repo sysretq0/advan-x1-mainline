@@ -1,7 +1,7 @@
 From 3bb1fd6267c6406c1bce80c0cb2c285b49ee60ac Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:28 +0000
-Subject: [PATCH] ASoC: mediatek: mt6789: Wire auxiliary speaker amps and
+Subject: [PATCH 06/12] ASoC: mediatek: mt6789: Wire auxiliary speaker amps and
  MT6358 ACCDET
 
 Parse optional aux-devs auxiliary codecs, defer probe until the

@@ -1,6 +1,6 @@
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:04:16 +0000
-Subject: [PATCH] dt-bindings: sound: mediatek: allow eFuse cells in mt6358-accdet
+Subject: [PATCH 07/12] dt-bindings: sound: mediatek: allow eFuse cells in mt6358-accdet
 
 Allow optional eFuse nvmem-cells in mediatek,mt6358-accdet.yaml.
 Split out of the old combined nvmem/thermal bindings patch during
