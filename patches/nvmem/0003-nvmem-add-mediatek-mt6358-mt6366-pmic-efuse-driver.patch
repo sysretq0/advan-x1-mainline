@@ -1,7 +1,6 @@
-From f73b6b30989fefd237abba725cdd7a24796c5f81 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
-Subject: [PATCH] nvmem: Add MediaTek MT6358/MT6366 PMIC eFuse driver
+Subject: [PATCH 03/03] nvmem: add MediaTek MT6358/MT6366 PMIC eFuse driver
 
 Add a read-only NVMEM provider driver for the MediaTek MT6358/MT6366 PMIC
 OTP eFuse array (128 x 16-bit rows = 256 bytes) and register its MFD cell
@@ -10,11 +9,11 @@ thermal sensors and MT6358/MT6366 ACCDET.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/mfd/mt6397-core.c    |   3 +
- drivers/nvmem/Kconfig        |  11 ++
- drivers/nvmem/Makefile       |   2 +
- drivers/nvmem/mt6358-efuse.c | 198 +++++++++++++++++++++++++++++++++++
- 4 files changed, 214 insertions(+)
+ drivers/mfd/mt6397-core.c | 3 +++
+ drivers/nvmem/Kconfig | 11 +++++++++++
+ drivers/nvmem/Makefile | 2 ++
+ drivers/nvmem/mt6358-efuse.c | 198 ++++++++++++++++++++
+ 4 files changed, 214 insertions(+), 0 deletions(-)
  create mode 100644 drivers/nvmem/mt6358-efuse.c
 
 diff --git a/drivers/mfd/mt6397-core.c b/drivers/mfd/mt6397-core.c
@@ -265,6 +264,3 @@ index 0000000..7c159d8
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6358/MT6366 PMIC eFuse NVMEM driver");
 +MODULE_LICENSE("GPL");
--- 
-2.43.0
-
