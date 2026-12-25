@@ -88,6 +88,18 @@ pmdomain keep-active policy and the generic core.c change.
   data, behavior-free until the arm64-dts GCE node lands.
   Applied tree identical to pre-consolidation except those
   three files, DTB unchanged.
-- Next: old-only/parked topics, arm64-dts.
-  DTS nodes move to their topic series throughout, proven node
-  by node.
+- Done: old-only/parked topics mmc, power, touch, usb,
+  audio (parked), modem (parked), connsys bindings (parked),
+  scp, rtc (parked), media (parked), one commit each, old
+  hardware-tested content re-homed with cover letters;
+  04-peripherals is empty and removed. Power keeps old
+  content: the phase3 per-chip quirk split is the proper
+  shape but untested on the board per its own cover letter,
+  documented in the power cover as a boot-needed rewrite.
+  Only delta is the phase3 SCP RV55 remoteproc binding and
+  driver (bootloader-loaded, no kernel SCP bootstrap),
+  behavior-free until the arm64-dts node lands, then
+  boot-needed. Every other topic zero-diff proven, DTB
+  unchanged, checkpatch 0 errors on the patches.
+- Next: arm64-dts. DTS nodes move to their topic series
+  throughout, proven node by node.
