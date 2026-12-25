@@ -1,0 +1,31 @@
+name: Experiment builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      minimal_quirk:
+        description: 'Minimal display quirks (keep Q09-Q11 only)'
+        type: boolean
+        default: false
+      scp_enable:
+        description: 'Enable SCP RV55 remoteproc (firmware must be in rootfs/initramfs)'
+        type: boolean
+        default: false
+      pmdomain_keep_active_off:
+        description: 'Pmdomain keep-active policy off'
+        type: boolean
+        default: false
+      linux_ref:
+        description: 'Upstream Linux Git Ref'
+        type: string
+        default: 'master'
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      linux_ref: ${{ inputs.linux_ref }}
+      minimal_quirk: ${{ inputs.minimal_quirk }}
+      scp_enable: ${{ inputs.scp_enable }}
+      pmdomain_keep_active_off: ${{ inputs.pmdomain_keep_active_off }}
+      artifact_name: advan-x1-exp-minimal${{ inputs.minimal_quirk && '1' || '0' }}-scp${{ inputs.scp_enable && '1' || '0' }}-pmdomain${{ inputs.pmdomain_keep_active_off && '1' || '0' }}
