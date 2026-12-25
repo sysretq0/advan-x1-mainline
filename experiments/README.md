@@ -1,0 +1,36 @@
+# Experiment builds
+
+Separate CI: Actions -> "Experiment builds" -> Run workflow.
+Three booleans, any combination, all off = current series.
+Artifact name encodes the combination, e.g.
+`advan-x1-exp-minimal1-scp0-pmdomain1`; `experiment-info.txt`
+inside the bundle records it too.
+
+This workflow lives on `main` so the dispatch UI is visible from
+the default branch. The experiment patches/config and the build
+workflow that consumes them live on `mt6789-linux-v2` (PR #3,
+not merged); dispatching here forwards the chosen combination to
+that branch's `build.yml`, and the build run appears under
+Actions on `mt6789-linux-v2`. When PR #3 merges, the forwarding
+workflow is replaced by the branch's own `experiments.yml`.
+
+- `minimal_quirk`: applies `minimal-quirk.patch` after the series.
+  Keeps Q09-Q11 display equivalents, ditches Q01-Q08/Q12-Q14.
+  Counted boots: picture / TPS65132 probe / vblank rate vs baseline.
+  Note: non-Q v2 extras stay (TPS sync, DSI runtime-PM, mutex/mmsys
+  restore, SMI sub-common init, CMDQ wiring), so this is Q09-Q11
+  plus those, not Q09-Q11 in isolation.
+- `scp_enable`: merges `config/extra/scp-enable.configfrag`
+  (CONFIG_REMOTEPROC, CONFIG_MTK_SCP_RV55). DTS node is already
+  status="okay". Firmware `mediatek/mt6789/scp_rv55.bin` and
+  `scp_rv55_dram.bin` must be present in rootfs/initramfs; they are
+  not in this repo. Watch for double-start against the
+  bootloader-loaded SCP and sensorhub/suspend behavior.
+- `pmdomain_keep_active_off`: applies
+  `pmdomain-keep-active-off.patch`, reversing pmdomain 0005-0007.
+  MD/CONN lose ACTIVE_WAKEUP, CONN loses NO_ATTACH_POWER_ON (and the
+  generic genpd flag), multimedia domains lose KEEP_DEFAULT_OFF and
+  register as on. Watch suspend/resume, display, modem, connsys.
+
+Experiment patches are not part of `patches/series` and are not
+upstream submissions. Default PR/push CI is unchanged.
