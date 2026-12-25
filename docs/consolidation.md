@@ -57,7 +57,8 @@ pmdomain keep-active policy and the generic core.c change.
 
 - Scaffolding: series file, this document, scripts/CI on series
   order. No patch content moved.
-- Next: clk, pinctrl (zero-diff), then pwrap/pmdomain/soc/
-  watchdog/thermal, easy take-new topics, display, old-only
-  topics last. DTS nodes move to their topic series throughout,
-  proven node by node.
+- Done: clk (15 patches + cover), pinctrl (3 patches + cover,
+  eint fix moved in), both zero-diff proven, DTB identical.
+- Next: pwrap/pmdomain/soc/watchdog/thermal, easy take-new
+  topics, display, old-only topics last. DTS nodes move to their
+  topic series throughout, proven node by node.
