@@ -721,7 +721,7 @@ index 0000000..cae4e0c
 +		};
 +
 +		keyboard: keyboard@10010000 {
-+			compatible = "mediatek,mt6779-keypad";
++			compatible = "mediatek,mt6789-keypad", "mediatek,mt6779-keypad";
 +			reg = <0x00 0x10010000 0x00 0x1000>;
 +			interrupts = <GIC_SPI 106 IRQ_TYPE_EDGE_RISING>;
 +			clocks = <&clk26m>;

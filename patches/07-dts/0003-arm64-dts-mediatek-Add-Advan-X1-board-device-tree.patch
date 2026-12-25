@@ -987,7 +987,7 @@ index 0000000..bca9188
 +		};
 +
 +		mt6358keys: keys {
-+			compatible = "mediatek,mt6358-keys";
++			compatible = "mediatek,mt6366-keys", "mediatek,mt6358-keys";
 +			mediatek,long-press-mode = <1>;
 +			power-off-time-sec = <0>;
 +
