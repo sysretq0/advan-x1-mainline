@@ -1,7 +1,7 @@
 From 070d530289ecf7390a897943ec93b76f933427aa Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:04:19 +0000
-Subject: [PATCH] ASoC: codecs: mt6358-accdet: Add PMIC eFuse offset, moisture,
+Subject: [PATCH 08/12] ASoC: codecs: mt6358-accdet: Add PMIC eFuse offset, moisture,
  and CDD support
 
 Read optional PMIC eFuse calibration cells (accdet-offset, moisture-vdd,

@@ -1,7 +1,7 @@
 From 5a65bce4d8ae66944902f2f33c5b6df145022bf0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 14:15:48 +0000
-Subject: [PATCH] ASoC: dt-bindings: mediatek: Add MT6789 AFE and MT6366 sound
+Subject: [PATCH 01/12] ASoC: dt-bindings: mediatek: Add MT6789 AFE and MT6366 sound
  card bindings
 
 Extend the MT8186 AFE PCM binding with the compatible MediaTek MT6789

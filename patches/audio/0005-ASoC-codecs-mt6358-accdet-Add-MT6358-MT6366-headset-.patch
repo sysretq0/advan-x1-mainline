@@ -1,7 +1,7 @@
 From 9e5485017b35d2227b258e38d136834b367de9b4 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:28 +0000
-Subject: [PATCH] ASoC: codecs: mt6358-accdet: Add MT6358/MT6366 headset jack
+Subject: [PATCH 05/12] ASoC: codecs: mt6358-accdet: Add MT6358/MT6366 headset jack
  detection
 
 Register the mt6358-accdet MFD sub-device in mt6397-core with its

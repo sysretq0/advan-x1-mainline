@@ -1,7 +1,7 @@
 From 87613e157da22937df69a8b2bdb119d8e2c30286 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 23:31:42 +0700
-Subject: [PATCH] ASoC: codecs: mt6358: Implement mt_lo_event for lineout
+Subject: [PATCH 09/12] ASoC: codecs: mt6358: Implement mt_lo_event for lineout
  playback
 
 The upstream mt6358 codec driver registers "LOL Mux" as a plain DAPM
