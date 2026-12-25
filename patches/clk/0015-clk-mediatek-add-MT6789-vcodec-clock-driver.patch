@@ -123,21 +123,21 @@ index 000000000..97b99f8f9
 +		       &mtk_clk_gate_ops_setclr_inv, CLK_IGNORE_UNUSED)
 +
 +static const struct mtk_gate vde2_clks[] = {
-+	GATE_VDE23(CLK_VDE2_LARB1_CKEN, "vde2_larb1_cken", "top_vdec", 0),
-+	GATE_VDE22(CLK_VDE2_LAT_CKEN, "vde2_lat_cken", "top_vdec", 0),
-+	GATE_VDE22(CLK_VDE2_LAT_ACTIVE, "vde2_lat_active", "top_vdec", 4),
-+	GATE_VDE22(CLK_VDE2_LAT_CKEN_ENG, "vde2_lat_cken_eng", "top_vdec", 8),
-+	GATE_VDE21(CLK_VDE2_MINI_MDP_CKEN_CFG_RG, "vde2_mini_mdp", "top_vdec", 0),
-+	GATE_VDE20(CLK_VDE2_VDEC_CKEN, "vde2_vdec_cken", "top_vdec", 0),
-+	GATE_VDE20(CLK_VDE2_VDEC_ACTIVE, "vde2_vdec_active", "top_vdec", 4),
-+	GATE_VDE20(CLK_VDE2_VDEC_CKEN_ENG, "vde2_vdec_cken_eng", "top_vdec", 8),
++	GATE_VDE23(CLK_VDE2_LARB1_CKEN, "vde2_larb1_cken", "vdec_ck", 0),
++	GATE_VDE22(CLK_VDE2_LAT_CKEN, "vde2_lat_cken", "vdec_ck", 0),
++	GATE_VDE22(CLK_VDE2_LAT_ACTIVE, "vde2_lat_active", "vdec_ck", 4),
++	GATE_VDE22(CLK_VDE2_LAT_CKEN_ENG, "vde2_lat_cken_eng", "vdec_ck", 8),
++	GATE_VDE21(CLK_VDE2_MINI_MDP_CKEN_CFG_RG, "vde2_mini_mdp", "vdec_ck", 0),
++	GATE_VDE20(CLK_VDE2_VDEC_CKEN, "vde2_vdec_cken", "vdec_ck", 0),
++	GATE_VDE20(CLK_VDE2_VDEC_ACTIVE, "vde2_vdec_active", "vdec_ck", 4),
++	GATE_VDE20(CLK_VDE2_VDEC_CKEN_ENG, "vde2_vdec_cken_eng", "vdec_ck", 8),
 +};
 +
 +static const struct mtk_gate ven1_clks[] = {
-+	GATE_VEN1(CLK_VEN1_CKE0_LARB, "ven1_cke0_larb", "top_venc", 0),
-+	GATE_VEN1(CLK_VEN1_CKE1_VENC, "ven1_cke1_venc", "top_venc", 4),
-+	GATE_VEN1(CLK_VEN1_CKE2_JPGENC, "ven1_cke2_jpgenc", "top_venc", 8),
-+	GATE_VEN1(CLK_VEN1_CKE5_GALS, "ven1_cke5_gals", "top_venc", 28),
++	GATE_VEN1(CLK_VEN1_CKE0_LARB, "ven1_cke0_larb", "venc_ck", 0),
++	GATE_VEN1(CLK_VEN1_CKE1_VENC, "ven1_cke1_venc", "venc_ck", 4),
++	GATE_VEN1(CLK_VEN1_CKE2_JPGENC, "ven1_cke2_jpgenc", "venc_ck", 8),
++	GATE_VEN1(CLK_VEN1_CKE5_GALS, "ven1_cke5_gals", "venc_ck", 28),
 +};
 +
 +static const struct mtk_clk_desc vde2_desc = {
