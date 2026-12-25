@@ -57,8 +57,15 @@ pmdomain keep-active policy and the generic core.c change.
 
 - Scaffolding: series file, this document, scripts/CI on series
   order. No patch content moved.
-- Done: clk (15 patches + cover), pinctrl (3 patches + cover,
-  eint fix moved in), both zero-diff proven, DTB identical.
-- Next: pwrap/pmdomain/soc/watchdog/thermal, easy take-new
-  topics, display, old-only topics last. DTS nodes move to their
-  topic series throughout, proven node by node.
+- Done: clk (15 patches + cover), pinctrl (3 + cover, eint fix
+  moved in), pwrap (2 + cover; arbiter guard and MT6366 slave
+  support deferred in cover letter), pmdomain (7 + cover;
+  keep-active and generic core.c change parked), soc (3 +
+  cover; clkbuf hunks regenerated for series position),
+  watchdog (1 + cover), thermal (5 + cover; LVTS CALSCALE,
+  binding name and PMIC driver variant deferred). All
+  zero-diff proven per commit, DTB byte-identical.
+- Next: easy take-new topics (gpu, input, leds, adc, spi,
+  nvmem, maintainers, cpufreq), display, old-only topics last.
+  DTS nodes move to their topic series throughout, proven node
+  by node.

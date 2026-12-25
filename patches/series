@@ -33,6 +33,11 @@ soc/0001-soc-mediatek-socinfo-add-mt6789-soc-support.patch
 soc/0002-dt-bindings-soc-mediatek-add-mt6366-dcxo-clock-buffe.patch
 soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
 watchdog/0001-dt-bindings-watchdog-mediatek-add-mt6789-compatible.patch
+thermal/0001-dt-bindings-thermal-mediatek-lvts-add-mt6789-support.patch
+thermal/0002-thermal-drivers-mediatek-lvts-add-per-soc-zero-msr-g.patch
+thermal/0003-thermal-drivers-mediatek-lvts-add-mt6789-support.patch
+thermal/0004-dt-bindings-thermal-mediatek-add-mt6366-pmic-thermal.patch
+thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -51,9 +56,6 @@ watchdog/0001-dt-bindings-watchdog-mediatek-add-mt6789-compatible.patch
 04-peripherals/0003-dt-bindings-i2c-mt65xx-Add-MT6789-compatible.patch
 04-peripherals/0004-i2c-mt65xx-Add-MT6789-I2C-support.patch
 04-peripherals/0005-dt-bindings-nvmem-mediatek-efuse-Add-MT6789-compatib.patch
-04-peripherals/0007-dt-bindings-thermal-mediatek-lvts-Add-MT6789-support.patch
-04-peripherals/0008-thermal-drivers-mediatek-lvts-Add-per-SoC-zero-MSR-g.patch
-04-peripherals/0009-thermal-drivers-mediatek-lvts-Add-MT6789-support.patch
 04-peripherals/0010-dt-bindings-pwm-mediatek-disp-Add-MT6789-compatible.patch
 04-peripherals/0011-pwm-mediatek-disp-Add-MT6789-DISP-PWM-support.patch
 04-peripherals/0012-Input-mtk-pmic-keys-Fix-MT6358-long-press-reset-bit-.patch
@@ -85,7 +87,6 @@ watchdog/0001-dt-bindings-watchdog-mediatek-add-mt6789-compatible.patch
 04-peripherals/0040-net-wwan-mtk_ccci-Read-CCIF-SRAM-size-and-reset-vers.patch
 04-peripherals/0043-dt-bindings-nvmem-thermal-Add-MT6358-PMIC-eFuse-and-.patch
 04-peripherals/0044-nvmem-Add-MediaTek-MT6358-MT6366-PMIC-eFuse-driver.patch
-04-peripherals/0045-thermal-drivers-mediatek-Add-MT6366-PMIC-thermal-sen.patch
 04-peripherals/0046-ASoC-codecs-mt6358-accdet-Add-PMIC-eFuse-offset-mois.patch
 04-peripherals/0047-Input-chipone-icnl9922c-Avoid-ABBA-deadlock-in-panel.patch
 04-peripherals/0048-net-wwan-mtk_ccci-Support-all-21-DPMAIF-net_if-IDs-a.patch

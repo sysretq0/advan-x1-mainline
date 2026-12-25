@@ -1,0 +1,28 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/05] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
+
+Consolidation of the old 04-peripherals thermal patches into
+a topic series, following the advan-x1-linux phase3-quirks
+shape (LVTS binding, generic LVTS mechanism, MT6789 LVTS,
+PMIC thermal binding, PMIC thermal driver; phase3 splits
+LVTS and PMIC thermal into separate topics and splits the
+LVTS mechanisms finer). Content is the old hardware-tested
+series unchanged. The PMIC thermal binding is split out of
+the old combined nvmem/thermal bindings patch; the rest of
+that patch stays in 04-peripherals for the nvmem topic.
+
+Deltas not taken, deferred as boot-needed: the phase3
+per-SoC LVTS_CALSCALE setup (old writes LVTS_CALSCALE_CONF
+unconditionally), the phase3 binding name
+mediatek,mt6366-pmic-thermal.yaml vs the old
+mediatek,mt6366-pmic-temp.yaml kept here for zero diff, and
+the phase3 PMIC thermal driver variant (channel names,
+eFuse parsing). The DTS companion stays in the 07-dts group
+until the arm64-dts consolidation.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
