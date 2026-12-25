@@ -1,0 +1,207 @@
+From: Diky Vinus <dikyvinus@gmail.com>
+Subject: [PATCH 03/03] soc: mediatek: pwrap: arbiter guard and MT6366 slave support
+
+Take the phase3 pwrap content: the arbiter guard (skip
+watchdog source and init writes on arbiter SoCs, where the
+registers do not exist), MT6366 PMIC slave support (DEW
+register table and mediatek,mt6366 slave compatible), the
+mt6789 register table in phase3 position with INT_FLG
+0x458 and INT_CLR 0x45C, and the binding clock form with
+the mt6789 four-clock constraint.
+
+Boot-needed delta: probe-time register writes change on
+arbiter SoCs and a new slave type can bind. Needs a boot
+test; listed, not hidden.
+
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ ...devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml | 22 +++++++++++++++++-----
+ drivers/soc/mediatek/mtk-pmic-wrap.c | 71 ++++++++++++++++++++--------------------
+ 2 files changed, 66 insertions(+), 27 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+index d176f4821..cfb24ae5e 100644
+--- a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
++++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+@@ -48,7 +48,6 @@ properties:
+               - mediatek,mt8516-pwrap
+       - items:
+           - enum:
+-              - mediatek,mt6789-pwrap
+               - mediatek,mt8186-pwrap
+               - mediatek,mt8195-pwrap
+           - const: syscon
+@@ -79,16 +78,16 @@ properties:
+     items:
+       - description: SPI bus clock
+       - description: Main module clock
+-      - description: System module clock
+-      - description: Timer module clock
++      - description: System, timer or ULPOSC clock
++      - description: Timer or ULPOSC oscillator clock
+ 
+   clock-names:
+     minItems: 2
+     items:
+       - const: spi
+       - const: wrap
+-      - const: sys
+-      - const: tmr
++      - enum: [sys, tmr, ulposc]
++      - enum: [tmr, ulposc_osc]
+ 
+   resets:
+     minItems: 1
+@@ -123,6 +122,19 @@ dependentRequired:
+   resets: [reset-names]
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6789-pwrap
++    then:
++      properties:
++        clocks:
++          minItems: 4
++
++        clock-names:
++          minItems: 4
++
+   - if:
+       properties:
+         compatible:
+diff --git a/drivers/soc/mediatek/mtk-pmic-wrap.c b/drivers/soc/mediatek/mtk-pmic-wrap.c
+index fe5201219..6afbb7201 100644
+--- a/drivers/soc/mediatek/mtk-pmic-wrap.c
++++ b/drivers/soc/mediatek/mtk-pmic-wrap.c
+@@ -299,6 +299,21 @@ static const u32 mt6359_regs[] = {
+ 	[PWRAP_SPISLV_KEY] =		0x044a,
+ };
+ 
++static const u32 mt6366_regs[] = {
++	[PWRAP_DEW_DIO_EN] =		0x040c,
++	[PWRAP_DEW_READ_TEST] =		0x040e,
++	[PWRAP_DEW_WRITE_TEST] =	0x0410,
++	[PWRAP_DEW_CRC_EN] =		0x0414,
++	[PWRAP_DEW_CRC_VAL] =		0x0416,
++	[PWRAP_DEW_CIPHER_KEY_SEL] =	0x0418,
++	[PWRAP_DEW_CIPHER_IV_SEL] =	0x041a,
++	[PWRAP_DEW_CIPHER_EN] =		0x041c,
++	[PWRAP_DEW_CIPHER_RDY] =	0x041e,
++	[PWRAP_DEW_CIPHER_MODE] =	0x0420,
++	[PWRAP_DEW_CIPHER_SWRST] =	0x0422,
++	[PWRAP_DEW_RDDMY_NO] =		0x0424,
++};
++
+ static const u32 mt6397_regs[] = {
+ 	[PWRAP_DEW_BASE] =		0xbc00,
+ 	[PWRAP_DEW_EVENT_OUT_EN] =	0xbc00,
+@@ -640,6 +655,19 @@ static const int mt6779_regs[] = {
+ 	[PWRAP_WACS2_VLDCLR] =		0xC28,
+ };
+ 
++static const int mt6789_regs[] = {
++	[PWRAP_INIT_DONE2] =		0x0,
++	[PWRAP_TIMER_EN] =		0x3E4,
++	[PWRAP_INT_EN] =		0x450,
++	[PWRAP_INT_FLG] =	0x458,
++	[PWRAP_INT_CLR] =	0x45C,
++	[PWRAP_WACS2_CMD] =		0x880,
++	[PWRAP_SWINF_2_WDATA_31_0] =	0x884,
++	[PWRAP_SWINF_2_RDATA_31_0] =	0x894,
++	[PWRAP_WACS2_VLDCLR] =		0x8A4,
++	[PWRAP_WACS2_RDATA] =		0x8A8,
++};
++
+ static const int mt6795_regs[] = {
+ 	[PWRAP_MUX_SEL] =		0x0,
+ 	[PWRAP_WRAP_EN] =		0x4,
+@@ -1087,19 +1115,6 @@ static const int mt8183_regs[] = {
+ 	[PWRAP_WACS2_VLDCLR] =			0xC28,
+ };
+ 
+-static const int mt6789_regs[] = {
+-	[PWRAP_INIT_DONE2] =		0x0,
+-	[PWRAP_TIMER_EN] =		0x3E4,
+-	[PWRAP_INT_EN] =		0x450,
+-	[PWRAP_INT_FLG] =		0x458,
+-	[PWRAP_INT_CLR] =		0x45C,
+-	[PWRAP_WACS2_CMD] =		0x880,
+-	[PWRAP_SWINF_2_WDATA_31_0] =	0x884,
+-	[PWRAP_SWINF_2_RDATA_31_0] =	0x894,
+-	[PWRAP_WACS2_VLDCLR] =		0x8A4,
+-	[PWRAP_WACS2_RDATA] =		0x8A8,
+-};
+-
+ static const int mt8195_regs[] = {
+ 	[PWRAP_INIT_DONE2] =		0x0,
+ 	[PWRAP_STAUPD_CTRL] =		0x4C,
+@@ -1321,6 +1336,7 @@ enum pmic_type {
+ 	PMIC_MT6357,
+ 	PMIC_MT6358,
+ 	PMIC_MT6359,
++	PMIC_MT6366,
+ 	PMIC_MT6380,
+ 	PMIC_MT6397,
+ };
+@@ -2254,6 +2270,13 @@ static const struct pwrap_slv_type pmic_mt6359 = {
+ 	.caps = PWRAP_SLV_CAP_DUALIO,
+ };
+ 
++static const struct pwrap_slv_type pmic_mt6366 = {
++	.dew_regs = mt6366_regs,
++	.type = PMIC_MT6366,
++	.regops = &pwrap_regops16,
++	.caps = PWRAP_SLV_CAP_SPI | PWRAP_SLV_CAP_DUALIO,
++};
++
+ static const struct pwrap_slv_type pmic_mt6380 = {
+ 	.dew_regs = NULL,
+ 	.type = PMIC_MT6380,
+@@ -2276,6 +2299,7 @@ static const struct of_device_id of_slave_match_tbl[] = {
+ 	{ .compatible = "mediatek,mt6357", .data = &pmic_mt6357 },
+ 	{ .compatible = "mediatek,mt6358", .data = &pmic_mt6358 },
+ 	{ .compatible = "mediatek,mt6359", .data = &pmic_mt6359 },
++	{ .compatible = "mediatek,mt6366", .data = &pmic_mt6366 },
+ 
+ 	/* The MT6380 PMIC only implements a regulator, so we bind it
+ 	 * directly instead of using a MFD.
+@@ -2582,7 +2606,8 @@ static int pwrap_probe(struct platform_device *pdev)
+ 	 * The PMIC could already be initialized by the bootloader.
+ 	 * Skip initialization here in this case.
+ 	 */
+-	if (!pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
++	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB) &&
++	    !pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
+ 		ret = pwrap_init(wrp);
+ 		if (ret)
+ 			return dev_err_probe(wrp->dev, ret, "init failed\n");
+@@ -2600,16 +2625,18 @@ static int pwrap_probe(struct platform_device *pdev)
+ 				     "initialization isn't finished\n");
+ 
+ 	/* Initialize watchdog, may not be done by the bootloader */
+-	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
++	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB)) {
+ 		pwrap_writel(wrp, 0xf, PWRAP_WDT_UNIT);
+ 
+-	/*
+-	 * Since STAUPD was not used on mt8173 platform,
+-	 * so STAUPD of WDT_SRC which should be turned off
+-	 */
+-	pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
+-	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
+-		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN_1);
++		/*
++		 * Since STAUPD was not used on mt8173 platform,
++		 * so STAUPD of WDT_SRC which should be turned off
++		 */
++		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
++		if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
++			pwrap_writel(wrp, wrp->master->wdt_src,
++				     PWRAP_WDT_SRC_EN_1);
++	}
+ 
+ 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
+ 		pwrap_writel(wrp, 0x3, PWRAP_TIMER_EN);

@@ -1,0 +1,31 @@
+From: Diky Vinus <dikyvinus@gmail.com>
+Subject: [PATCH 08/08] dt-bindings: power: mediatek: rename mt6789 power header
+
+Rename mt6789-power.h to mediatek,mt6789-power.h, the
+phase3 name. Header content unchanged; DTS and driver
+includes updated. Behavior-free. The parked keep-active
+policy and generic core.c change are untouched.
+
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 2 +-
+ include/dt-bindings/power/mediatek,mt6789-power.h | 0 
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+index 2bb5c0edf..ed08474a8 100644
+--- a/drivers/pmdomain/mediatek/mt6789-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
+@@ -8,7 +8,7 @@
+ #define __SOC_MEDIATEK_MT6789_PM_DOMAINS_H
+ 
+ #include "mtk-pm-domains.h"
+-#include <dt-bindings/power/mt6789-power.h>
++#include <dt-bindings/power/mediatek,mt6789-power.h>
+ 
+ /* INFRACFG bus protection register offsets for MT6789 */
+ #define MT6789_TOP_AXI_PROT_EN_SET			0x2a0
+diff --git a/include/dt-bindings/power/mt6789-power.h b/include/dt-bindings/power/mediatek,mt6789-power.h
+similarity index 100%
+rename from include/dt-bindings/power/mt6789-power.h
+rename to include/dt-bindings/power/mediatek,mt6789-power.h

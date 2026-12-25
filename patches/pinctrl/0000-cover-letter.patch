@@ -20,3 +20,6 @@ applied tree, board DTB byte-identical. No boot test needed.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
+
+Delta taken 2026-12-25 (patch 4): pinfunc header rename
+to mediatek,mt6789-pinfunc.h, behavior-free.

@@ -17,11 +17,14 @@ clk/0012-clk-mediatek-add-MT6789-mdp-clock-driver.patch
 clk/0013-clk-mediatek-add-MT6789-cam-clock-driver.patch
 clk/0014-clk-mediatek-add-MT6789-img-clock-driver.patch
 clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
+clk/0016-clk-mediatek-mt6789-rename-infra-ao-to-infracfg-ao-t.patch
 pinctrl/0001-dt-bindings-pinctrl-mediatek-add-MT6789-pinctrl-bind.patch
 pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
 pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch
+pinctrl/0004-dt-bindings-pinctrl-mediatek-rename-mt6789-pinfunc-h.patch
 pwrap/0001-dt-bindings-soc-mediatek-pwrap-add-mt6789-compatible.patch
 pwrap/0002-soc-mediatek-pwrap-add-mt6789-pmic-wrapper-support.patch
+pwrap/0003-soc-mediatek-pwrap-arbiter-guard-and-mt6366-slave-su.patch
 pmdomain/0001-dt-bindings-power-mediatek-add-mt6789-power-domain-i.patch
 pmdomain/0002-dt-bindings-mfd-mediatek-add-mt6789-scpsys-compatibl.patch
 pmdomain/0003-pmdomain-mediatek-add-mt6789-power-domains-support.patch
@@ -29,6 +32,7 @@ pmdomain/0004-soc-mediatek-regulator-coupler-add-mt6789-support.patch
 pmdomain/0005-pmdomain-mediatek-keep-mt6789-md-power-domain-active.patch
 pmdomain/0006-pmdomain-mediatek-configure-mt6789-conn-power-domain.patch
 pmdomain/0007-pmdomain-mediatek-keep-mt6789-multimedia-domains-def.patch
+pmdomain/0008-dt-bindings-power-mediatek-rename-mt6789-power-heade.patch
 soc/0001-soc-mediatek-socinfo-add-mt6789-soc-support.patch
 soc/0002-dt-bindings-soc-mediatek-add-mt6366-dcxo-clock-buffe.patch
 soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
@@ -38,6 +42,7 @@ thermal/0002-thermal-drivers-mediatek-lvts-add-per-soc-zero-msr-g.patch
 thermal/0003-thermal-drivers-mediatek-lvts-add-mt6789-support.patch
 thermal/0004-dt-bindings-thermal-mediatek-add-mt6366-pmic-thermal.patch
 thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
+thermal/0006-thermal-mediatek-take-phase3-lvts-calscale-and-pmic.patch
 gpu/0001-dt-bindings-gpu-arm-mali-bifrost-add-mt6789-compatib.patch
 gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch

@@ -25,3 +25,6 @@ board DTB byte-identical. No boot test needed for this reshape.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
+
+Delta taken 2026-12-25 (patch 3): arbiter guard and
+MT6366 slave support, boot-needed.

@@ -26,3 +26,7 @@ board DTB byte-identical. No boot test needed for this reshape.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
+
+Delta taken 2026-12-25 (patch 6): per-SoC LVTS_CALSCALE,
+PMIC thermal driver variant, binding/compatible rename
+to mt6366-pmic-thermal. Boot-needed.

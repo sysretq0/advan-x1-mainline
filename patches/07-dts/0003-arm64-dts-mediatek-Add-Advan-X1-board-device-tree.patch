@@ -312,7 +312,7 @@ index 0000000..bca9188
 +	};
 +
 +	mt6366_temp: pmic-thermal {
-+		compatible = "mediatek,mt6366-pmic-temp";
++		compatible = "mediatek,mt6366-pmic-thermal";
 +		io-channels = <&pmic_adc MT6358_AUXADC_CHIP_TEMP>,
 +			      <&pmic_adc MT6358_AUXADC_VCORE_TEMP>,
 +			      <&pmic_adc MT6358_AUXADC_VPROC_TEMP>,

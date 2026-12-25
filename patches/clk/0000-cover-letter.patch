@@ -22,3 +22,6 @@ board DTB byte-identical. No boot test needed for this reshape.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
+
+Delta taken 2026-12-25 (patch 16): phase3 infracfg_ao
+naming/content, boot-needed (CLK_IS_CRITICAL set changes).
