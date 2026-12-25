@@ -207,11 +207,11 @@ jobs:
           cd "$GITHUB_WORKSPACE/linux"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for p in "$GITHUB_WORKSPACE"/patches/*/*.patch "$GITHUB_WORKSPACE"/patches/*.patch; do
-            [ -e "$p" ] || continue
-            echo "Applying ${p#"$GITHUB_WORKSPACE"/}..."
-            git apply --whitespace=nowarn "$p"
-          done
+          while read -r rel; do
+            case "$rel" in ''|'#'*) continue ;; esac
+            echo "Applying patches/$rel..."
+            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/patches/$rel"
+          done < "$GITHUB_WORKSPACE/patches/series"
 
       - name: Configure kernel
         timeout-minutes: 5

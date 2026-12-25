@@ -1,0 +1,335 @@
+# MT6789 series consolidation (mt6789-linux-v2)
+
+This branch carries the MT6789 support as topic directories
+with cover letters and a single application order,
+`patches/series`, against the pinned baseline
+`a79543c10b20`. The content combines the old
+hardware-tested series with content from advan-x1-linux
+`rework/phase3-quirks` where that content is more proper,
+under the policy set 2026-12-25: take phase3 content where
+it is more mainline-proper or more complete, list
+boot-needed deltas, stop deferring.
+
+## History of this branch (honest provenance)
+
+`mt6789-linux-v2` is a fresh local history built from
+scratch off `rebase-upstream-master-2026-12-25`
+(`b2ce2ea`): one scaffolding commit (this document,
+`patches/series`, the series-driven build/verify scripts
+and CI, and removal of the old numbered patch groups),
+then one commit per topic in dependency order, arm64-dts
+last (with the `dts/` mirror sync). Each topic commit
+imports the final patch files and cover letter verbatim
+from the fixed reference head `mt6789-linux` `9725ef3`,
+where the phase3-default choices were already applied and
+the delta patches already squashed. This is not a
+cherry-pick of the reference consolidation commits, and
+the content was not re-derived blind: the content target
+is that fixed reference, and equivalence to it is proven
+below. There are no delta patches and no residue from the
+old numbered groups. Patch subjects are the renumbered
+per-topic subjects from the reference; `Assisted-by:`
+trailers and cover letters are preserved verbatim, so
+some cover text still describes the reference-branch
+consolidation batches (and, in untouched topics, the old
+07-dts group); that text is inherited, not a claim about
+this branch's history. `mt6789-linux` and PR #2 are
+untouched; this branch is local only, nothing pushed.
+
+Non-patch content (connsys drivers under
+`drivers/connsys`, config, rootfs, gentoo) is inherited
+from the base `b2ce2ea`, which is byte-identical to the
+reference for those paths, so it needs no topic commit.
+
+This document was rewritten 2026-12-25 after the shape
+audit (batch 3, reconsolidation v2). The previous version
+claimed 17 mainline-convention topics. That count used
+"phase3 shape, phase3 content taken where more proper" as
+the criterion, which is a consolidation criterion, not an
+upstream-acceptability criterion, and it was wrong: two of
+the 17 (pwrap, thermal) were internally inconsistent as an
+applied set, because phase3 binding/driver content had been
+taken without its DTS companion. The classification below
+is the honest recount. About 7 of 27 topics are
+upstream-shaped, two of them halves.
+
+## Rules
+
+- One topic per directory, in dependency order in
+  `patches/series`, arm64-dts last. Cover letters
+  (`0000-*.patch`) are documentation, never applied.
+- All DTS lives in the arm64-dts topic, not as companions
+  in each subsystem topic. That is an acceptable queue,
+  not a submission series: no topic is testable standalone
+  with its DTS. Splitting DTS companions per subsystem is
+  deferred submission work.
+- Every behaviour-changing delta vs the old
+  hardware-tested series is listed under "Boot testing",
+  classified boot-needed or provably behavior-free.
+  Nothing in that list is proven on hardware yet.
+- Generic-driver changes are separate patches with their
+  own justification, not folded into SoC patches: pwrap
+  arbiter guard, LVTS CALSCALE, spi host flags, leds
+  optional vin-supply, usb musb glue and gadget, media
+  JPEG DMA mask. Two generic changes remain parked inside
+  their topics, documented there: the pmdomain core.c
+  flag (only meaningful with the keep-active policy) and
+  the RTC epoch (shared driver, needs upstream
+  discussion).
+- Patch authorship inside patches is kept as-is until the
+  author-identity decision is made; repository commits are
+  CoreShift, GPG-signed.
+
+## Verification (2026-12-25, mt6789-linux-v2)
+
+- `patches/series` lists 184 patches, each exactly once,
+  every listed file exists, 27 cover letters excluded.
+- All 184 apply cleanly in series order onto
+  `a79543c10b20` (git apply, no fuzz).
+- The applied kernel tree is byte-identical to the
+  applied tree of the fixed reference `9725ef3` (same
+  baseline, same series): full-tree sha256 manifest
+  identical, zero differing files. The only repository
+  difference from the reference is this document's
+  history/verification wording.
+- Board DTB is byte-identical to the reference:
+  56,449 bytes, sha256
+  `b1d205f38363a5e06b5873f8a9977f03ed7b21b7d66708b83bd9f7c33064f94e`,
+  dtc clean. That is an equivalence proof, not a boot
+  proof.
+- Checkpatch (`--strict`) on the 184 patches: the only
+  errors are the 231 `Assisted-by:` trailers, which
+  checkpatch at this baseline does not recognise (see
+  provenance). Pre-existing warnings/checks in inherited
+  content remain; this branch introduced none, because
+  the patch files are verbatim from the reference.
+- The board has a Makefile entry (arm64-dts patch 3), so
+  `make dtbs` covers it and `dtbs_check` will too.
+  dtbs_check has not been run: there is no dtschema in
+  this environment, so its result is unproven. Expect
+  the first errors in the parked connsys bindings
+  (generic compatibles `mediatek,wifi`, `mediatek,btif`,
+  `mediatek,consys_emi_reserved`, vendor properties, no
+  mainline consumer); a previous dt_binding_check run
+  already flagged an example schema error in
+  `mediatek,mt6789-consys.yaml`. Surfacing those errors
+  is the point of the Makefile entry; fixing the parked
+  bindings is not done here.
+- DTS mirror: `dts/mt6789.dtsi` and
+  `dts/mt6789-advan-x1.dts` match the applied DTS
+  exactly (zero drift), which is what
+  `scripts/verify_patches.sh` checks.
+- No full kernel build was run for this branch; CI
+  builds it.
+
+## Classification
+
+### Upstream-shaped
+
+Structure and mechanism follow upstream convention.
+Register data is still inherited and unproven.
+
+| Topic | Patches | Notes |
+|---|---|---|
+| gpu | 2 | phase3 and old content identical; GPU_PM_RT vs GPU_PM_CLK_DIS elsewhere, justified by mfgcfg coupling |
+| spi | 3 | generic host-flags fix split out; must_rx claim unevidenced |
+| input | 2 | fallback-only compatibles, identity asserted not proven |
+| adc | 3 | bindings split per device; MT6366=MT6358 and MT6789=MT6765 identities unproven |
+| mmc | 1 | binding only, fallback form; only mmc1 |
+| cpufreq | 0 + cover | record only; generic mediatek,cpufreq-hw DTS in arm64-dts |
+| soc (half) | 1 of 3 | socinfo is exact upstream form |
+| thermal (half) | 3 of 6 | LVTS binding, generic mechanisms, MT6789 data |
+
+### Upstream-shaped shell, re-homed or phase3 content
+
+| Topic | Patches | Notes |
+|---|---|---|
+| clk | 15 | per-subsystem tristates since batch 1; builtin_platform_driver, own clock binding, mfgcfg re-init remain; single critical clock unbooted |
+| pinctrl | 3 | phase3 tables/binding since batch 2, mt6765 debounce kept (phase3 mt6878 debounce unproven); table equivalence not generated-compared |
+| display | 43 | DDP per-component split sound; one topic spanning drm/phy/panel/i2c/pwm/iommu/mailbox/SMI/regulator, quirk layer parked in effect, PHY split into per-SoC file with old content verbatim in batch 2 |
+| arm64-dts | 30 | placement shaped, old node set; Makefile entry since batch 1 |
+| touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
+| power | 9 | phase3 per-chip quirk split since batch 2, rename-first; real deltas boot-needed |
+
+### Re-homed old content, not upstream-shaped
+
+| Topic | Patches | What is wrong |
+|---|---|---|
+| leds | 3 | generic vin-supply split out in batch 3; no DTS in topic |
+| nvmem | 3 | mt6366-efuse in binding only, mt6359p-efuse without MFD cell, even-offset read assumption |
+| watchdog | 1 | binding only; invented syscon+simple-mfd+reboot-mode form, no interrupts/timeout in DTS |
+| soc (half) | 2 of 3 | clkbuf invented ABI: mediatek,xo-buf-enable, not a clock provider, no precedent in tree |
+| usb | 4 | generic musb patches separated in batch 3; tphy force-OTG bits and sleeps remain |
+| thermal (half) | 3 of 6 | PMIC driver re-homed with phase3 naming; binding/driver/DTS now agree, probe unproven |
+| pwrap | 3 | arbiter guard separated in batch 3; binding/driver/DTS now agree, four-clock form unbooted |
+| maintainers | 1 | F: completed in batch 3 for MT6789-specific files; shared files deliberately unclaimed; identity undecided |
+| scp (half) | 2 of 4 | RV55 remoteproc phase3 shape; dormant, CONFIG_MTK_SCP_RV55 unset, firmware-loading vs preloaded-SCP conflict unresolved |
+
+### Parked
+
+Stay applied and building, frozen except mechanical
+rebase-conflict resolution. Each cover letter states what
+is wrong, what a proper version needs, and the unpark
+trigger.
+
+| Topic | Patches | What is not mainline-shaped | Unpark trigger |
+|---|---|---|---|
+| modem/CCCI | 18 | vendor char-device bridges + userspace daemons, DPMAIF not wwan-framework shaped | wwan-framework design exists |
+| connsys | 1 (bindings) | generic compatibles, vendor props, no mainline consumer; drivers out-of-tree | mt76/btmtkuart vs vendor-scaffolding decision (wip/consys on hold) |
+| audio | 12 | parallel ACCDET driver vs extending mt6359-accdet, AFE folded into mt8186, accreted wiring | bringup/audio resumes with phone logs + shape decision |
+| media | 4 | JPEG DMA mask now a separate generic patch; VDEC parallel tree, no register docs or conformance (firmware-free) | media work resumes with documentation + testing |
+| rtc | 1 | 1968 epoch in shared upstream driver, no opt-in | upstream discussion |
+| pmdomain (part) | 3 of 7 | keep-active MD/CONN/multimedia policy + generic core.c/pm_domain.h flag, deliberately not split out | genpd-core discussion, or proven suspend/resume letting domains power down |
+| scp sensorhub (half) | 2 of 4 | custom driver, EL3 SMC, preloaded-SCP assumption, parallel to upstream mtk_scp.c | design fitting upstream SCP/IIO shape, or drop decision |
+
+## Boot testing
+
+Every behaviour-changing delta vs the old
+hardware-tested series, including batches 1 and 2.
+Nothing here is proven on hardware yet.
+
+### One boot session covers these together
+
+Check in order; each line names what to look at.
+
+1. clk single critical clock (CPUM and SCP_SEL dropped):
+   boots to userspace, no hang at unused-clock cleanup;
+   SCP/sensorhub still functions (scp_sel consumer).
+2. pwrap arbiter guard, MT6366 slave, four-clock DTS:
+   PMIC probes, regulators/keys/thermal present, no
+   pwrap init failure or watchdog-source errors; ulposc
+   clocks enabled by the bulk get.
+3. Thermal PMIC variant with phase3 names: thermal
+   zones register, channel names pmu/vcore/vproc/vgpu,
+   calibration cell read, temperatures plausible. LVTS
+   CALSCALE is behavior-free on MT6789.
+4. GCE node: mailbox@10228000 probes (CONFIG_MTK_CMDQ=y),
+   no probe deferral loop; display unaffected (no CMDQ
+   client wiring taken).
+5. Upstream CW2217: fuel gauge probes, battery
+   capacity/voltage/current plausible in
+   /sys/class/power_supply.
+6. Pinctrl phase3 tables (batch 2): GPIOs, EINT and
+   touch wake behave; debounce kept at mt6765 values.
+7. Power quirk split (batch 2): charging on PD 9V and
+   non-PD, OTG boost, suspend/resume, unplug. The four
+   real deltas (INIT_WORK race fix, props_no_temp array,
+   VINDPM error propagation, psy_nb guards) are in the
+   patches; deterministic, not counted.
+8. Touch phase3 base (batch 2): probe succeeds with
+   firmware present, input works; firmware requested in
+   probe, so absent firmware now fails probe instead of
+   idling. Counted suspend/resume cycles below.
+9. Display PHY file split (batch 2, old content
+   verbatim): picture on panel, one sanity boot; counted
+   boots still govern display success.
+10. Connsys GPIO/proc conversion (rebase leftover, in
+    drivers/connsys, not the patch series): Wi-Fi/BT
+    firmware load, wmt proc files readable/writable.
+11. DSI poweron union (rebase leftover): picture on
+    panel, no DSI IRQ timeout in journal.
+
+Behavior-free deltas needing no boot: UFS binding
+phys:false form (batch 1, current DTS already conforms),
+board Makefile entry, clk Kconfig tristate split
+(defaults preserve the =y set), infracfg_ao reset macro
+renames, input/adc/leds/nvmem binding forms, header
+renames, MAINTAINERS, SCP remoteproc driver and node
+while CONFIG_MTK_SCP_RV55 is unset, and the whole of
+batch 3 (reshape only, DTB byte-identical).
+
+### Counted boots and cycles
+
+Display success is picture on repeated boots, TPS65132-ok
+and DSI-bound, not one clean run. The vblank stall and
+TPS65132 -ENXIO are intermittent and independent; group
+bisect at 2-3 boots cannot discriminate. Touch phase3
+needs counted suspend/resume cycles. Any minimal
+quirk-set reduction (absorb Q09-Q11, ditch the rest) is
+this category, not the one-boot list.
+
+### Separate experiments (not in this series)
+
+- Display CMDQ client wiring (mboxes,
+  mediatek,gce-client-reg): not taken.
+- Minimal quirk set: Q01-Q14 equivalents all retained.
+- Phase3 display PHY content (different code, not the
+  file split): counted boots + resume cycles if ever.
+- SCP remoteproc enabling: set CONFIG_MTK_SCP_RV55,
+  firmware files present, resolve the
+  firmware-loading vs preloaded-SCP and sensorhub
+  interaction first.
+- Pmdomain keep-active removal and the generic core.c
+  flag: genpd-core discussion first.
+- LVTS CALSCALE and pwrap arbiter guard on other SoCs:
+  maintainer confirmation; unproven outside MT6789.
+
+## Open decisions
+
+- Identity: of the 184 series patches, 147 are authored
+  sysretq0@proton.me, 24 Diky Vinus
+  <dikyvinus@gmail.com>, 13 the GitHub noreply address.
+  Squashing in batch 3 spread Diky Vinus Signed-off-by
+  trailers onto the patches that absorbed phase3 delta
+  content (clk infracfg_ao, pwrap, pmdomain header,
+  thermal, leds binding, adc bindings, nvmem), and
+  binding maintainer and copyright lines carry it in
+  thermal, nvmem, touch, power, pinctrl, scp and the
+  MAINTAINERS M: lines. Repository commits are
+  CoreShift, GPG-signed. Which identity carries the
+  series is undecided and blocks submission.
+- PR #2 and `mt6789-linux` are untouched by this
+  branch; `mt6789-linux-v2` is local only until told to
+  push. PR #1 (rebase branch) remains open; whether it
+  closes once a consolidated branch is pushed is
+  undecided.
+- Covers of untouched topics still mention the old
+  07-dts group; DTS companions are in arm64-dts. Fixing
+  those cover texts is deferred, not done here.
+- dtbs_check result is unproven (no dtschema here);
+  connsys binding errors are expected first.
+
+## AI assistance provenance
+
+Added 2026-12-25 at the user's direction, after the
+consolidation was complete; before that only four
+phase3-derived patches carried a note. The scheme, as
+stated by the user, is approximate: the exact per-patch
+split of the original work was not recorded.
+
+- Original hardware-tested code (the old series): written
+  nearly all with Gemini neon at high effort.
+- Rewrite and mainline reshaping in advan-x1-linux
+  (phase3-quirks: topic split, bindings, cover letters,
+  GCE, SCP remoteproc, MAINTAINERS): Hermes Agent
+  (deepseek-v4.1-flash-1214) at xhigh effort.
+- Consolidation into mt6789-linux, delta patches taking
+  phase3 content, node extraction, and the cover letters:
+  CoreShift (Muse Spark).
+- Reconsolidation from scratch into mt6789-linux-v2
+  (fresh history, verbatim final topic content imported
+  from the fixed mt6789-linux reference, equivalence
+  proven): CoreShift (Muse Spark).
+
+Every topic cover letter carries an "AI assistance"
+section adapted to which layers apply to that topic
+(old-only/parked topics have no DeepSeek code layer;
+maintainers has no Gemini layer; scp and arm64-dts mix
+layers). Per-patch `Assisted-by:` trailers record the
+layer each patch came from; mixed patches carry both
+lines. Effort levels are recorded in cover-letter prose,
+not in the trailer. The tools did not add Signed-off-by
+tags; the human author remains responsible for the code
+and the DCO. No hardware testing was performed by the
+tools. Patch authorship is unchanged by this annotation;
+the identity flags above still apply.
+Trailers use the kernel coding-assistants form
+`Assisted-by: AGENT_NAME:MODEL_VERSION`
+(`Gemini:neon`, `Hermes-Agent:deepseek-v4.1-flash-1214`,
+`CoreShift:muse-spark-1.3`), replacing the phase3
+`AI-assisted:` form on the four patches that carried it.
+Checkpatch at the pinned baseline does not recognise the
+Assisted-by trailer and reports each one as a non-standard
+signature with an unrecognised email address; that is a
+checkpatch limitation at this baseline, not a formatting
+error in the trailers.
