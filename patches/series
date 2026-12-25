@@ -18,6 +18,7 @@ clk/0013-clk-mediatek-add-MT6789-cam-clock-driver.patch
 clk/0014-clk-mediatek-add-MT6789-img-clock-driver.patch
 clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
 clk/0016-clk-mediatek-mt6789-rename-infra-ao-to-infracfg-ao-t.patch
+clk/0017-clk-mediatek-mt6789-drop-CLK_IS_CRITICAL-from-scp_s.patch
 pinctrl/0001-dt-bindings-pinctrl-mediatek-add-MT6789-pinctrl-bind.patch
 pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
 pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch

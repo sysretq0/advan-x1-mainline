@@ -25,3 +25,8 @@ decision.
 
 Delta taken 2026-12-25 (patch 16): phase3 infracfg_ao
 naming/content, boot-needed (CLK_IS_CRITICAL set changes).
+
+Delta taken 2026-12-25 (patch 17): drop CLK_IS_CRITICAL (and
+CLK_SET_RATE_PARENT, per phase3 form) from scp_sel in
+topckgen, boot-needed. The CLK_IS_CRITICAL set is now exactly
+one clock, the 66M AP bus clock, matching phase3.
