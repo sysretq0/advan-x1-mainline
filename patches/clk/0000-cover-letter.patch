@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/15] clk: mediatek: add MT6789 clock support
+Subject: [PATCH 00/17] clk: mediatek: add MT6789 clock support
 
 Consolidation of the old 01-clk group (9 patches) into a topic
 series, following the advan-x1-linux phase3-quirks split: clock

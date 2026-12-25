@@ -53,114 +53,176 @@ scaffolding decision is made), audio in its interleaved form,
 media jpeg/vdec, RTC 1968 epoch (unparks on upstream discussion),
 pmdomain keep-active policy and the generic core.c change.
 
-## Status
+## Independent review (2026-12-25)
 
-- Scaffolding: series file, this document, scripts/CI on series
-  order. No patch content moved.
-- Done: clk (15 patches + cover), pinctrl (3 + cover, eint fix
-  moved in), pwrap (2 + cover; arbiter guard and MT6366 slave
-  support deferred in cover letter), pmdomain (7 + cover;
-  keep-active and generic core.c change parked), soc (3 +
-  cover; clkbuf hunks regenerated for series position),
-  watchdog (1 + cover), thermal (5 + cover; LVTS CALSCALE,
-  binding name and PMIC driver variant deferred). All
-  zero-diff proven per commit, DTB byte-identical.
-- Done under the new policy: gpu (identical content), input
-  and adc (phase3 bindings + DTS compatible upgrades,
-  behavior-free, DTB delta listed), leds (binding
-  description), spi (phase3 delta is comment wording only,
-  not more proper, old kept), nvmem (unaligned read, binding
-  form; old mt6359p compatible and child schemas kept),
-  maintainers (new content, CW2217 dropped), cpufreq
-  (cover-only record; old DTS already carries the DVFS
-  content, extraction with arm64-dts).
-- Earlier deferred deltas taken in one follow-up commit:
-  clk infracfg_ao (boot-needed, CLK_IS_CRITICAL set), pinfunc
-  and power header renames (behavior-free), pwrap arbiter
-  guard + MT6366 slave (boot-needed), thermal CALSCALE +
-  PMIC driver variant + binding rename (boot-needed).
-- Done: display (43 patches + cover; phase3 shape, old
-  hardware-tested content, cold-start/ULPS/CMD_DONE/TPS65132
-  wakeup and MM_RST_SEL BIT(9) kept, all Q01-Q14 equivalents
-  retained with the minimal-set reduction documented as
-  boot-needed open work, quirk-revert scaffolding not
-  carried). Only delta is phase3 GCE binding/header/mailbox
-  data, behavior-free until the arm64-dts GCE node lands.
-  Applied tree identical to pre-consolidation except those
-  three files, DTB unchanged.
-- Done: old-only/parked topics mmc, power, touch, usb,
-  audio (parked), modem (parked), connsys bindings (parked),
-  scp, rtc (parked), media (parked), one commit each, old
-  hardware-tested content re-homed with cover letters;
-  04-peripherals is empty and removed. Power keeps old
-  content: the phase3 per-chip quirk split is the proper
-  shape but untested on the board per its own cover letter,
-  documented in the power cover as a boot-needed rewrite.
-  Only delta is the phase3 SCP RV55 remoteproc binding and
-  driver (bootloader-loaded, no kernel SCP bootstrap),
-  behavior-free until the arm64-dts node lands, then
-  boot-needed. Every other topic zero-diff proven, DTB
-  unchanged, checkpatch 0 errors on the patches.
-- Done: arm64-dts (30 patches + cover), the final topic.
-  The 07-dts monoliths are replaced by SoC binding, SoC
-  base, board base, then per-topic node extraction patches
-  in dependency order, old hardware-tested node content
-  extracted unchanged node by node (reserved-memory and
-  ramoops, PMIC/regulators, display/TPS65132, connsys,
-  modem, multimedia clocks, SMI sub-commons all preserved;
-  keypad/haptic already existed, no delta; cpufreq
-  extraction is patch 16). Two new nodes, both boot-needed:
-  GCE mailbox (patch 29, display CMDQ client wiring not
-  taken) and SCP RV55 remoteproc (patch 30,
-  bootloader-loaded, no kernel bootstrap). Final DTS files
-  differ from pre-consolidation in exactly those two
-  nodes; board DTB 55,931 -> 56,457 bytes, decompiled diff
-  is the two nodes plus phandle renumbering, dtc clean.
-  Series is now 186 applied patches, no numeric groups
-  remain.
+Verified against the patches and the applied tree, not the
+cover letters: `patches/series` lists 186 patches, each
+exactly once, every listed file exists, the 27 cover letters
+are excluded, and no numeric groups remain. All 186 apply
+cleanly in series order onto the pinned baseline
+`a79543c10b20`. The applied tree differs from the
+pre-consolidation rebase tree in exactly the delta files
+listed under "Boot testing" and the behavior-free files
+(bindings, MAINTAINERS, renamed headers, compatible
+upgrades, GCE/SCP additions). Spot checks: exactly one
+`CLK_IS_CRITICAL` remains (66M AP bus, infracfg_ao);
+`MM_RST_SEL` is `BIT(9)`; no CW2217 driver or binding is
+carried (upstream's driver binds the board node,
+`CONFIG_BATTERY_CW2217=y` in the config fragment); no
+kernel SCP bootstrap or EMI MPU setup is present (the
+removed phase3 commit is not reintroduced); board DTB is
+56,457 bytes, sha256 `08dcec0f...`, dtc clean. The board
+has no entry in `arch/arm64/boot/dts/mediatek/Makefile`
+(pre-existing), so `make dtbs`/`dtbs_check` do not cover
+it; direct dtc is the proof. Checkpatch at this baseline
+does not recognise `Assisted-by:` and flags all 226
+trailers; see the provenance section.
 
-## Final status
+Corrections from this review: the identity-flag list below
+is complete (16 patches carry Diky Vinus authorship, not
+only the ones named before); the SCP remoteproc node does
+not probe yet because `CONFIG_MTK_SCP_RV55` is not in the
+config fragment; the LVTS CALSCALE delta writes the same
+value on MT6789, so it is behavior-free on this SoC (it
+changes other SoCs, which no longer get the write); five
+cover-letter patch counts were stale and are fixed.
 
-All topics consolidated. Mainline-convention topics: clk,
-pinctrl, pwrap, soc, watchdog, thermal, gpu, input, leds,
-adc, spi, nvmem, maintainers, cpufreq, display, mmc,
-power, touch, usb, scp, arm64-dts. Parked, documented in
-their cover letters with unpark triggers: modem/CCCI,
-connsys, audio, media jpeg/vdec, RTC 1968 epoch, and
-inside pmdomain the keep-active policy plus generic
-core.c change.
+## Classification
 
-Boot-needed list, complete in one place. One boot covers
-most of these together; display items need counted boots:
+### Mainline convention (shape and content)
 
-- clk: CLK_IS_CRITICAL set is now the single 66M AP bus
-  clock (CPUM and SCP_SEL dropped, phase3 form).
-- pwrap: arbiter guard and MT6366 slave support,
-  probe-time writes change.
-- thermal: per-SoC LVTS_CALSCALE and PMIC thermal driver
-  variant.
-- display: GCE node enabling (mailbox probes; CMDQ client
-  wiring not taken), any minimal-quirk-set reduction
-  (Q09-Q11 absorb, rest ditch) with counted boots, phase3
-  PHY file/content if ever taken.
-- scp: RV55 remoteproc node enabling, sensorhub
-  interaction.
-- power: phase3 per-chip quirk split rewrite if ever
-  done (untested on board per its own cover letter).
-- Upstream CW2217 driver behaviour (dropped from both
-  series at rebase), connsys GPIO/proc conversion
-  function, and the union-resolved DSI poweron, all from
-  the rebase, still unproven on hardware.
+Topic directory, cover letter, binding/driver/DTS-companion
+split, and phase3 content taken where it is more proper.
 
-Identity flags, pending the author-identity decision:
-MAINTAINERS M: lines, the nvmem binding maintainer line,
-the two GCE display patches, the two SCP remoteproc
-patches, and arm64-dts patches 29 and 30 carry Diky Vinus
-<dikyvinus@gmail.com> authorship exactly as phase3 carries
-it. Everything else keeps old authorship; repository
-commits are CoreShift, GPG-signed. PR #1 on the rebase
-branch remains open and unmerged; this branch is local
-only until told to push.
+| Topic | Patches | Notes |
+|---|---|---|
+| clk | 17 | phase3 split, multimedia + aud clocks kept, infracfg_ao taken, single critical clock |
+| pinctrl | 4 | eint fix as own generic patch, pinfunc header renamed |
+| pwrap | 3 | arbiter guard + MT6366 slave taken (boot-needed) |
+| soc | 3 | socinfo + MT6366 clkbuf (phase3 lacks clkbuf) |
+| watchdog | 1 | binding only; old syscon/reboot-mode form kept |
+| thermal | 6 | CALSCALE per-SoC, PMIC variant + binding rename taken |
+| gpu | 2 | phase3 and old content identical |
+| input | 2 | phase3 bindings, old pmic-keys fix kept |
+| leds | 3 | phase3 binding description |
+| adc | 2 | phase3 bindings, old auxadc fix kept |
+| spi | 2 | phase3 delta was comment-only, old kept |
+| nvmem | 4 | unaligned read + binding forms; old mt6359p/child schemas kept |
+| maintainers | 1 | new content, CW2217 dropped |
+| cpufreq | 0 + cover | record only; nodes extracted in arm64-dts patch 16 |
+| mmc | 1 | binding only, phase3 has no MMC topic |
+| usb | 4 | old UFS binding kept over phase3 stricter form |
+| scp | 4 | phase3 RV55 remoteproc + old sensorhub |
+
+### Mainline-shaped, old content retained
+
+Phase3 shape, but old hardware-tested content wins where
+phase3 differs in behaviour. Not parked: the shape is
+submission-shaped, the content choice is documented.
+
+| Topic | Patches | Why old content |
+|---|---|---|
+| display | 43 | phase3 display not reliably working (intermittent vblank stall, TPS65132 probe failure); cold-start, ULPS, CMD_DONE, TPS65132 wakeup, MM_RST_SEL BIT(9), Q01-Q14 equivalents kept; only delta is GCE binding/header/mailbox data |
+| power | 5 | phase3 per-chip quirk split is the proper shape but untested on board, ~250 diff lines in bq25890_charger.c; rewrite is a separate boot-needed experiment |
+| touch | 5 | phase3 lacks ABBA-deadlock, pending-IRQ and devm fixes |
+| arm64-dts | 30 | phase3 placement, old node set (3,538 vs 2,342 lines; phase3 lacks modem/connsys/audio/media/idle nodes); only deltas are GCE and SCP nodes |
+
+### Parked
+
+Stay applied and building, frozen except mechanical rebase
+conflicts. Each cover letter states what is wrong, what a
+proper version needs, and the unpark trigger (verified).
+
+| Topic | Patches | What is not mainline-shaped | Unpark trigger |
+|---|---|---|---|
+| modem/CCCI | 18 | vendor char-device bridges + userspace daemons, DPMAIF not wwan-framework shaped | wwan-framework design exists |
+| connsys | 1 (bindings) | describes vendor stack, no mainline consumer; drivers out-of-tree | mt76/btmtkuart vs vendor-scaffolding decision (wip/consys on hold) |
+| audio | 12 | parallel ACCDET driver vs extending mt6359-accdet, AFE folded into mt8186, accreted wiring | bringup/audio resumes with phone logs + shape decision |
+| media | 4 | JPEG DMA-mask workaround, stateless VDEC without firmware-interface docs/conformance | media work resumes with documentation + testing |
+| rtc | 1 | 1968 epoch in shared upstream driver | upstream discussion |
+| pmdomain (part) | 3 of 8 | keep-active MD/CONN/multimedia policy + generic core.c/pm_domain.h change | genpd-core discussion, or proven suspend/resume letting domains power down |
+
+## Boot testing
+
+Every behaviour-changing delta vs the pre-consolidation
+rebase tree, from the applied-tree diff. Nothing here is
+proven on hardware yet.
+
+### One boot session covers these together
+
+Check in order; each line names what to look at.
+
+1. clk single critical clock (CPUM, SCP_SEL dropped):
+   boots to userspace, no hang at unused-clock cleanup;
+   SCP/sensorhub still functions (scp_sel consumer).
+2. pwrap arbiter guard + MT6366 slave: PMIC probes,
+   regulators/keys/thermal present, no pwrap init failure
+   or watchdog-source errors in journal.
+3. thermal PMIC variant: thermal zones register, channel
+   names pmu/vcore/vproc/vgpu, temperatures plausible.
+   (LVTS CALSCALE is behavior-free on MT6789, see review.)
+4. GCE node: mailbox@10228000 probes (CONFIG_MTK_CMDQ=y),
+   no probe deferral loop; display unaffected (no CMDQ
+   client wiring taken).
+5. Upstream CW2217: fuel gauge probes, battery
+   capacity/voltage/current plausible in
+   /sys/class/power_supply.
+6. Connsys GPIO/proc conversion (rebase leftover, in
+   drivers/connsys, not the patch series): Wi-Fi/BT
+   firmware load, wmt proc files readable/writable.
+7. DSI poweron union (rebase leftover): picture on panel,
+   no DSI IRQ timeout in journal. One clean boot is not
+   proof for display; see counted boots.
+
+Behavior-free deltas needing no boot: input/adc binding
+and compatible upgrades, leds binding text, nvmem
+unaligned read, pinfunc/power header renames, thermal
+binding rename, MAINTAINERS, SCP remoteproc driver+node
+while CONFIG_MTK_SCP_RV55 is unset (nothing probes).
+
+### Counted boots (intermittent display)
+
+Display success is picture on repeated boots, TPS65132-ok
+and DSI-bound, not one clean run. The vblank stall and
+TPS65132 -ENXIO are intermittent and independent; group
+bisect at 2-3 boots cannot discriminate. Any minimal
+quirk-set reduction (absorb Q09-Q11, ditch the rest) is
+this category, not the one-boot list.
+
+### Separate experiments (not in this series)
+
+- Display CMDQ client wiring (mboxes,
+  mediatek,gce-client-reg): not taken.
+- Minimal quirk set: Q01-Q14 equivalents all retained.
+- Power per-chip quirk split rewrite: charging, OTG
+  boost, VINDPM, reset paths to re-prove.
+- SCP remoteproc enabling: set CONFIG_MTK_SCP_RV55,
+  firmware files present, then sensorhub interaction;
+  the driver loads firmware and releases reset itself,
+  which interacts with the bootloader-loaded SCP.
+- Phase3 display PHY file/content, if ever taken.
+
+## Open decisions
+
+- Identity: 16 patches carry Diky Vinus
+  <dikyvinus@gmail.com> authorship/Signed-off-by exactly
+  as phase3 carries it: clk/0016, pinctrl/0004,
+  pwrap/0003, pmdomain/0008, thermal/0006, input/0002,
+  leds/0002, adc/0002, nvmem/0004, maintainers/0001
+  (also the three MAINTAINERS M: lines), display/0015,
+  display/0033, scp/0001, scp/0002, arm64-dts/0029,
+  arm64-dts/0030. Binding maintainer lines and copyright
+  lines in thermal/0006, nvmem/0004, scp/0001, scp/0002
+  also carry it. Everything else: 181 patches
+  sysretq0@proton.me, 16 GitHub noreply (counts include
+  cover letters). Repository commits are CoreShift,
+  GPG-signed. Which identity carries the series is
+  undecided.
+- PR #1 (rebase branch) remains open, CI green, unmerged.
+  This branch is local only until told to push; whether
+  PR #1 closes once mt6789-linux is pushed is undecided.
+- Board DTS Makefile entry: adding one makes dtbs_check
+  cover the board; not done, pre-existing gap.
 
 ## AI assistance provenance
 

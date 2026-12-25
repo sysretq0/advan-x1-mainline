@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/07] pmdomain: mediatek: add MT6789 power domains
+Subject: [PATCH 00/08] pmdomain: mediatek: add MT6789 power domains
 
 Consolidation of the old 03-soc-power pmdomain patches into a
 topic series, following the advan-x1-linux phase3-quirks shape:
