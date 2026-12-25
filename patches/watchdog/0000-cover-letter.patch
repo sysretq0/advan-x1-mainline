@@ -3,19 +3,34 @@ Subject: [PATCH 00/02] dt-bindings: watchdog: mediatek: add MT6789 compatible
 
 Consolidation of the old 04-peripherals watchdog binding into
 a topic series. Content is the old hardware-tested patch
-unchanged: mediatek,mt6789-wdt in the main enum, the
+unchanged: mediatek,mt6789-wdt in the mt6589-fallback enum, the
 syscon/simple-mfd compatible form, and the optional
 reboot-mode child. The upstream mt6797-wdt deprecated-fallback
 form is preserved as the rebase resolved it; mt6797 is not
 re-added to the fallback enum.
 
-Delta not taken: phase3 carries only the enum entry, without
-the syscon form or reboot-mode; the old binding is kept for
-zero diff. The DTS companion is the last patch in this topic.
+Delta not taken: phase3 carries only the fallback-enum entry,
+without the syscon form or reboot-mode. Research 2026-12-25:
+syscon/simple-mfd is not invented shape, it is the mechanism
+syscon-reboot-mode requires (parent syscon regmap, offset
+0x24 WDT_NONRST_REG2, mask 0x0f; recovery 2 and bootloader 3
+match Loki U-Boot fastboot reboot flag). Dropping it would
+lose Linux reboot-recovery/bootloader reasons. Binding puts
+mt6789 in the mt6589-fallback enum, matching driver match
+(mt6589_data, 12 TOPRGU resets; no reset consumers in DTS).
+timeout-sec = <31> is explicit driver default/max, behavior
+unchanged. Bark interrupt omitted: no MT6789 IRQ number
+found in stock, vendor, phase3, or upstream evidence, and
+newer SoCs (mt8183/8186/8188/8192/8195) also omit it; do not
+invent one. "watchdog did not stop" at reboot is
+watchdog_release close without magic-close (systemd handoff
+to systemd-shutdown, nowayout=0), not a DTS/driver stop
+failure; reboot completes via restart handler.
 
-Proof: applying patches/series onto the pinned baseline produces zero
-differing touched files vs the pre-consolidation applied tree,
-board DTB byte-identical. No boot test needed for this reshape.
+Proof: timeout-sec equals the driver default/max already
+reported at probe (timeout=31 sec, nowayout=0 in retained
+journals), so behavior is unchanged; DTB gains only that
+property. No boot test needed for this change.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
