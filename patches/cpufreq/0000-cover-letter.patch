@@ -1,0 +1,35 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/00] arm64: dts: mediatek: MT6789 CPU DVFS (already in old DTS)
+
+Consolidation record for cpufreq. There is no applied
+patch in this topic yet: the old series already carries
+the full CPU DVFS content inside the 07-dts monolith
+(cpufreq-hw performance controller node, per-CPU
+performance-domains and #cooling-cells, cpu-supply for
+both clusters), verified against the advan-x1-linux
+cpufreq DTS patch, which adds the same nodes and
+properties. No content delta to take.
+
+Extraction done in the arm64-dts consolidation, patch 16
+there: performance controller, per-CPU performance-domains
+and CPU supplies, content unchanged. This cover letter
+remains the topic record.
+
+Proof: arm64-dts final DTS differs from pre-consolidation
+in exactly the GCE and SCP remoteproc nodes; see that
+cover letter.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

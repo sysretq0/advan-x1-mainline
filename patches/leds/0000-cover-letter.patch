@@ -1,0 +1,28 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] leds: sgm3140: add Awinic AW3641E support
+
+Consolidation of the old combined leds patch (split by
+file, content unchanged) plus phase3 content taken under
+the 2026-12-25 policy: patch 3 adds the phase3 binding
+description of the AW3641E interface. Intentional delta
+vs the pre-consolidation tree: leds-sgm3140.yaml
+description only, behavior-free, DTB unchanged. The board
+DTS node stays in the 07-dts group until arm64-dts.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

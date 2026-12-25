@@ -1,0 +1,117 @@
+From f44747e8da9ec3bd7a41e93606e60c9f75d43935 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 27 Nov 2026 23:36:00 +0700
+Subject: [PATCH 14/15] clk: mediatek: add MT6789 img clock driver
+
+Add the MediaTek MT6789 img multimedia clock driver.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/clk/mediatek/Makefile         |  3 +-
+ drivers/clk/mediatek/clk-mt6789-img.c | 79 +++++++++++++++++++++++++++
+ 2 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/clk/mediatek/clk-mt6789-img.c
+
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index 4dd8c6537..72430a668 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -26,7 +26,8 @@ obj-$(CONFIG_COMMON_CLK_MT6779_AUDSYS) += clk-mt6779-aud.o
+ obj-$(CONFIG_COMMON_CLK_MT6789) += clk-mt6789-apmixedsys.o clk-mt6789-topckgen.o \
+ 				   clk-mt6789-infra_ao.o clk-mt6789-imp_iic_wrap.o \
+ 				   clk-mt6789-mm.o clk-mt6789-mfgcfg.o \
+-				   clk-mt6789-mdp.o clk-mt6789-cam.o
++				   clk-mt6789-mdp.o clk-mt6789-cam.o \
++				   clk-mt6789-img.o
+ obj-$(CONFIG_COMMON_CLK_MT6795) += clk-mt6795-apmixedsys.o clk-mt6795-infracfg.o \
+ 				   clk-mt6795-pericfg.o clk-mt6795-topckgen.o
+ obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
+diff --git a/drivers/clk/mediatek/clk-mt6789-img.c b/drivers/clk/mediatek/clk-mt6789-img.c
+new file mode 100644
+index 000000000..36cf95b65
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6789-img.c
+@@ -0,0 +1,79 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022 MediaTek Inc.
++ * Copyright (c) 2026 sysretq0
++ *
++ * MediaTek MT6789 IMGSYS1 and IPESYS clock gate driver.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <dt-bindings/clock/mt6789-clk.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++static const struct mtk_gate_regs img_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x0,
++};
++
++#define GATE_IMG(_id, _name, _parent, _shift)				\
++	GATE_MTK_FLAGS(_id, _name, _parent, &img_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
++
++static const struct mtk_gate imgsys1_clks[] = {
++	GATE_IMG(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "top_img1", 0),
++	GATE_IMG(CLK_IMGSYS1_LARB10, "imgsys1_larb10", "top_img1", 1),
++	GATE_IMG(CLK_IMGSYS1_DIP, "imgsys1_dip", "top_img1", 2),
++	GATE_IMG(CLK_IMGSYS1_GALS, "imgsys1_gals", "top_img1", 12),
++};
++
++static const struct mtk_gate ipe_clks[] = {
++	GATE_IMG(CLK_IPE_LARB19, "ipe_larb19", "top_ipe", 0),
++	GATE_IMG(CLK_IPE_LARB20, "ipe_larb20", "top_ipe", 1),
++	GATE_IMG(CLK_IPE_SMI_SUBCOM, "ipe_smi_subcom", "top_ipe", 2),
++	GATE_IMG(CLK_IPE_FD, "ipe_fd", "top_ipe", 3),
++	GATE_IMG(CLK_IPE_FE, "ipe_fe", "top_ipe", 4),
++	GATE_IMG(CLK_IPE_RSC, "ipe_rsc", "top_ipe", 5),
++	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "top_ipe", 6),
++	GATE_IMG(CLK_IPE_GALS, "ipe_gals", "top_img1", 8),
++};
++
++static const struct mtk_clk_desc imgsys1_desc = {
++	.clks = imgsys1_clks,
++	.num_clks = ARRAY_SIZE(imgsys1_clks),
++};
++
++static const struct mtk_clk_desc ipe_desc = {
++	.clks = ipe_clks,
++	.num_clks = ARRAY_SIZE(ipe_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6789_img[] = {
++	{
++		.compatible = "mediatek,mt6789-imgsys1",
++		.data = &imgsys1_desc,
++	}, {
++		.compatible = "mediatek,mt6789-ipesys",
++		.data = &ipe_desc,
++	}, {
++		/* sentinel */
++	}
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6789_img);
++
++static struct platform_driver clk_mt6789_img_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6789-img",
++		.of_match_table = of_match_clk_mt6789_img,
++	},
++};
++module_platform_driver(clk_mt6789_img_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6789 Imaging and IPE clocks driver");
++MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

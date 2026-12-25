@@ -1,0 +1,47 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/17] clk: mediatek: add MT6789 clock support
+
+Consolidation of the old 01-clk group (9 patches) into a topic
+series, following the advan-x1-linux phase3-quirks split: clock
+and reset IDs, controller bindings, then one driver per patch
+(apmixedsys, topckgen, infra_ao, imp_iic_wrap, mm, mfgcfg),
+the CLK_TOP_AUD_1 ID and top_aud_1 factor clock, multimedia
+bindings, then one multimedia driver per patch (mdp, cam, img,
+vcodec). Content is the old hardware-tested series unchanged,
+including the multimedia clocks and top_aud_1 that phase3 lacks.
+
+Delta not taken: phase3 names the infracfg_ao driver
+clk-mt6789-infracfg_ao.c with its own content; this series keeps
+the old clk-mt6789-infra_ao.c name and content for zero diff.
+Adopting the phase3 naming/content is a boot-needed delta,
+deferred.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
+
+Delta taken 2026-12-25 (patch 16): phase3 infracfg_ao
+naming/content, boot-needed (CLK_IS_CRITICAL set changes).
+
+Delta taken 2026-12-25 (patch 17): drop CLK_IS_CRITICAL (and
+CLK_SET_RATE_PARENT, per phase3 form) from scp_sel in
+topckgen, boot-needed. The CLK_IS_CRITICAL set is now exactly
+one clock, the 66M AP bus clock, matching phase3.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
