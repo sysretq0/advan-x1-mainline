@@ -1,7 +1,7 @@
 From 11c3551f58c473865309c108bbc7e013cddfe1a1 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:35:00 +0700
-Subject: [PATCH 11/16] dt-bindings: clock: mediatek: add MT6789 multimedia
+Subject: [PATCH 11/20] dt-bindings: clock: mediatek: add MT6789 multimedia
  clock compatibles
 
 controller compatibles

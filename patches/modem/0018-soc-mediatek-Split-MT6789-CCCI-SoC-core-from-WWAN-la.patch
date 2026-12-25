@@ -258,9 +258,9 @@ diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
 index 7d2ee09..cdfa3b2 100644
 --- a/drivers/soc/mediatek/Kconfig
 +++ b/drivers/soc/mediatek/Kconfig
-@@ -98,4 +98,18 @@ config MTK_MT6366_CLKBUF
- 	  enable board-wide external clock buffers such as XO_NFC for NFC
- 	  controllers whose upstream drivers do not model a PMIC clock.
+@@ -89,4 +89,18 @@ config MTK_SOCINFO
+ 	  information about the SoC to the userspace including the
+ 	  manufacturer name, marketing name and soc name.
  
 +config MTK_CCCI_SOC
 +	tristate "MediaTek MT6789 SoC CCCI modem core and CCIF0 transport"
@@ -281,10 +281,9 @@ diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
 index 1b27a92..9199047 100644
 --- a/drivers/soc/mediatek/Makefile
 +++ b/drivers/soc/mediatek/Makefile
-@@ -10,3 +10,4 @@ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
+@@ -9,2 +9,3 @@ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
  obj-$(CONFIG_MTK_SVS) += mtk-svs.o
  obj-$(CONFIG_MTK_SOCINFO) += mtk-socinfo.o
- obj-$(CONFIG_MTK_MT6366_CLKBUF) += mtk-mt6366-clkbuf.o
 +obj-$(CONFIG_MTK_CCCI_SOC) += mtk_ccci/
 diff --git a/drivers/soc/mediatek/mtk_ccci/Makefile b/drivers/soc/mediatek/mtk_ccci/Makefile
 new file mode 100644

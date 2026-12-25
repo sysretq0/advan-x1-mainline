@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 16/16] arm64: dts: mediatek: add MT6789 clock controller nodes
+Subject: [PATCH 20/20] arm64: dts: mediatek: add MT6789 clock controller nodes
 
 Topckgen, infracfg_ao, apmixedsys and the imp_iic_wrap controllers,
 extracted unchanged from the old 07-dts monolith.

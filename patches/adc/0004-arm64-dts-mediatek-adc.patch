@@ -42,4 +42,4 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
 +
  		mt6366_clkbuf: clock-buffer {
  			compatible = "mediatek,mt6366-clkbuf";
- 			/* Enable XO_NFC (DCXO EXTBUF3, index 2) for ST21NFC */
+ 			#clock-cells = <1>;

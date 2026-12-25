@@ -1,6 +1,6 @@
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:26 +0000
-Subject: [PATCH 01/04] soc: mediatek: socinfo: add MT6789 SoC support
+Subject: [PATCH 01/02] soc: mediatek: socinfo: add MT6789 SoC support
 
 Add MediaTek MT6789 (Helio G99) entry to the socinfo lookup table
 matching the non-secure eFuse words at offsets 0x4c and 0x50.

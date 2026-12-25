@@ -63,7 +63,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
  /* GPIO132/GPIO133 carry SCP_SCL0/SCP_SDA0 (ALS/PS + magnetometer) on Advan X1 */
  &i2c1 {
  	clock-frequency = <400000>;
-@@ -290,6 +325,81 @@
+@@ -290,6 +325,84 @@
  	pinctrl-0 = <&i2c2_pins>;
  	clock-frequency = <400000>;
  	status = "okay";
@@ -78,6 +78,9 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
 +	nfc@8 {
 +		compatible = "st,st21nfcb-i2c";
 +		reg = <0x08>;
++		/* XO_NFC (DCXO EXTBUF3, index 2) reference clock */
++		clocks = <&mt6366_clkbuf 2>;
++		clock-names = "ref";
 +		pinctrl-names = "default";
 +		pinctrl-0 = <&nfc_pins>;
 +		interrupt-parent = <&pio>;

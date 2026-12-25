@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 04/04] arm64: dts: mediatek: add MT6789 UART and I2C controllers
+Subject: [PATCH 02/02] arm64: dts: mediatek: add MT6789 UART and I2C controllers
 
 UART0 and I2C0-I2C9 controller nodes and board enables
 without topic children, extracted unchanged.
