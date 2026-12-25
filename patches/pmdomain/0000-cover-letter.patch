@@ -1,0 +1,36 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/07] pmdomain: mediatek: add MT6789 power domains
+
+MT6789 power domains: ID header (mediatek,mt6789-power.h,
+the former rename delta squashed into patch 1), SCPSYS
+binding, driver, regulator coupler.
+
+Parked, documented not moved: patches 5-7 are the
+keep-active bring-up policy (MD, CONN, multimedia
+domains). Patch 6 also carries the generic
+drivers/pmdomain/core.c and include/linux/pm_domain.h
+change (GENPD_FLAG_NO_ATTACH_POWER_ON). That generic
+change is deliberately not split out in this
+reconsolidation: it is only meaningful with the CONN
+keep-active policy that uses it, and separating it
+without a genpd-core discussion would present it as
+ready when it is not. It stays parked with the policy.
+Unpark trigger: a genpd-core discussion for the generic
+flag, or a proven suspend/resume story that lets the
+domains power down. Frozen except for mechanical
+rebase-conflict resolution.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
