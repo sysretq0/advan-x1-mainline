@@ -1,0 +1,37 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] Input: add Chipone ICNL9922C SPI TDDI touchscreen support
+
+Phase3 base taken (shape-audit batch 2). The earlier claim
+that phase3 lacks the ABBA, pending-IRQ and devm fixes was
+stale: verified in the synced phase3 driver, it has
+unlock-before-disable_irq(), IRQCHIP_STATE_PENDING clear,
+IRQ_DISABLE_UNLAZY, devm_mutex_init() and
+guard/scoped_guard(mutex). The two missing helpers,
+devm_kzalloc_obj() and devm_work_autocancel(), are ported
+into the driver patch. Binding maintainer is the author;
+firmware-name is documented; no fw_ver sysfs ABI. 788 vs
+914 driver lines. DTS node needs no change (no
+firmware-name, default chipone/icnl9922c.bin; panel phandle
+already present).
+
+Real deltas, boot-needed with counted suspend/resume
+cycles, named in the driver patch: firmware requested in
+probe and probe fails if absent (old: probe succeeds,
+idles with no input); probe-time HWID detect loop removed
+(HWID checked in upload attempts); fw_work holds the lock
+for the whole upload and early-returns if running (old:
+lock dropped before input registration, re-upload every
+panel prepare); fw_ver sysfs dropped; abs params from
+touchscreen properties before firmware-resolution
+fallback. No MODULE_FIRMWARE declaration yet.
+
+AI assistance: the original hardware-tested code was
+written nearly all with Gemini neon at high effort; the
+phase3 rewrite layer is Hermes Agent
+(deepseek-v4.1-flash-1214), recorded per patch. The
+consolidation into mt6789-linux and this cover letter were
+done by CoreShift (Muse Spark).
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

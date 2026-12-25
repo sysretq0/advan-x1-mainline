@@ -1,0 +1,37 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] Input: mediatek: MT6789 keys and keypad
+
+Consolidation of the old input patch plus phase3 content
+taken under the 2026-12-25 policy (take phase3 where more
+proper, list deltas, stop deferring).
+
+Patch 1 is the old mtk-pmic-keys long-press reset fix,
+unchanged and preserved. Patch 2 takes the phase3 input
+bindings (mt6366-keys, mt6789-keypad compatibles).
+Intentional deltas vs the pre-consolidation tree, all
+behavior-free: the two binding files, and DTS compatible
+upgrades in arm64-dts (keys node gains mediatek,mt6366-keys
+before the mt6358 fallback; keypad node gains
+mediatek,mt6789-keypad before the mt6779 fallback).
+Drivers match the fallbacks with the same data. Keypad
+and haptic nodes already exist in the old DTS. DTB
+changes only in those two compatible properties; no boot
+test needed, listed for the record.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

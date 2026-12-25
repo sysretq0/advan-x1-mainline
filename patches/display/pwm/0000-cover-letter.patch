@@ -1,0 +1,16 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/02] pwm: mediatek: MT6789 DISP PWM
+
+Per-subsystem split of the 44-patch display topic.
+The proven minimal quirk set (Q01+Q10+Q11+Q14) is
+folded into the series. Content,
+provenance, quirk decision and boot-needed items are
+as recorded in the display cover letter
+(patches/display/0000-cover-letter.patch).
+AI assistance: see the display cover letter
+(patches/display/0000-cover-letter.patch) for the
+three-layer provenance; per-patch Assisted-by trailers
+record which layer each patch came from. The tools did
+not add Signed-off-by tags; the human author remains
+responsible for the code and the DCO. No hardware
+testing was performed by the tools.

@@ -7112,7 +7112,6 @@ static ssize_t kalMetWriteProcfs(struct file *file,
 	int u8MetProfEnable;
 
 	IN struct GLUE_INFO *prGlueInfo;
-	ssize_t result;
 
 	u4CopySize = (count < (sizeof(acBuf) - 1)) ? count :
 		     (sizeof(acBuf) - 1);
@@ -7133,18 +7132,17 @@ static ssize_t kalMetWriteProcfs(struct file *file,
 }
 #endif
 static ssize_t kalMetCtrlWriteProcfs(struct file *file,
-		     const char __user *buffer, size_t count, loff_t *off)
+		     char *buffer, size_t count, loff_t *off)
 {
 	char acBuf[128 + 1];	/* + 1 for "\0" */
 	uint32_t u4CopySize;
 	int u8MetProfEnable;
-	ssize_t result;
 
 	IN struct GLUE_INFO *prGlueInfo;
 
 	u4CopySize = (count < (sizeof(acBuf) - 1)) ? count :
 		     (sizeof(acBuf) - 1);
-	result = copy_from_user(acBuf, buffer, u4CopySize);
+	memcpy(acBuf, buffer, u4CopySize);
 	acBuf[u4CopySize] = '\0';
 
 	if (sscanf(acBuf, " %d", &u8MetProfEnable) == 1)
@@ -7158,18 +7156,17 @@ static ssize_t kalMetCtrlWriteProcfs(struct file *file,
 }
 
 static ssize_t kalMetPortWriteProcfs(struct file *file,
-		     const char __user *buffer, size_t count, loff_t *off)
+		     char *buffer, size_t count, loff_t *off)
 {
 	char acBuf[128 + 1];	/* + 1 for "\0" */
 	uint32_t u4CopySize;
 	int u16MetUdpPort;
-	ssize_t result;
 
 	IN struct GLUE_INFO *prGlueInfo;
 
 	u4CopySize = (count < (sizeof(acBuf) - 1)) ? count :
 		     (sizeof(acBuf) - 1);
-	result = copy_from_user(acBuf, buffer, u4CopySize);
+	memcpy(acBuf, buffer, u4CopySize);
 	acBuf[u4CopySize] = '\0';
 
 	if (sscanf(acBuf, " %d", &u16MetUdpPort) == 1)
@@ -7187,23 +7184,13 @@ const struct file_operations rMetProcFops = {
 	.write = kalMetWriteProcfs
 };
 #endif
-#if KERNEL_VERSION(5, 6, 0) <= CFG80211_VERSION_CODE
 const struct proc_ops rMetProcCtrlFops = {
-	.proc_write = kalMetCtrlWriteProcfs
+	.proc_write_buf = kalMetCtrlWriteProcfs
 };
 
 const struct proc_ops rMetProcPortFops = {
-	.proc_write = kalMetPortWriteProcfs
+	.proc_write_buf = kalMetPortWriteProcfs
 };
-#else
-const struct file_operations rMetProcCtrlFops = {
-	.write = kalMetCtrlWriteProcfs
-};
-
-const struct file_operations rMetProcPortFops = {
-	.write = kalMetPortWriteProcfs
-};
-#endif
 
 int kalMetInitProcfs(IN struct GLUE_INFO *prGlueInfo)
 {

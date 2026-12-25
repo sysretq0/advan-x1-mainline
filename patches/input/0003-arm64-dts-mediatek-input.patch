@@ -1,0 +1,85 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 03/03] arm64: dts: mediatek: add MT6789 keypad, PMIC keys and haptic
+
+Keypad node and volume-down key, PMIC keys child and the
+regulator-haptic vibrator, extracted unchanged. Keypad and
+haptic already existed in the old DTS; no phase3 delta here.
+
+Assisted-by: Gemini:neon
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+--- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+@@ -736,6 +736,15 @@
+ 				mode-meta = <0x07>;
+ 				mode-rpmbpk = <0x08>;
+ 			};
++		};
++
++		keyboard: keyboard@10010000 {
++			compatible = "mediatek,mt6789-keypad", "mediatek,mt6779-keypad";
++			reg = <0x00 0x10010000 0x00 0x1000>;
++			interrupts = <GIC_SPI 106 IRQ_TYPE_EDGE_RISING>;
++			clocks = <&clk26m>;
++			clock-names = "kpd";
++			status = "disabled";
+ 		};
+ 
+ 		pwrap: pwrap@10026000 {
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+--- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
++++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+@@ -24,6 +24,13 @@
+ 
+ 	chosen {
+ 		stdout-path = "serial0:921600n8";
++	};
++
++	vibrator {
++		compatible = "regulator-haptic";
++		haptic-supply = <&mt6366_vibr_reg>;
++		min-microvolt = <3000000>;
++		max-microvolt = <3300000>;
+ 	};
+ 
+ 	reserved-memory {
+@@ -180,6 +187,14 @@
+ 	};
+ };
+ 
++&keyboard {
++	keypad,num-rows = <1>;
++	keypad,num-columns = <1>;
++	linux,keymap = <MATRIX_KEY(0x00, 0x00, KEY_VOLUMEDOWN)>;
++	wakeup-source;
++	status = "okay";
++};
++
+ /* GPIO132/GPIO133 carry SCP_SCL0/SCP_SDA0 (ALS/PS + magnetometer) on Advan X1 */
+ &pwrap {
+ 	status = "okay";
+@@ -508,6 +523,21 @@
+ 			};
+ 		};
+ 
++		mt6358keys: keys {
++			compatible = "mediatek,mt6366-keys", "mediatek,mt6358-keys";
++			mediatek,long-press-mode = <1>;
++			power-off-time-sec = <0>;
++
++			power {
++				linux,keycodes = <KEY_POWER>;
++				wakeup-source;
++			};
++
++			home {
++				linux,keycodes = <KEY_VOLUMEUP>;
++				wakeup-source;
++			};
++		};
+ 	};
+ };
+ 

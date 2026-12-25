@@ -1,0 +1,99 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/00] drm/mediatek: add MT6789 display support (split record)
+
+Consolidation of the old 06-display group plus the display
+parts of 03-soc-power (mmsys, mutex, SMI, IOMMU) and
+04-peripherals (I2C, DISP PWM, TPS65132) into a topic
+series following the advan-x1-linux phase3-quirks shape:
+generic prep fixes, bindings, mmsys/mutex, DDP main path
+and per-component patches (ovl, rdma, color, ccorr, gamma,
+aal split out of the old combined pipeline patch), PHY,
+panel, DSI/DSC, support bus drivers, then the old proven
+fixes as their own patches. The phase3 mmsys clock patch
+is not repeated; it already landed in the clk topic. DTS
+companions are the last patches of the drm and
+mailbox subtopics. The 44 patches are split per
+subsystem under patches/display/: soc (6), drm (18
+plus DTS companion), phy (3), panel (2), i2c (2),
+pwm (2), smi-iommu (6), mailbox (2 plus GCE DTS
+node), regulator (1), each with its own cover
+letter.
+
+Content is the old hardware-tested series, not phase3
+content, where the two differ in behaviour: phase3 display
+is not reliably working on the board (vblank stall and
+TPS65132 probe failure are intermittent and independent),
+while the old series is hardware-tested. Kept from old:
+DSI runtime-PM/suspend sequence, CMD_DONE polling, SMI
+sub-commons, mutex/mmsys DSI0 restore,
+and the TPS65132 I2C wakeup mechanism (probe wake wait,
+enable-GPIO sync, bounded retry). The unproven TPS65132
+candidates T1/T2/T3 are not absorbed. The MM_RST_SEL
+BIT(9) write (proven stock value; phase3 BIT(10) is
+wrong) is in the vendor D-PHY timing path, which the
+minimal set disables, so it is not active. Old bindings are kept
+where they match the proven DTS (SMI sub-common schema,
+mediatek,mt6789-iommu-mm, panel additionalProperties);
+phase3 binding variants there are not more proper. The
+MT6789 PHY code is old content verbatim, moved to its
+own per-SoC phy-mtk-mipi-dsi-mt6789.c (shape-audit
+batch 2, equivalence-proven file split, sanity boot
+needed); the phase3 file of that name carries different,
+unproven Q08/Q10 code, which was not taken.
+
+Quirk decision, explicit: the proven minimal set
+Q01+Q10+Q11+Q14 is folded into the series (2026-12-26).
+Q01 is the DDP bgclr input programming, extracted as
+the separate generic drm patch 02/19 which programs
+the bgclr select by pipeline topology (head internal,
+later external where supported) on every hw_init, Q10
+the PHY
+locked-PLL busywait, Q11 the IOMMU runtime-resume
+restore fix, and Q14 the panel prepare/unprepare
+sequencing delays. Q02/Q03/Q06/Q08/Q09/Q12/Q13 and the
+shadow-bypass datapath were removed or disabled by the
+minimal-quirk experiment series (v2 1bc4870 through
+acb0bb3): batch-removing Q01/Q02/Q03/Q08/Q12 failed with
+vblank timeouts, restoring Q01 worked, removing
+Q02/Q03/Q08/Q12 together worked, and removing
+shadow-bypass alone, keeping Q14, worked. The folded
+series end state is byte-identical to the previous
+series plus the minimal-quirk experiment patch, and the
+board DTB is unchanged. Disabled quirk infrastructure
+(flag-gated data set false) remains in the patches;
+removing that dead code is separate cleanup. Counted
+boots for intermittent-failure rate are still open.
+
+Delta taken from phase3, behavior-free: GCE binding,
+mt6789-gce.h and mailbox platform data (patches 15 and
+33, regenerated for upstream mt6572-gce context). The
+board DTS had no GCE node; it landed as the mailbox
+subtopic DTS companion and enabling it was
+boot-needed (boot-tested 2026-12-25 with CMDQ
+wiring). Those two patches keep their phase3
+authorship, Diky Vinus <dikyvinus@gmail.com>, pending
+the author-identity decision; all other patches keep
+their old authorship as-is.
+
+Proof: applying patches/series onto the pinned baseline
+a79543c10b20 gives a tree differing from the folded
+minimal-set tree (a2f077fb0b9d) only in the bgclr
+topology programming in mtk_crtc.c, and the board DTB
+is unchanged (56941 bytes). Boot-needed items are counted boots for
+intermittent-failure rate and the phase3 PHY
+file/content if ever taken.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

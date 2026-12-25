@@ -1,0 +1,54 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] pinctrl: mediatek: add MT6789 pinctrl support
+
+Phase3 tables/binding shape taken (shape-audit batch 2):
+separate eint_pins_mt6789[] with .eint_pin (upstream form;
+the old MTK_PIN_EINT embedded table was unique to MT6789
+in tree), compact PIN_FIELD ranges for mode/dir/di/do,
+fuller binding (188 GPIO + 34 EINT-only virtual pins,
+reg items with descriptions, gpio-line-names maxItems
+222, pincfg+pinmux allOf), pinfunc header under its
+mediatek,mt6789-pinfunc.h name from the start (the old
+rename patch is folded away), Makefile entry in sorted
+position. Patch 3 is the generic mtk-eint
+irq_set_irqchip_state fix, kept separate.
+
+Generated equivalence proof, old vs new applied files,
+pin-by-pin and all-regs: all 222 pins identical in
+number, eint_m/eint_n and function list; the 188 physical
+pins identical in name and drv_n. eint_pins[160] equals
+the table mtk_eint_do_init() synthesizes when eint_pin is
+NULL (instance 0, index = eint number, debounce for
+index < 32), with number = GPIO pin. All 14 reg-field
+range arrays (mode/dir/di/do/smt/ies/pu/pd/drv/pupd/r0/
+r1/rsel/drv_adv, SR sharing dir) expand with the
+common-v2 calc formula to identical (i_base, offset,
+bitpos, width) for every pin: 0 diffs. pull_type first
+188 entries identical (numeric old values mapped through
+the MTK_PULL_* defines). Pinfunc header: 937 defines,
+all values identical. eint_hw identical except debounce
+table, below.
+
+Non-equivalent, named, boot-needed: virtual pins
+188..221 renamed GPIO188..221 -> veint188..221 and
+drv_n 0 -> DRV_GRP4 (no drv range covers them);
+pull_type extended 188 -> 222 entries with
+MTK_PULL_PU_PD_TYPE for the virtual pins (old array was
+shorter than npins); binding drops the
+mediatek,rsel-resistance-in-si-unit property and the SI
+bias enums (board DTS uses raw RSEL macros and does not
+set the property, so the phase3 raw form matches the
+board). Debounce: patch 2 uses debounce_time_mt6878,
+matching the vendor table; the old series retained
+mt6765 values. Boot-needed: EINT/touch wake.
+
+AI assistance: the original hardware-tested code was
+written nearly all with Gemini neon at high effort; the
+phase3 rewrite layer is Hermes Agent
+(deepseek-v4.1-flash-1214), recorded per patch. The
+consolidation into mt6789-linux and this cover letter
+were done by CoreShift (Muse Spark).
+
+The tools did not add Signed-off-by tags; the human
+author remains responsible for the code and the DCO. No
+hardware testing was performed by the tools.

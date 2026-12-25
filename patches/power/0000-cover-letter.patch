@@ -1,0 +1,48 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/10] power: supply: add Southchip SC89601A charger support
+
+Phase3 shape taken (shape-audit batch 2): binding, then the
+rename-first per-chip quirk split. Patch 2 introduces
+bq25890_chip_data with only the manufacturer string moving
+to the table (equivalence-provable rename). Patches 3-8 add
+one default-off quirk each (absolute VINDPM, DPDM disable,
+OTG CHG_CFG sequence, TEMP hiding, TCPM tracking,
+skip-reset); patch 9 adds the SC89601A chip data enabling
+all six quirks, its ID and OF match. Existing TI chips keep
+manufacturer-only data and current behavior. The phase3
+CW2217 patches are not taken; upstream merged its own
+CW2217 driver in the rebase.
+
+Equivalence vs the hardware-proven series, by generated
+comparison of the applied files: every register field-write
+sequence is identical in order and values (DPDM field list
+ICO/HVDCP/MAXC/FORCE_DPM/AUTO_DPDM cleared in hw_init;
+FORCE_VINDPM=1 then VINDPM 0x11 at init and 0x11/0x38 by
+the 8.5 V threshold in the tracking work, now factored
+into bq25890_set_absolute_vindpm(); CHG_CFG 0 before OTG
+enable, 1 after disable; IINLIM clamp and 2.0 A non-PD
+fallback unchanged). The explicit no-TEMP property list is
+element-for-element the old list minus TEMP.
+
+Four real deltas, each named in its patch, taken as
+low-risk, all boot-needed (one session: PD 9 V charge,
+non-PD charge, OTG boost, suspend/resume, unplug):
+1. INIT_WORK race fix (patch 7): work initialized and
+   cleanup registered before the IRQ, instead of after.
+2. props_no_temp explicit list (patch 6): replaces
+   num_properties - 1; registered set proven unchanged.
+3. VINDPM error propagation (patch 3): tracking work
+   aborts the IINLIM update if a VINDPM write fails.
+4. psy_nb_registered guards (patch 7): scheduling and
+   cleanup only while the notifier is registered.
+
+AI assistance: the original hardware-tested code was
+written nearly all with Gemini neon at high effort; the
+phase3 quirk-split rewrite layer is Hermes Agent
+(deepseek-v4.1-flash-1214), recorded per patch. The
+consolidation into mt6789-linux and this cover letter were
+done by CoreShift (Muse Spark).
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

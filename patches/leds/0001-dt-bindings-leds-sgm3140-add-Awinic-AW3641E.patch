@@ -1,0 +1,36 @@
+From 58e1c6bb026a5a9fe53f8c2b80062887c9941d33 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sat, 28 Nov 2026 04:00:00 +0700
+Subject: [PATCH 01/04] dt-bindings: leds: sgm3140: add Awinic AW3641E
+
+Document the Awinic AW3641E LED torch/flash controller in
+the leds-sgm3140 binding, including its two-GPIO
+enable/flash interface. Squashed from the former duplicate
+0002 delta patch in the shape-audit reconsolidation.
+
+Assisted-by: Gemini:neon
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ Documentation/devicetree/bindings/leds/leds-sgm3140.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
+index 37d2a9378..89be3261a 100644
+--- a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
+@@ -16,9 +16,12 @@ description: |
+   The data sheet can be found at:
+     http://www.sg-micro.com/uploads/soft/20190626/1561535688.pdf
+ 
++  The Awinic AW3641E uses the same two-GPIO enable/flash interface.
++
+ properties:
+   compatible:
+     enum:
++      - awinic,aw3641e
+       - ocs,ocp8110
+       - richtek,rt5033-led
+       - sgmicro,sgm3140

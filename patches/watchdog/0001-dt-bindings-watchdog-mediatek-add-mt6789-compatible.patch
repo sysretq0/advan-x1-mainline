@@ -1,0 +1,49 @@
+From: sysretq0 <sysretq0@proton.me>
+Date: Sun, 22 Nov 2026 04:29:42 +0000
+Subject: [PATCH 01/02] dt-bindings: watchdog: mediatek: add MT6789 compatible and reboot-mode
+
+Document mediatek,mt6789-wdt in mediatek,mtk-wdt.yaml, including the
+syscon/simple-mfd compatible form and optional reboot-mode child node
+used by TOPRGU WDT_NONRST_REG (offset 0x24) for bootloader/recovery
+reboot reasons.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ ...n/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+), 0 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+index 55e687b..d4d8d97 100644
+--- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+@@ -42,6 +42,7 @@ properties:
+               - mediatek,mt2701-wdt
+               - mediatek,mt6572-wdt
+               - mediatek,mt6582-wdt
++              - mediatek,mt6789-wdt
+               - mediatek,mt7622-wdt
+               - mediatek,mt7623-wdt
+               - mediatek,mt7629-wdt
+@@ -56,6 +57,11 @@ properties:
+           - const: mediatek,mt6797-wdt
+           - const: mediatek,mt6589-wdt
+         deprecated: true
++      - items:
++          - const: mediatek,mt6789-wdt
++          - const: mediatek,mt6589-wdt
++          - const: syscon
++          - const: simple-mfd
+ 
+   reg:
+     maxItems: 1
+@@ -77,6 +83,9 @@ properties:
+   '#reset-cells':
+     const: 1
+ 
++  reboot-mode:
++    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
++
+ required:
+   - compatible
+   - reg

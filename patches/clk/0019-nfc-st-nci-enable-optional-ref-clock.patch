@@ -1,0 +1,91 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 19/20] nfc: st-nci: enable optional ref clock
+
+Get and enable the optional "ref" clock in both the I2C and SPI
+transports before releasing the reset GPIO, following the s3fwrn5
+pattern. Boards without a switchable reference clock omit the clock
+and are unaffected; a described clock whose provider is not ready
+defers probe as usual.
+
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/nfc/st-nci/i2c.c | 12 ++++++++++++
+ drivers/nfc/st-nci/spi.c | 12 ++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/drivers/nfc/st-nci/i2c.c b/drivers/nfc/st-nci/i2c.c
+index b80e648..ad188f6 100644
+--- a/drivers/nfc/st-nci/i2c.c
++++ b/drivers/nfc/st-nci/i2c.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/i2c.h>
++#include <linux/clk.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/acpi.h>
+ #include <linux/interrupt.h>
+@@ -33,6 +34,7 @@ struct st_nci_i2c_phy {
+ 	struct llt_ndlc *ndlc;
+ 
+ 	bool irq_active;
++	struct clk *ref_clk;
+ 
+ 	struct gpio_desc *gpiod_reset;
+ 
+@@ -220,6 +222,16 @@ static int st_nci_i2c_probe(struct i2c_client *client)
+ 	if (r)
+ 		dev_dbg(dev, "Unable to add GPIO mapping table\n");
+ 
++	/*
++	 * The reference clock may come from a switchable source such as
++	 * a PMIC clock buffer; make sure it is running before releasing
++	 * reset. Optional: always-on reference clocks are not described.
++	 */
++	phy->ref_clk = devm_clk_get_optional_enabled(dev, "ref");
++	if (IS_ERR(phy->ref_clk))
++		return dev_err_probe(dev, PTR_ERR(phy->ref_clk),
++				     "failed to get ref clock\n");
++
+ 	/* Get RESET GPIO */
+ 	phy->gpiod_reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(phy->gpiod_reset)) {
+diff --git a/drivers/nfc/st-nci/spi.c b/drivers/nfc/st-nci/spi.c
+index 95ef01a..a7dd2cf 100644
+--- a/drivers/nfc/st-nci/spi.c
++++ b/drivers/nfc/st-nci/spi.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/spi/spi.h>
++#include <linux/clk.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/acpi.h>
+ #include <linux/interrupt.h>
+@@ -32,7 +33,8 @@ struct st_nci_spi_phy {
+ 	struct spi_device *spi_dev;
+ 	struct llt_ndlc *ndlc;
+ 
+ 	bool irq_active;
++	struct clk *ref_clk;
+ 
+ 	struct gpio_desc *gpiod_reset;
+ 
+@@ -230,6 +232,16 @@ static int st_nci_spi_probe(struct spi_device *dev)
+ 	if (r)
+ 		dev_dbg(&dev->dev, "Unable to add GPIO mapping table\n");
+ 
++	/*
++	 * The reference clock may come from a switchable source such as
++	 * a PMIC clock buffer; make sure it is running before releasing
++	 * reset. Optional: always-on reference clocks are not described.
++	 */
++	phy->ref_clk = devm_clk_get_optional_enabled(&dev->dev, "ref");
++	if (IS_ERR(phy->ref_clk))
++		return dev_err_probe(&dev->dev, PTR_ERR(phy->ref_clk),
++				     "failed to get ref clock\n");
++
+ 	/* Get RESET GPIO */
+ 	phy->gpiod_reset = devm_gpiod_get(&dev->dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(phy->gpiod_reset)) {

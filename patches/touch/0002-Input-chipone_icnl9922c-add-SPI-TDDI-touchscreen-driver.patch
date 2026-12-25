@@ -1,0 +1,879 @@
+From 61ae2457506d9e5ae423b29dce1765d0c7ab7d37 Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sat, 19 Dec 2026 05:31:41 +0000
+Subject: [PATCH 02/03] Input: chipone_icnl9922c - add SPI TDDI touchscreen driver
+
+Add support for the Chipone ICNL9922C TDDI touchscreen controller. The
+controller is accessed over SPI, loads its volatile SRAM firmware via
+the DRW command interface, and reports multitouch data through the TCS
+command interface. A DRM panel follower synchronizes firmware upload
+with the shared display panel reset.
+
+The register and protocol sequences are derived from the Chipone/
+Motorola ICNL9922C touchscreen driver by Miao Defang.
+
+This base already contains the hardware-proven fixes that were
+separate patches in the old series, verified line by line:
+unlock-before-disable_irq() in panel_unpreparing (ABBA deadlock
+fix), IRQCHIP_STATE_PENDING clear before enable_irq() and
+IRQ_DISABLE_UNLAZY (pending-IRQ fix), devm_mutex_init() and
+guard/scoped_guard(mutex).  The two missing devm helpers from the
+old modernisation are ported in: devm_kzalloc_obj() and
+devm_work_autocancel() replacing INIT_WORK plus a custom
+cancel_work_sync devm action.
+
+Real deltas vs the hardware-proven series, boot-needed with
+counted suspend/resume cycles: firmware is requested in probe
+(firmware-name property, default chipone/icnl9922c.bin) and probe
+fails if it is absent, where the old driver probed and idled with
+no input device; the probe-time HWID detect loop is gone (HWID is
+checked in the upload attempts); fw_work holds the lock for the
+whole upload and returns early if already running, where the old
+work dropped the lock before input registration and re-uploaded on
+every panel prepare; the undocumented fw_ver sysfs attribute is
+dropped; input abs params are set from touchscreen properties
+before the firmware resolution fallback.  SPI mode/CS delays,
+chunk size, retry counts and register sequences are unchanged.
+
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/chipone_icnl9922c.c | 789 ++++++++++++++++++
+ 3 files changed, 802 insertions(+)
+ create mode 100644 drivers/input/touchscreen/chipone_icnl9922c.c
+
+diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
+index 9b9ae8ac3..e429a8f18 100644
+--- a/drivers/input/touchscreen/Kconfig
++++ b/drivers/input/touchscreen/Kconfig
+@@ -210,6 +210,18 @@ config TOUCHSCREEN_CHIPONE_ICN8505
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called chipone_icn8505.
+ 
++config TOUCHSCREEN_CHIPONE_ICNL9922C
++	tristate "Chipone ICNL9922C SPI TDDI touchscreen controller"
++	depends on SPI_MASTER
++	depends on OF
++	select CRC32
++	help
++	  Say Y here if you have a Chipone ICNL9922C based SPI TDDI
++	  touchscreen controller using the TCS protocol.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called chipone_icnl9922c.
++
+ config TOUCHSCREEN_CY8CTMA140
+ 	tristate "cy8ctma140 touchscreen"
+ 	depends on I2C
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index bfd9de833..6b34656e8 100644
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -23,6 +23,7 @@ obj-$(CONFIG_TOUCHSCREEN_BU21013)	+= bu21013_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_BU21029)	+= bu21029_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_CHIPONE_ICN8318)	+= chipone_icn8318.o
+ obj-$(CONFIG_TOUCHSCREEN_CHIPONE_ICN8505)	+= chipone_icn8505.o
++obj-$(CONFIG_TOUCHSCREEN_CHIPONE_ICNL9922C)	+= chipone_icnl9922c.o
+ obj-$(CONFIG_TOUCHSCREEN_CY8CTMA140)	+= cy8ctma140.o
+ obj-$(CONFIG_TOUCHSCREEN_CY8CTMG110)	+= cy8ctmg110_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_CYTTSP_CORE)	+= cyttsp_core.o
+diff --git a/drivers/input/touchscreen/chipone_icnl9922c.c b/drivers/input/touchscreen/chipone_icnl9922c.c
+new file mode 100644
+index 000000000..370e7c5da
+--- /dev/null
++++ b/drivers/input/touchscreen/chipone_icnl9922c.c
+@@ -0,0 +1,789 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Chipone ICNL9922C SPI TDDI touchscreen driver.
++ *
++ * Copyright (c) 2026 Diky Vinus
++ * Based on the Chipone/Motorola driver by Miao Defang <dfmiao@chiponeic.com>
++ *
++ * The controller shares its reset with the integrated display panel and
++ * boots its volatile SRAM firmware from a file in /lib/firmware.  Register
++ * access before firmware boot uses the DRW program interface; normal touch
++ * reporting uses the TCS command interface.  A DRM panel follower keeps the
++ * firmware upload synchronized with the panel reset and power sequence.
++ */
++
++#include <drm/drm_panel.h>
++#include <linux/cleanup.h>
++#include <linux/crc32.h>
++#include <linux/delay.h>
++#include <linux/devm-helpers.h>
++#include <linux/firmware.h>
++#include <linux/gpio/consumer.h>
++#include <linux/input.h>
++#include <linux/input/mt.h>
++#include <linux/input/touchscreen.h>
++#include <linux/interrupt.h>
++#include <linux/irq.h>
++#include <linux/math.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/property.h>
++#include <linux/spi/spi.h>
++#include <linux/unaligned.h>
++#include <linux/workqueue.h>
++
++#define ICNL9922C_TCS_RD		0xf1
++#define ICNL9922C_TCS_WRITE		BIT(13)
++
++#define ICNL9922C_CMD_FW_ID		0x4003
++#define ICNL9922C_CMD_FW_VER		0x4005
++#define ICNL9922C_CMD_XY_INFO		0x4007
++#define ICNL9922C_CMD_TP_DATA		0x4103
++
++#define ICNL9922C_PROG_ADDR		0x60
++#define ICNL9922C_HWID_REG		0x070000
++#define ICNL9922C_BOOT_MODE_REG		0x070010
++#define ICNL9922C_CURRENT_MODE_REG	0x070011
++#define ICNL9922C_MODE_TCH_PRG		0x02
++#define ICNL9922C_MODE_SRAM		0x03
++#define ICNL9922C_MODE_SPI_PRG		0x05
++#define ICNL9922C_MODE_MASK		0x07
++
++#define ICNL9922C_SFCTRL_BASE		0x074000
++#define ICNL9922C_SFCTRL_SRAM_ADDR	(ICNL9922C_SFCTRL_BASE + 0x08)
++#define ICNL9922C_SFCTRL_DATA_LEN	(ICNL9922C_SFCTRL_BASE + 0x0c)
++#define ICNL9922C_SFCTRL_CRC_RESULT	(ICNL9922C_SFCTRL_BASE + 0x1c)
++#define ICNL9922C_SFCTRL_CRC_START	(ICNL9922C_SFCTRL_BASE + 0x20)
++#define ICNL9922C_SFCTRL_BUSY		(ICNL9922C_SFCTRL_BASE + 0x24)
++
++#define ICNL9922C_CRC_MAGIC_ADDR	0x02bff0
++#define ICNL9922C_CRC_VAL_ADDR		0x02bff8
++#define ICNL9922C_CRC_LEN_ADDR		0x02bffc
++#define ICNL9922C_CRC_MAGIC		0xcc33555a
++
++#define ICNL9922C_HWID			0x99c220
++#define ICNL9922C_HWID_MASK		0xfffffff0
++#define ICNL9922C_DEFAULT_FW		"chipone/icnl9922c.bin"
++
++#define ICNL9922C_MAX_POINTS		10
++#define ICNL9922C_DEBUG_SIZE		40
++#define ICNL9922C_DRW_CHUNK		1000
++#define ICNL9922C_DRW_OVERHEAD		18
++#define ICNL9922C_XFER_SIZE		(ICNL9922C_DRW_CHUNK + 32)
++
++#define ICNL9922C_EVENT_DOWN		1
++#define ICNL9922C_EVENT_MOVE		2
++#define ICNL9922C_EVENT_STAY		3
++#define ICNL9922C_EVENT_UP		4
++
++struct icnl9922c_tx_hdr {
++	u8 addr;
++	__le16 cmd;
++	__le16 len;
++	__le16 crc;
++} __packed;
++
++struct icnl9922c_rx_tail {
++	u8 ecode;
++	__le16 cmd;
++	__le16 crc;
++} __packed;
++
++struct icnl9922c_point {
++	u8 id;
++	__le16 x;
++	__le16 y;
++	u8 pressure;
++	u8 event;
++} __packed;
++
++struct icnl9922c_report {
++	u8 vkey;
++	u8 num;
++	struct icnl9922c_point points[ICNL9922C_MAX_POINTS];
++	u8 debug[ICNL9922C_DEBUG_SIZE];
++} __packed;
++
++struct icnl9922c {
++	struct spi_device *spi;
++	struct device *dev;
++	struct input_dev *input;
++	struct gpio_desc *reset_gpio;
++	struct touchscreen_properties props;
++	struct drm_panel_follower follower;
++	struct work_struct fw_work;
++	struct mutex lock; /* serializes firmware upload, input and SPI state */
++	u8 *tx_buf;
++	u8 *rx_buf;
++	u8 *fw_data;
++	size_t fw_size;
++	bool irq_enabled;
++	bool running;
++};
++
++/* MSB-first CRC-16/BUYPASS used by both TCS and DRW packets. */
++static u16 icnl9922c_crc16(const void *data, size_t len)
++{
++	const u8 *p = data;
++	u16 crc = 0;
++	size_t i;
++	int bit;
++
++	for (i = 0; i < len; i++) {
++		crc ^= (u16)p[i] << 8;
++		for (bit = 0; bit < 8; bit++)
++			crc = (crc & 0x8000) ? (crc << 1) ^ 0x8005 : crc << 1;
++	}
++
++	return crc;
++}
++
++static void icnl9922c_fill_read_hdr(struct icnl9922c_tx_hdr *hdr,
++				    u16 cmd, u16 len)
++{
++	hdr->addr = ICNL9922C_TCS_RD;
++	hdr->cmd = cpu_to_le16(cmd & ~ICNL9922C_TCS_WRITE);
++	hdr->len = cpu_to_le16(len);
++	hdr->crc = cpu_to_le16(icnl9922c_crc16(hdr, offsetof(struct icnl9922c_tx_hdr, crc)));
++}
++
++static int icnl9922c_check_rx(struct icnl9922c *ts, size_t len, u16 cmd)
++{
++	const struct icnl9922c_rx_tail *tail;
++	size_t total = len + sizeof(*tail);
++	u16 cmd_recv, crc_recv;
++
++	tail = (const struct icnl9922c_rx_tail *)(ts->rx_buf + len);
++	cmd_recv = le16_to_cpu(tail->cmd);
++	crc_recv = le16_to_cpu(tail->crc);
++
++	if (cmd_recv != (cmd & ~ICNL9922C_TCS_WRITE))
++		dev_dbg(ts->dev, "TCS cmd mismatch: sent %#06x got %#06x ecode %#04x\n",
++			(unsigned int)(cmd & ~ICNL9922C_TCS_WRITE),
++			cmd_recv, tail->ecode);
++
++	if (!cmd_recv && !crc_recv)
++		return -EIO;
++	if (crc_recv != icnl9922c_crc16(ts->rx_buf, total - sizeof(tail->crc)))
++		return -EIO;
++
++	return 0;
++}
++
++static int icnl9922c_tcs_read(struct icnl9922c *ts, u16 cmd, void *data, size_t len)
++{
++	size_t rxlen = len + sizeof(struct icnl9922c_rx_tail);
++	struct spi_transfer hdr_xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = sizeof(struct icnl9922c_tx_hdr),
++	};
++	struct spi_transfer data_xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = rxlen,
++	};
++	int ret;
++
++	if (rxlen > ICNL9922C_XFER_SIZE)
++		return -EINVAL;
++
++	memset(ts->tx_buf, 0, sizeof(struct icnl9922c_tx_hdr));
++	icnl9922c_fill_read_hdr((struct icnl9922c_tx_hdr *)ts->tx_buf, cmd, len);
++
++	ret = spi_sync_transfer(ts->spi, &hdr_xfer, 1);
++	if (ret)
++		return ret;
++	usleep_range(100, 150);
++
++	memset(ts->tx_buf, 0, rxlen);
++	ret = spi_sync_transfer(ts->spi, &data_xfer, 1);
++	if (ret)
++		return ret;
++
++	ret = icnl9922c_check_rx(ts, len, cmd);
++	if (ret)
++		return ret;
++
++	memcpy(data, ts->rx_buf, len);
++	usleep_range(100, 150);
++	return 0;
++}
++
++static int icnl9922c_tcs_read_1cs(struct icnl9922c *ts, u16 cmd,
++				  void *data, size_t len)
++{
++	size_t rxlen = len + sizeof(struct icnl9922c_rx_tail);
++	size_t xlen = max_t(size_t, sizeof(struct icnl9922c_tx_hdr), rxlen);
++	struct spi_transfer xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = xlen,
++	};
++	int ret;
++
++	if (xlen > ICNL9922C_XFER_SIZE)
++		return -EINVAL;
++
++	memset(ts->tx_buf, 0, xlen);
++	icnl9922c_fill_read_hdr((struct icnl9922c_tx_hdr *)ts->tx_buf, cmd, rxlen);
++
++	ret = spi_sync_transfer(ts->spi, &xfer, 1);
++	if (ret)
++		return ret;
++	ret = icnl9922c_check_rx(ts, len, cmd);
++	if (ret)
++		return ret;
++
++	memcpy(data, ts->rx_buf, len);
++	return 0;
++}
++
++static void icnl9922c_hw_reset(struct icnl9922c *ts)
++{
++	if (!ts->reset_gpio)
++		return;
++
++	gpiod_set_value_cansleep(ts->reset_gpio, 0);
++	usleep_range(1000, 1100);
++	gpiod_set_value_cansleep(ts->reset_gpio, 1);
++	usleep_range(10000, 11000);
++	gpiod_set_value_cansleep(ts->reset_gpio, 0);
++	msleep(40);
++}
++
++static int icnl9922c_drw_read(struct icnl9922c *ts, u32 addr, void *data, size_t len)
++{
++	size_t xlen = len + ICNL9922C_DRW_OVERHEAD;
++	struct spi_transfer xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = xlen,
++	};
++	u16 crc;
++	int ret;
++
++	if (xlen > ICNL9922C_XFER_SIZE)
++		return -EINVAL;
++
++	memset(ts->tx_buf, 0, xlen);
++	ts->tx_buf[0] = ICNL9922C_PROG_ADDR | 0x01;
++	put_unaligned_be24(addr, &ts->tx_buf[1]);
++	put_unaligned_be24(len, &ts->tx_buf[4]);
++	crc = icnl9922c_crc16(ts->tx_buf, 7);
++	put_unaligned_be16(~crc, &ts->tx_buf[7]);
++
++	ret = spi_sync_transfer(ts->spi, &xfer, 1);
++	if (ret)
++		return ret;
++	usleep_range(100, 150);
++
++	crc = icnl9922c_crc16(&ts->rx_buf[13], len);
++	if (get_unaligned_be16(&ts->rx_buf[13 + len]) != (u16)~crc)
++		return -EIO;
++
++	memcpy(data, &ts->rx_buf[13], len);
++	return 0;
++}
++
++static int icnl9922c_drw_write(struct icnl9922c *ts, u32 addr,
++			       const void *data, size_t len)
++{
++	size_t xlen = len + ICNL9922C_DRW_OVERHEAD;
++	struct spi_transfer xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = xlen,
++	};
++	u16 crc;
++	int ret;
++
++	if (xlen > ICNL9922C_XFER_SIZE)
++		return -EINVAL;
++
++	ts->tx_buf[0] = ICNL9922C_PROG_ADDR;
++	put_unaligned_be24(addr, &ts->tx_buf[1]);
++	put_unaligned_be24(len, &ts->tx_buf[4]);
++	crc = icnl9922c_crc16(ts->tx_buf, 7);
++	put_unaligned_be16(~crc, &ts->tx_buf[7]);
++	memset(&ts->tx_buf[9], 0, 4);
++	memcpy(&ts->tx_buf[13], data, len);
++	crc = icnl9922c_crc16(data, len);
++	put_unaligned_be16(~crc, &ts->tx_buf[13 + len]);
++	memset(&ts->tx_buf[15 + len], 0, 3);
++
++	ret = spi_sync_transfer(ts->spi, &xfer, 1);
++	if (ret)
++		return ret;
++	usleep_range(100, 150);
++	return 0;
++}
++
++static int icnl9922c_drw_writeb(struct icnl9922c *ts, u32 addr, u8 val)
++{
++	return icnl9922c_drw_write(ts, addr, &val, 1);
++}
++
++static int icnl9922c_drw_writel(struct icnl9922c *ts, u32 addr, u32 val)
++{
++	__le32 le = cpu_to_le32(val);
++
++	return icnl9922c_drw_write(ts, addr, &le, sizeof(le));
++}
++
++static int icnl9922c_enter_prog(struct icnl9922c *ts)
++{
++	static const u8 magic[4] = { 0xcc, 0x33, 0x55, 0x5a };
++	struct spi_transfer xfer = {
++		.tx_buf = ts->tx_buf,
++		.rx_buf = ts->rx_buf,
++		.len = sizeof(magic),
++	};
++	u8 mode;
++	int ret;
++
++	memcpy(ts->tx_buf, magic, sizeof(magic));
++	ret = spi_sync_transfer(ts->spi, &xfer, 1);
++	if (ret)
++		return ret;
++	usleep_range(5000, 6000);
++
++	ret = icnl9922c_drw_read(ts, ICNL9922C_CURRENT_MODE_REG, &mode, 1);
++	if (ret)
++		return ret;
++	mode &= ICNL9922C_MODE_MASK;
++	if (mode != ICNL9922C_MODE_TCH_PRG && mode != ICNL9922C_MODE_SPI_PRG) {
++		dev_err(ts->dev, "unexpected mode %#04x after entering program mode\n", mode);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int icnl9922c_sram_crc(struct icnl9922c *ts, size_t len, u32 *crc)
++{
++	u8 busy = 1;
++	u8 buf[4];
++	int ret, i;
++
++	ret = icnl9922c_drw_writel(ts, ICNL9922C_SFCTRL_SRAM_ADDR, 0);
++	if (ret)
++		return ret;
++	usleep_range(1000, 1500);
++	ret = icnl9922c_drw_writel(ts, ICNL9922C_SFCTRL_DATA_LEN, len);
++	if (ret)
++		return ret;
++	usleep_range(1000, 1500);
++	ret = icnl9922c_drw_writeb(ts, ICNL9922C_SFCTRL_CRC_START, 1);
++	if (ret)
++		return ret;
++	usleep_range(10000, 11000);
++
++	for (i = 0; i < 50; i++) {
++		ret = icnl9922c_drw_read(ts, ICNL9922C_SFCTRL_BUSY, &busy, 1);
++		if (!ret && !busy)
++			break;
++		usleep_range(10000, 11000);
++	}
++	if (ret || busy)
++		return ret ? ret : -ETIMEDOUT;
++
++	ret = icnl9922c_drw_read(ts, ICNL9922C_SFCTRL_CRC_RESULT, buf, sizeof(buf));
++	if (ret)
++		return ret;
++	*crc = get_unaligned_le32(buf);
++	return 0;
++}
++
++static int icnl9922c_upload(struct icnl9922c *ts)
++{
++	u32 fw_crc = crc32_be(0, ts->fw_data, ts->fw_size);
++	u8 buf[4];
++	u32 hwid;
++	int attempt, ret;
++
++	for (attempt = 0; attempt < 3; attempt++) {
++		size_t offset = 0;
++
++		if (attempt)
++			icnl9922c_hw_reset(ts);
++		ret = icnl9922c_enter_prog(ts);
++		if (ret)
++			continue;
++
++		ret = icnl9922c_drw_read(ts, ICNL9922C_HWID_REG, buf, sizeof(buf));
++		if (ret)
++			continue;
++		hwid = get_unaligned_le32(buf) & ICNL9922C_HWID_MASK;
++		if (hwid != ICNL9922C_HWID) {
++			ret = -ENODEV;
++			continue;
++		}
++
++		while (offset < ts->fw_size) {
++			size_t chunk = min_t(size_t, ICNL9922C_DRW_CHUNK,
++					     ts->fw_size - offset);
++
++			ret = icnl9922c_drw_write(ts, offset,
++						  ts->fw_data + offset, chunk);
++			if (ret)
++				break;
++			offset += chunk;
++		}
++		if (ret)
++			continue;
++
++		ret = icnl9922c_sram_crc(ts, ts->fw_size, &hwid);
++		if (ret)
++			continue;
++		if (hwid != fw_crc) {
++			dev_err(ts->dev, "SRAM CRC %#x does not match firmware %#x\n",
++				hwid, fw_crc);
++			ret = -EIO;
++			continue;
++		}
++
++		ret = icnl9922c_drw_writel(ts, ICNL9922C_CRC_MAGIC_ADDR,
++					   ICNL9922C_CRC_MAGIC);
++		if (!ret)
++			ret = icnl9922c_drw_writel(ts, ICNL9922C_CRC_VAL_ADDR,
++						   fw_crc);
++		if (!ret)
++			ret = icnl9922c_drw_writel(ts, ICNL9922C_CRC_LEN_ADDR,
++						   ts->fw_size);
++		if (!ret)
++			ret = icnl9922c_drw_writeb(ts, ICNL9922C_BOOT_MODE_REG,
++						   ICNL9922C_MODE_SRAM);
++		if (!ret)
++			return 0;
++	}
++
++	return ret ?: -EIO;
++}
++
++static irqreturn_t icnl9922c_irq(int irq, void *data)
++{
++	struct icnl9922c *ts = data;
++	struct icnl9922c_report report;
++	int ret, i;
++
++	guard(mutex)(&ts->lock);
++	if (!ts->running)
++		return IRQ_HANDLED;
++
++	ret = icnl9922c_tcs_read_1cs(ts, ICNL9922C_CMD_TP_DATA,
++				     &report, sizeof(report));
++	if (ret) {
++		dev_dbg_ratelimited(ts->dev, "failed to read touch data: %d\n", ret);
++		return IRQ_HANDLED;
++	}
++
++	if (!report.num || report.num > ICNL9922C_MAX_POINTS)
++		return IRQ_HANDLED;
++
++	for (i = 0; i < report.num; i++) {
++		const struct icnl9922c_point *point = &report.points[i];
++		bool active;
++
++		if (point->id >= ICNL9922C_MAX_POINTS)
++			continue;
++
++		active = point->event == ICNL9922C_EVENT_DOWN ||
++			 point->event == ICNL9922C_EVENT_MOVE ||
++			 point->event == ICNL9922C_EVENT_STAY;
++
++		input_mt_slot(ts->input, point->id);
++		if (!input_mt_report_slot_state(ts->input, MT_TOOL_FINGER, active))
++			continue;
++
++		touchscreen_report_pos(ts->input, &ts->props,
++				       le16_to_cpu(point->x),
++				       le16_to_cpu(point->y), true);
++		input_report_abs(ts->input, ABS_MT_TOUCH_MAJOR, point->pressure);
++		input_report_abs(ts->input, ABS_MT_PRESSURE, point->pressure);
++	}
++
++	input_mt_sync_frame(ts->input);
++	input_sync(ts->input);
++	return IRQ_HANDLED;
++}
++
++static int icnl9922c_input_init(struct icnl9922c *ts, u16 fwid, u16 fwver,
++				u16 res_x, u16 res_y)
++{
++	struct device *dev = ts->dev;
++	u32 x_mm = 0, y_mm = 0;
++	int ret;
++
++	if (ts->input)
++		return 0;
++
++	ts->input = devm_input_allocate_device(dev);
++	if (!ts->input)
++		return -ENOMEM;
++
++	ts->input->name = "Chipone ICNL9922C Touchscreen";
++	ts->input->id.bustype = BUS_SPI;
++
++	touchscreen_parse_properties(ts->input, true, &ts->props);
++	if (!ts->props.max_x)
++		ts->props.max_x = res_x ? res_x - 1 : 1079;
++	if (!ts->props.max_y)
++		ts->props.max_y = res_y ? res_y - 1 : 2459;
++
++	input_set_abs_params(ts->input, ABS_MT_POSITION_X, 0, ts->props.max_x, 0, 0);
++	input_set_abs_params(ts->input, ABS_MT_POSITION_Y, 0, ts->props.max_y, 0, 0);
++	input_set_abs_params(ts->input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
++	input_set_abs_params(ts->input, ABS_MT_PRESSURE, 0, 255, 0, 0);
++
++	if (!device_property_read_u32(dev, "touchscreen-x-mm", &x_mm) && x_mm)
++		input_abs_set_res(ts->input,
++				  ts->props.swap_x_y ? ABS_MT_POSITION_Y : ABS_MT_POSITION_X,
++				  DIV_ROUND_CLOSEST(ts->props.max_x + 1, x_mm));
++	if (!device_property_read_u32(dev, "touchscreen-y-mm", &y_mm) && y_mm)
++		input_abs_set_res(ts->input,
++				  ts->props.swap_x_y ? ABS_MT_POSITION_X : ABS_MT_POSITION_Y,
++				  DIV_ROUND_CLOSEST(ts->props.max_y + 1, y_mm));
++
++	ret = input_mt_init_slots(ts->input, ICNL9922C_MAX_POINTS,
++				  INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
++	if (ret) {
++		dev_err(dev, "failed to init MT slots: %d\n", ret);
++		ts->input = NULL;
++		return ret;
++	}
++
++	irq_set_status_flags(ts->spi->irq, IRQ_DISABLE_UNLAZY);
++	ret = devm_request_threaded_irq(dev, ts->spi->irq, NULL, icnl9922c_irq,
++					IRQF_ONESHOT | IRQF_NO_AUTOEN,
++					dev_name(dev), ts);
++	if (ret) {
++		dev_err(dev, "failed to request IRQ %d: %d\n", ts->spi->irq, ret);
++		ts->input = NULL;
++		return ret;
++	}
++
++	ret = input_register_device(ts->input);
++	if (ret) {
++		dev_err(dev, "failed to register input device: %d\n", ret);
++		devm_free_irq(dev, ts->spi->irq, ts);
++		ts->input = NULL;
++		return ret;
++	}
++
++	dev_info(dev, "Chipone ICNL9922C fwid %#06x fwver %#06x (%ux%u)\n",
++		 fwid, fwver, ts->props.max_x + 1, ts->props.max_y + 1);
++	return 0;
++}
++
++static void icnl9922c_fw_work(struct work_struct *work)
++{
++	struct icnl9922c *ts = container_of(work, struct icnl9922c, fw_work);
++	u8 buf[10];
++	u16 fwid = 0, fwver = 0, res_x = 0, res_y = 0;
++	int ret, i;
++
++	guard(mutex)(&ts->lock);
++	if (ts->running)
++		return;
++
++	ret = icnl9922c_upload(ts);
++	if (ret) {
++		dev_err(ts->dev, "failed to upload SRAM firmware: %d\n", ret);
++		return;
++	}
++	msleep(40);
++
++	for (i = 0; i < 5; i++) {
++		ret = icnl9922c_tcs_read(ts, ICNL9922C_CMD_FW_ID, buf, 4);
++		if (!ret) {
++			fwid = get_unaligned_le16(buf);
++			if (fwid && fwid != 0xffff)
++				break;
++		}
++		msleep(30);
++	}
++	if (!fwid || fwid == 0xffff) {
++		dev_err(ts->dev, "firmware did not enter TCS mode: %d\n", ret);
++		return;
++	}
++
++	for (i = 0; i < 3; i++) {
++		ret = icnl9922c_tcs_read(ts, ICNL9922C_CMD_FW_VER, buf, 4);
++		if (!ret) {
++			fwver = get_unaligned_le16(buf);
++			break;
++		}
++		usleep_range(1000, 2000);
++	}
++
++	if (!icnl9922c_tcs_read(ts, ICNL9922C_CMD_XY_INFO, buf, 10)) {
++		res_x = get_unaligned_le16(buf);
++		res_y = get_unaligned_le16(buf + 2);
++	}
++
++	ret = icnl9922c_input_init(ts, fwid, fwver, res_x, res_y);
++	if (ret) {
++		dev_err(ts->dev, "failed to register input device: %d\n", ret);
++		return;
++	}
++
++	ts->running = true;
++	if (!ts->irq_enabled) {
++		irq_set_irqchip_state(ts->spi->irq, IRQCHIP_STATE_PENDING, false);
++		enable_irq(ts->spi->irq);
++		ts->irq_enabled = true;
++	}
++}
++
++static int icnl9922c_panel_prepared(struct drm_panel_follower *follower)
++{
++	struct icnl9922c *ts = container_of(follower, struct icnl9922c, follower);
++
++	schedule_work(&ts->fw_work);
++	return 0;
++}
++
++static int icnl9922c_panel_unpreparing(struct drm_panel_follower *follower)
++{
++	struct icnl9922c *ts = container_of(follower, struct icnl9922c, follower);
++	bool disable = false;
++
++	cancel_work_sync(&ts->fw_work);
++
++	scoped_guard(mutex, &ts->lock) {
++		ts->running = false;
++		if (ts->irq_enabled) {
++			ts->irq_enabled = false;
++			disable = true;
++		}
++	}
++
++	/* Synchronize with the threaded IRQ handler without holding the lock. */
++	if (disable)
++		disable_irq(ts->spi->irq);
++
++	scoped_guard(mutex, &ts->lock) {
++		if (ts->input) {
++			input_mt_sync_frame(ts->input);
++			input_sync(ts->input);
++		}
++	}
++	return 0;
++}
++
++static const struct drm_panel_follower_funcs icnl9922c_follower_funcs = {
++	.panel_prepared = icnl9922c_panel_prepared,
++	.panel_unpreparing = icnl9922c_panel_unpreparing,
++};
++
++static int icnl9922c_probe(struct spi_device *spi)
++{
++	struct device *dev = &spi->dev;
++	const char *fw_name;
++	const struct firmware *fw;
++	struct icnl9922c *ts;
++	int ret;
++
++	if (spi->irq <= 0)
++		return dev_err_probe(dev, -EINVAL, "missing IRQ\n");
++
++	ts = devm_kzalloc_obj(dev, *ts);
++	if (!ts)
++		return -ENOMEM;
++	ts->spi = spi;
++	ts->dev = dev;
++
++	ts->tx_buf = devm_kzalloc(dev, ICNL9922C_XFER_SIZE, GFP_KERNEL);
++	ts->rx_buf = devm_kzalloc(dev, ICNL9922C_XFER_SIZE, GFP_KERNEL);
++	if (!ts->tx_buf || !ts->rx_buf)
++		return -ENOMEM;
++
++	ret = devm_mutex_init(dev, &ts->lock);
++	if (ret)
++		return ret;
++
++	spi->mode = SPI_MODE_0;
++	spi->bits_per_word = 8;
++	if (!spi->max_speed_hz)
++		spi->max_speed_hz = 3000000;
++	if (!spi->cs_setup.value) {
++		spi->cs_setup.value = 350;
++		spi->cs_setup.unit = SPI_DELAY_UNIT_NSECS;
++	}
++	if (!spi->cs_hold.value) {
++		spi->cs_hold.value = 350;
++		spi->cs_hold.unit = SPI_DELAY_UNIT_NSECS;
++	}
++	if (!spi->cs_inactive.value) {
++		spi->cs_inactive.value = 350;
++		spi->cs_inactive.unit = SPI_DELAY_UNIT_NSECS;
++	}
++	ret = spi_setup(spi);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to set up SPI\n");
++
++	ts->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(ts->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(ts->reset_gpio),
++				     "failed to get reset GPIO\n");
++
++	if (device_property_read_string(dev, "firmware-name", &fw_name))
++		fw_name = ICNL9922C_DEFAULT_FW;
++
++	ret = request_firmware(&fw, fw_name, dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to request firmware %s\n", fw_name);
++
++	ts->fw_data = devm_kmemdup(dev, fw->data, fw->size, GFP_KERNEL);
++	ts->fw_size = fw->size;
++	release_firmware(fw);
++	if (!ts->fw_data)
++		return -ENOMEM;
++
++	ret = devm_work_autocancel(dev, &ts->fw_work, icnl9922c_fw_work);
++	if (ret)
++		return ret;
++
++	spi_set_drvdata(spi, ts);
++
++	if (drm_is_panel_follower(dev)) {
++		ts->follower.funcs = &icnl9922c_follower_funcs;
++		ret = devm_drm_panel_add_follower(dev, &ts->follower);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to register panel follower\n");
++		return 0;
++	}
++
++	icnl9922c_hw_reset(ts);
++	schedule_work(&ts->fw_work);
++	return 0;
++}
++
++static const struct of_device_id icnl9922c_of_match[] = {
++	{ .compatible = "chipone,icnl9922c-ts" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, icnl9922c_of_match);
++
++static const struct spi_device_id icnl9922c_spi_ids[] = {
++	{ "icnl9922c-ts" },
++	{ }
++};
++MODULE_DEVICE_TABLE(spi, icnl9922c_spi_ids);
++
++static struct spi_driver icnl9922c_driver = {
++	.driver = {
++		.name = "chipone-icnl9922c",
++		.of_match_table = icnl9922c_of_match,
++	},
++	.probe = icnl9922c_probe,
++	.id_table = icnl9922c_spi_ids,
++};
++module_spi_driver(icnl9922c_driver);
++
++MODULE_AUTHOR("Miao Defang <dfmiao@chiponeic.com>, Diky Vinus <dikyvinus@gmail.com>");
++MODULE_DESCRIPTION("Chipone ICNL9922C SPI TDDI touchscreen driver");
++MODULE_LICENSE("GPL");
+-- 
+2.47.3
+

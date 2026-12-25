@@ -1,0 +1,43 @@
+From: sysretq0 <sysretq0@proton.me>
+Date: Wed, 25 Nov 2026 13:04:16 +0000
+Subject: [PATCH 07/13] dt-bindings: sound: mediatek: allow eFuse cells in mt6358-accdet
+
+Allow optional eFuse nvmem-cells in mediatek,mt6358-accdet.yaml.
+Split out of the old combined nvmem/thermal bindings patch during
+consolidation; the nvmem parts moved to patches/nvmem and the
+thermal part to patches/thermal.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ ...evicetree/bindings/sound/mediatek,mt6358-accdet.yaml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+), 0 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
+index 6142c4b..5fd7b16 100644
+--- a/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
+@@ -93,6 +93,23 @@ properties:
+     minItems: 5
+     maxItems: 5
+ 
++  nvmem-cells:
++    minItems: 1
++    maxItems: 4
++    description:
++      Optional PMIC eFuse calibration cells for AUXADC offset, moisture
++      compensation, and 4-key fallback thresholds.
++
++  nvmem-cell-names:
++    minItems: 1
++    maxItems: 4
++    items:
++      enum:
++        - accdet-offset
++        - four-key
++        - moisture-vdd
++        - moisture-offset
++
+ required:
+   - compatible
+ 

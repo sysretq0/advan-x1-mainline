@@ -18,10 +18,11 @@
 #include <dt-bindings/reset/mt6789-resets.h>
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/pinctrl/mt65xx.h>
-#include <dt-bindings/pinctrl/mt6789-pinfunc.h>
-#include <dt-bindings/power/mt6789-power.h>
+#include <dt-bindings/pinctrl/mediatek,mt6789-pinfunc.h>
+#include <dt-bindings/power/mediatek,mt6789-power.h>
 #include <dt-bindings/thermal/thermal.h>
 #include <dt-bindings/thermal/mediatek,lvts-thermal.h>
+#include <dt-bindings/gce/mt6789-gce.h>
 
 / {
 	compatible = "mediatek,mt6789";
@@ -770,6 +771,7 @@
 			compatible = "mediatek,mt6789-wdt", "mediatek,mt6589-wdt",
 				     "syscon", "simple-mfd";
 			reg = <0x00 0x10007000 0x00 0x100>;
+			timeout-sec = <31>;
 			#reset-cells = <1>;
 
 			reboot-mode {
@@ -788,7 +790,7 @@
 		};
 
 		keyboard: keyboard@10010000 {
-			compatible = "mediatek,mt6779-keypad";
+			compatible = "mediatek,mt6789-keypad", "mediatek,mt6779-keypad";
 			reg = <0x00 0x10010000 0x00 0x1000>;
 			interrupts = <GIC_SPI 106 IRQ_TYPE_EDGE_RISING>;
 			clocks = <&clk26m>;
@@ -814,14 +816,24 @@
 			status = "disabled";
 		};
 
+		gce: mailbox@10228000 {
+			compatible = "mediatek,mt6789-gce";
+			reg = <0 0x10228000 0 0x4000>;
+			interrupts = <GIC_SPI 235 IRQ_TYPE_LEVEL_HIGH>;
+			#mbox-cells = <2>;
+			clocks = <&infracfg_ao CLK_IFRAO_GCE>;
+		};
+
 		pwrap: pwrap@10026000 {
-			compatible = "mediatek,mt6789-pwrap", "syscon";
+			compatible = "mediatek,mt6789-pwrap";
 			reg = <0x00 0x10026000 0x00 0x1000>;
 			reg-names = "pwrap";
 			interrupts = <GIC_SPI 252 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&infracfg_ao CLK_IFRAO_PMIC_AP>,
-				 <&infracfg_ao CLK_IFRAO_PMIC_TMR>;
-			clock-names = "spi", "wrap";
+				 <&infracfg_ao CLK_IFRAO_PMIC_TMR>,
+				 <&topckgen CLK_TOP_PWRAP_ULPOSC_SEL>,
+				 <&topckgen CLK_TOP_OSC_D10>;
+			clock-names = "spi", "wrap", "ulposc", "ulposc_osc";
 			status = "disabled";
 		};
 
@@ -852,6 +864,22 @@
 			clocks = <&infracfg_ao CLK_IFRAO_CCIF2_AP>,
 				 <&infracfg_ao CLK_IFRAO_CCIF2_MD>;
 			clock-names = "ccif2-ap", "ccif2-md";
+			status = "disabled";
+		};
+
+		scp: scp@10500000 {
+			compatible = "mediatek,mt6789-scp";
+			reg = <0 0x10500000 0 0xc0000>,
+			      <0 0x10721000 0 0x1000>,
+			      <0 0x10730000 0 0x3000>,
+			      <0 0x10740000 0 0x1000>,
+			      <0 0x107a5080 0 0x100>;
+			reg-names = "sram", "clk", "core0", "core1", "sys";
+			clocks = <&topckgen CLK_TOP_SCP_SEL>;
+			clock-names = "scp";
+			memory-region = <&scp_mem>;
+			firmware-name = "mediatek/mt6789/scp_rv55.bin",
+					"mediatek/mt6789/scp_rv55_dram.bin";
 			status = "disabled";
 		};
 
@@ -896,7 +924,7 @@
 		};
 
 		auxadc: auxadc@11001000 {
-			compatible = "mediatek,mt6765-auxadc";
+			compatible = "mediatek,mt6789-auxadc", "mediatek,mt6765-auxadc";
 			reg = <0x00 0x11001000 0x00 0x1000>;
 			clocks = <&infracfg_ao CLK_IFRAO_AUXADC>;
 			clock-names = "main";
@@ -908,7 +936,7 @@
 			reg = <0x00 0x1100b000 0x00 0x1000>;
 			interrupts = <GIC_SPI 201 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&infracfg_ao CLK_IFRAO_THERM>;
-			resets = <&infracfg_ao MT6789_INFRA_RST0_THERM_CTRL_SWRST>;
+			resets = <&infracfg_ao MT6789_INFRA_LVTS_AP_SWRST>;
 			nvmem-cells = <&lvts_e_data>;
 			nvmem-cell-names = "lvts-calib-data-1";
 			#thermal-sensor-cells = <1>;
@@ -1124,9 +1152,9 @@
 				      "ufsfde_ck", "ufs_ck";
 			freq-table-hz = <0 0>, <0 0>, <0 0>, <0 0>, <0 0>,
 					<0 0>, <0 0>;
-			resets = <&infracfg_ao MT6789_INFRA_RST1_UFS_SWRST>,
-				 <&infracfg_ao MT6789_INFRA_RST2_UFS_UNIPRO_SWRST>,
-				 <&infracfg_ao MT6789_INFRA_RST3_UFS_AES_SWRST>;
+			resets = <&infracfg_ao MT6789_INFRA_UFS_HCI_SWRST>,
+				 <&infracfg_ao MT6789_INFRA_UFS_UNIPRO_SWRST>,
+				 <&infracfg_ao MT6789_INFRA_UFS_AES_SWRST>;
 			reset-names = "hci_rst", "unipro_rst", "crypto_rst";
 			mediatek,ufs-disable-mcq;
 			status = "disabled";
@@ -1362,11 +1390,15 @@
 			reg = <0x00 0x14000000 0x00 0x1000>;
 			#clock-cells = <1>;
 			#reset-cells = <1>;
+			mboxes = <&gce 0 CMDQ_THR_PRIO_4>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 		};
 
 		disp_mutex: mutex@14001000 {
 			compatible = "mediatek,mt6789-disp-mutex";
 			reg = <0x00 0x14001000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x1000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_DISP_STREAM_DONE_ENG_EVENT_0>;
 			clocks = <&mmsys CLK_MM_DISP_MUTEX0>;
 			interrupts = <GIC_SPI 285 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1411,6 +1443,7 @@
 		ovl0: ovl@14005000 {
 			compatible = "mediatek,mt6789-disp-ovl", "mediatek,mt8192-disp-ovl";
 			reg = <0x00 0x14005000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_OVL0>;
 			interrupts = <GIC_SPI 287 IRQ_TYPE_LEVEL_HIGH>;
 			iommus = <&disp_iommu M4U_PORT_L0_OVL_RDMA0_HDR>,
@@ -1421,6 +1454,7 @@
 		rdma0: rdma@14007000 {
 			compatible = "mediatek,mt6789-disp-rdma", "mediatek,mt8183-disp-rdma";
 			reg = <0x00 0x14007000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x7000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_RDMA0>;
 			interrupts = <GIC_SPI 289 IRQ_TYPE_LEVEL_HIGH>;
 			iommus = <&disp_iommu M4U_PORT_L1_DISP_RDMA0>;
@@ -1430,6 +1464,7 @@
 		color0: color@14009000 {
 			compatible = "mediatek,mt6789-disp-color", "mediatek,mt8173-disp-color";
 			reg = <0x00 0x14009000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x9000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_COLOR0>;
 			interrupts = <GIC_SPI 291 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1438,6 +1473,7 @@
 		ccorr0: ccorr@1400b000 {
 			compatible = "mediatek,mt6789-disp-ccorr", "mediatek,mt8192-disp-ccorr";
 			reg = <0x00 0x1400b000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xb000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_CCORR0>;
 			interrupts = <GIC_SPI 292 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1446,6 +1482,7 @@
 		aal0: aal@1400c000 {
 			compatible = "mediatek,mt6789-disp-aal", "mediatek,mt8183-disp-aal";
 			reg = <0x00 0x1400c000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xc000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_AAL0>;
 			interrupts = <GIC_SPI 294 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1454,6 +1491,7 @@
 		gamma0: gamma@1400d000 {
 			compatible = "mediatek,mt6789-disp-gamma", "mediatek,mt8195-disp-gamma";
 			reg = <0x00 0x1400d000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xd000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_GAMMA0>;
 			interrupts = <GIC_SPI 295 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1463,6 +1501,7 @@
 			compatible = "mediatek,mt6789-disp-postmask",
 				     "mediatek,mt8192-disp-postmask";
 			reg = <0x00 0x1400e000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xe000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_POSTMASK0>;
 			interrupts = <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1471,6 +1510,7 @@
 		dither0: dither@1400f000 {
 			compatible = "mediatek,mt6789-disp-dither", "mediatek,mt8183-disp-dither";
 			reg = <0x00 0x1400f000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xf000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_DITHER0>;
 			interrupts = <GIC_SPI 297 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -1479,6 +1519,7 @@
 		dsc0: dsc@14012000 {
 			compatible = "mediatek,mt6789-disp-dsc", "mediatek,mt8195-disp-dsc";
 			reg = <0x00 0x14012000 0x00 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x12000 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_DSC_WRAP0>;
 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
