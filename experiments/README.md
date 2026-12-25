@@ -15,16 +15,18 @@ Actions on `mt6789-linux-v2`. When PR #3 merges, the forwarding
 workflow is replaced by the branch's own `experiments.yml`.
 
 - `minimal_quirk`: applies `minimal-quirk.patch` after the series.
-  End state Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass datapath: Q01 bgclr, Q02 DSC
+  End state Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass datapath: Q01 bgclr, Q02 DSC
   force-commit/obuf, Q03 postmask/dither relay, Q06 gamma/COLOR/CCORR/AAL relay
-  (already kept under shadow bypass; naming it is not a new
-  kernel change vs the Q01 set), Q08 ULPS sleepout
-  and Q12 SMI common init kept, Q09 equivalents removed, bypass_shadow/
+  (already kept under shadow bypass; naming it was not a new
+  kernel change vs the Q01 set), Q08 ULPS sleepout,
+  Q12 SMI common init and Q14 panel prepare/unprepare delays kept,
+  Q09 equivalents removed, Q13 I2C dma_sync ditched as suspect
+  harmful, bypass_shadow/
   force_relay/cold-start datapath flags kept, other quirks ditched.
   Counted boots: picture / TPS65132 probe / vblank rate vs baseline.
   Note: non-Q v2 extras stay (TPS sync, DSI runtime-PM, mutex/mmsys
   restore, SMI sub-common init, CMDQ wiring), so this is
-  Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass plus those, not in isolation.
+  Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those, not in isolation.
 - `scp_enable`: merges `config/extra/scp-enable.configfrag`
   (CONFIG_REMOTEPROC, CONFIG_MTK_SCP_RV55). DTS node is already
   status="okay". Firmware `mediatek/mt6789/scp_rv55.bin` and
