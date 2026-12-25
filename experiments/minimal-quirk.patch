@@ -1,17 +1,20 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q08+Q10+Q11+Q12+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
+End state: Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
-Shadow bypass, Q02 DSC and Q08 ULPS were not enough
-(lit-but-blank, vblank timeout, also on passthrough), so Q12
-SMI common init is kept as the next single variable. Bootloader
+Shadow bypass, Q02 DSC, Q08 ULPS and Q12 SMI were not enough
+(lit-but-blank, vblank timeout, also on passthrough; IOMMU
+larb0 port2 splash faults are weak evidence, seen on working
+boots too), so Q03 postmask/dither relay is kept as the next
+single variable: postmask sits in the datapath between OVL
+and DSI, wrong relay mode can stall frame completion. Bootloader
 state is irrelevant: passthrough without bl2_ext display init
 works on full v2.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
@@ -21,6 +24,9 @@ are removed, restoring upstream-base behavior where one exists.
 Kept:
   Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT in
        mtk_dsc_start stays (unconditional in v2), untouched.
+  Q03  postmask_ext_cfg stays true (drm/0014,0015) and dither
+       bypass_shadow stays true; upstream DITHER_RELAY_MODE/
+       POSTMASK_RELAY_MODE writes remain, untouched.
   Q08  need_sleepout_ulps stays true, lane_ready clk_hs stays,
        PHY power_on_signal stays clock-lane mode only with lanes
        SW-isolated until ULPS sleepout releases them, untouched.
@@ -39,9 +45,6 @@ Kept:
 
 Ditched:
   Q01  crtc head bgclr_in_off (drm/0012).
-  Q03  postmask_ext_cfg off (drm/0014,0015); dither bypass_shadow
-       kept, see above. Upstream DITHER_RELAY_MODE/
-       POSTMASK_RELAY_MODE writes remain.
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
        the poweron bootloader MODE-stop branch, clk_hs and INTEN/
        INTSTA clear from drm/0012; upstream reset+set_cmd_mode kept.
@@ -61,7 +64,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
+  Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -83,27 +86,6 @@ index d263cf992..12810cf61 100644
  			mtk_ddp_comp_bgclr_in_on(comp);
  
  		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
-diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index 674713db6..a0bb65495 100644
---- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-@@ -1001,14 +1001,14 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
- }
- 
- static const struct mtk_ddp_comp_data mt6789_dither_driver_data = {
- 	.bypass_shadow = true,
- };
- 
- static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
- 	.need_obuf_sw = true,
- };
- 
- static const struct mtk_ddp_comp_data mt6789_postmask_driver_data = {
--	.postmask_ext_cfg = true,
-+	.postmask_ext_cfg = false,
- };
- 
- static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
 index 677821aa4..cbbb7c63e 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
