@@ -1,21 +1,23 @@
-Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass only
+Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q01 + Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
+End state: Q01 + Q02 + Q03 + Q06 + Q08 + Q10 + Q11 + Q12 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
-Shadow bypass, Q02 DSC, Q08 ULPS, Q12 SMI and Q03
-postmask/dither relay were not enough (lit-but-blank, vblank
-timeout, also on passthrough; IOMMU larb0 port2 splash faults
-are weak evidence, seen on working boots too), so Q01 bgclr
-is kept as the next single variable: crtc head bgclr_in_off
-is in the datapath head, wrong background-clear input state
-can stall frame completion. Bootloader
+Shadow bypass, Q02 DSC, Q08 ULPS, Q12 SMI, Q03
+postmask/dither relay and Q01 bgclr were not enough
+(lit-but-blank, vblank timeout, also on passthrough).
+Q06 gamma relay is now named explicitly, but it is not a
+new kernel change: gamma GAMMA_RELAY_MODE else-branch and
+the Q06 COLOR/CCORR/AAL bypass/relay items were already
+kept untouched under shadow bypass since that step, so
+this set is kernel-identical to the Q01 set that failed.
+Rebuilding/booting it again tests nothing new. Bootloader
 state is irrelevant: passthrough without bl2_ext display init
 works on full v2.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
@@ -36,14 +38,18 @@ Kept:
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
   Q11  mtk_iommu reg->saved restore (smi-iommu/0001), untouched.
-  Shadow-bypass datapath (the shadow parts of Q03/Q04/Q05/Q06):
-       dither/COLOR/CCORR/AAL bypass_shadow stays true, OVL
+  Q06  gamma GAMMA_RELAY_MODE else-branch stays, COLOR
+       bypass_shadow (CM1/CM2 clear, COLOR_OUT_SEL),
+       CCORR/AAL bypass_shadow
+       and relay defaults stay, untouched. Already kept
+       under shadow bypass; naming it changes no code.
+  Shadow-bypass datapath (the shadow parts of Q03/Q04/Q05):
+       dither bypass_shadow stays true, OVL
        bypass_shadow + force_relay_mode stay true (relay/GCLAST/
        clamp/burst16/GDRDY/GMC/FIFO golden and probe splash halt
        stay gated on), RDMA bypass_shadow (incl. soft reset) +
        zero_fifo_threshold + mt6789_cold_start GMC/SRAM writes stay,
-       gamma relay-default else-branch stays. These files are
-       untouched by this patch.
+       These files are untouched by this patch.
 
 Ditched:
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
@@ -65,7 +71,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q01+Q02+Q03+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
+  Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       minimal_quirk:
-        description: 'Minimal display quirks (Q01+Q02+Q03+Q08+Q10+Q11+Q12+shadow bypass, Q09 removed)'
+        description: 'Minimal display quirks (Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+shadow bypass, Q09 removed)'
         type: boolean
         default: false
       scp_enable:
