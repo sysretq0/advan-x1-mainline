@@ -1,13 +1,14 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass (add back Q03/Q12)
+Subject: [EXPERIMENT] MT6789 display: Q01+Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass (add back Q01)
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + Q14 + the
+End state: Q01 + Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + Q14 + the
 shadow-bypass datapath mechanism (shadow bypass includes Q06
-gamma/COLOR/CCORR/AAL). Only Q01/Q09/Q13 removed.
+gamma/COLOR/CCORR/AAL). Only Q09/Q13 removed. This restores the
+first-success cumulative set.
 
 First success was the Q14 cumulative set
 Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass, Q09/Q13
@@ -17,18 +18,23 @@ a8cf4016a55d48cabf04bd9c36123970 showed static TV noise then
 froze; journal shows DSI bound, fb0 created, 38 vblank timeouts
 from the first fbcon commit, no TPS/panel/DSI/IOMMU error. So at
 least one batch-removed piece is needed for frame completion.
-Adding back Q02 DSC and Q08 ULPS (v2 2207361) also failed.
-This step adds back Q03 postmask and Q12 SMI as well, leaving
-only Q01 bgclr removed from the successful cumulative set. If
-it succeeds counted boots, Q01 is a passenger and next is
-removing Q03 or Q12 singly; if it fails, either Q01 matters or
-the Q14 success was intermittent. Passthrough display works on
+Adding back Q02 DSC and Q08 ULPS (v2 2207361) also failed, and
+adding back Q03 postmask and Q12 SMI too (v2 8a1897b, only Q01
+removed) also failed. This step adds back Q01 bgclr as well,
+restoring the exact first-success cumulative set. If it succeeds
+counted boots, Q01 is necessary in combination with the rest and
+removing pieces singly can resume from a known-good set; if it
+fails, the Q14 success was intermittent and the set is still
+unreliable. Passthrough display works on
 full v2, so bootloader/handover state is not a variable.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
 
 Kept:
+  Q01  crtc head bgclr_in_off stays (mtk_crtc.c untouched by
+       this patch). Added back: it was the only remaining
+       difference from the first-success cumulative set.
   Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT write in
        mtk_dsc_start stays (unconditional in v2).
   Q03  postmask_ext_cfg stays true (mtk_ddp_comp.c untouched by
@@ -59,9 +65,6 @@ Kept:
        gamma relay-default else-branch stays. These files are
        untouched by this patch.
 
-Ditched (only batch-removed piece not added back):
-  Q01  crtc head bgclr_in_off (drm/0012).
-
 Ditched (already removed before first success, stay removed):
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
        the poweron bootloader MODE-stop branch, clk_hs and INTEN/
@@ -80,7 +83,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those v2
+  Q01+Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those v2
   extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
@@ -88,20 +91,6 @@ Verified: git apply --check against a clean applied v2 tree
 and applied end-state flag check. No build or boot test was run for
 this experiment patch.
 ---
-diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
---- a/drivers/gpu/drm/mediatek/mtk_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -418,9 +418,7 @@
- 
- 		mtk_ddp_comp_set_dsc(comp, dsc);
- 
--		if (i == 0)
--			mtk_ddp_comp_bgclr_in_off(comp);
--		else if (i == 1)
-+		if (i == 1)
- 			mtk_ddp_comp_bgclr_in_on(comp);
- 
- 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
