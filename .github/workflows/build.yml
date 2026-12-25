@@ -16,6 +16,7 @@ on:
       - 'scripts/setup-google-clang.sh'
       - 'scripts/toolchain-env.sh'
       - '.github/workflows/build.yml'
+      - 'experiments/**'
   pull_request:
     branches: [ main, master ]
     paths:
@@ -30,6 +31,7 @@ on:
       - 'scripts/build-initramfs.sh'
       - 'scripts/setup-google-clang.sh'
       - '.github/workflows/build.yml'
+      - 'experiments/**'
   workflow_dispatch:
     inputs:
       linux_ref:
@@ -52,6 +54,54 @@ on:
       extra_configfrags:
         description: 'Optional space-separated extra config fragments (e.g. config/extra/devmem-debug.configfrag)'
         required: false
+        default: ''
+      minimal_quirk:
+        description: 'Experiment: minimal display quirks (keep Q09-Q11 only)'
+        required: false
+        type: boolean
+        default: false
+      scp_enable:
+        description: 'Experiment: enable SCP RV55 remoteproc'
+        required: false
+        type: boolean
+        default: false
+      pmdomain_keep_active_off:
+        description: 'Experiment: pmdomain keep-active policy off'
+        required: false
+        type: boolean
+        default: false
+      artifact_name:
+        description: 'Artifact name override'
+        required: false
+        default: ''
+  workflow_call:
+    inputs:
+      linux_ref:
+        type: string
+        default: 'master'
+      compression:
+        type: string
+        default: 'gzip'
+      boot_mode:
+        type: string
+        default: 'auto'
+      use_ccache:
+        type: boolean
+        default: true
+      extra_configfrags:
+        type: string
+        default: ''
+      minimal_quirk:
+        type: boolean
+        default: false
+      scp_enable:
+        type: boolean
+        default: false
+      pmdomain_keep_active_off:
+        type: boolean
+        default: false
+      artifact_name:
+        type: string
         default: ''
 
 concurrency:
@@ -213,10 +263,23 @@ jobs:
             git apply --whitespace=nowarn "$GITHUB_WORKSPACE/patches/$rel"
           done < "$GITHUB_WORKSPACE/patches/series"
 
+      - name: Apply experiment patches
+        if: ${{ inputs.minimal_quirk || inputs.pmdomain_keep_active_off }}
+        run: |
+          cd "$GITHUB_WORKSPACE/linux"
+          if [ "${{ inputs.minimal_quirk }}" = "true" ]; then
+            echo "Applying experiments/minimal-quirk.patch..."
+            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/experiments/minimal-quirk.patch"
+          fi
+          if [ "${{ inputs.pmdomain_keep_active_off }}" = "true" ]; then
+            echo "Applying experiments/pmdomain-keep-active-off.patch..."
+            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/experiments/pmdomain-keep-active-off.patch"
+          fi
+
       - name: Configure kernel
         timeout-minutes: 5
         env:
-          EXTRA_CONFIGFRAGS: ${{ inputs.extra_configfrags }}
+          EXTRA_CONFIGFRAGS: ${{ inputs.extra_configfrags }} ${{ inputs.scp_enable && 'config/extra/scp-enable.configfrag' || '' }}
         run: |
           cd "$GITHUB_WORKSPACE/linux"
           make ARCH=arm64 defconfig
@@ -326,6 +389,16 @@ jobs:
           cat sha256sums.txt
           cat boot-manifest.json
 
+      - name: Record experiment combination
+        run: |
+          cat > "$GITHUB_WORKSPACE/build/experiment-info.txt" <<EOF
+          minimal_quirk=${{ inputs.minimal_quirk || false }}
+          scp_enable=${{ inputs.scp_enable || false }}
+          pmdomain_keep_active_off=${{ inputs.pmdomain_keep_active_off || false }}
+          series_commit=${{ github.sha }}
+          EOF
+          cat "$GITHUB_WORKSPACE/build/experiment-info.txt"
+
       - name: Compress artifacts into tar.xz
         timeout-minutes: 5
         run: |
@@ -333,14 +406,14 @@ jobs:
           XZ_OPT="-9e -T0" tar -cJf "$GITHUB_WORKSPACE/uboot-bundle.tar.xz" \
             advan-x1.itb boot.scr uEnv.txt boot-space1.img boot-manifest.json \
             space1 $([ -d space2 ] && echo space2) \
-            mt6789-advan-x1.dtb initramfs.cpio.gz sha256sums.txt
+            mt6789-advan-x1.dtb initramfs.cpio.gz sha256sums.txt experiment-info.txt
           ls -lh "$GITHUB_WORKSPACE/uboot-bundle.tar.xz"
 
       - name: Upload uboot-bundle.tar.xz artifact
         timeout-minutes: 15
         uses: actions/upload-artifact@v6
         with:
-          name: advan-x1-mainline-uboot
+          name: ${{ inputs.artifact_name || 'advan-x1-mainline-uboot' }}
           path: uboot-bundle.tar.xz
           if-no-files-found: error
           retention-days: 5
