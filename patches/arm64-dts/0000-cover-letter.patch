@@ -29,9 +29,8 @@ Deltas, both boot-needed, listed not hidden:
 - Patch 29: GCE mailbox node from phase3, enabling the
   binding, header and platform data from the display
   topic. The mailbox driver now probes. Phase3 display
-  CMDQ client properties (mboxes, mediatek,gce-client-reg)
-  are not taken; wiring display to CMDQ is a separate
-  boot-needed delta. The phase3 interrupt specifier had a
+  CMDQ client wiring (mboxes, mediatek,gce-client-reg,
+  gce-events) is taken with it; boot-needed. The phase3 interrupt specifier had a
   trailing zero cell that dtc warns on; the three-cell form
   used by every other node here is used instead.
 - Patch 30: SCP RV55 remoteproc node and board enable
