@@ -1,7 +1,7 @@
 From 1bb6494237cea871621c3bfddcbe2b9094f1be8a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:58 +0000
-Subject: [PATCH] dt-bindings: arm: mediatek: Add MT6789 SoC and Advan X1
+Subject: [PATCH 01/03] dt-bindings: arm: mediatek: Add MT6789 SoC and Advan X1
 
 Add the advan vendor prefix and document the advan,x1 board compatible
 for MediaTek MT6789.

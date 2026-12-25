@@ -60,13 +60,26 @@ _ck parent-name fix).
 ## Rules
 
 - One topic per directory, in dependency order in
-  `patches/series`, arm64-dts last. Cover letters
-  (`0000-*.patch`) are documentation, never applied.
-- All DTS lives in the arm64-dts topic, not as companions
-  in each subsystem topic. That is an acceptable queue,
-  not a submission series: no topic is testable standalone
-  with its DTS. Splitting DTS companions per subsystem is
-  deferred submission work.
+  `patches/series`. Cover letters (`0000-*.patch`) are
+  documentation, never applied.
+- DTS companions live at the end of each subsystem
+  topic; arm64-dts keeps only the SoC binding and the
+  SoC/board base patches. Display is split per
+  subsystem under `patches/display/` (soc, drm, phy,
+  panel, i2c, pwm, smi-iommu, mailbox, regulator),
+  each with its own cover letter. Both splits are
+  boundary-only (2026-12-25): application order in
+  `patches/series` and patch content are unchanged,
+  only directories and `[PATCH n/m]` numbering moved.
+  Proof: 184 patches apply cleanly onto `a79543c10b20`
+  before and after, full applied-tree sha256 manifest
+  (98,431 files) identical, board DTB identical at
+  56,864 bytes, sha256
+  `dfe5b5f11295ae17abf3ebfb408c82dd8a9a55afad32793eedcc55cfd1ef2670`,
+  DTS mirror zero drift. No boot test needed for the
+  reshape itself; the pre-reshape image was boot-tested
+  2026-12-25 (debounce mt6878 and CMDQ wiring included,
+  everything working).
 - Every behaviour-changing delta vs the old
   hardware-tested series is listed under "Boot testing",
   classified boot-needed or provably behavior-free.
@@ -87,7 +100,8 @@ _ck parent-name fix).
 ## Verification (2026-12-25, mt6789-linux-v2)
 
 - `patches/series` lists 184 patches, each exactly once,
-  every listed file exists, 27 cover letters excluded.
+  every listed file exists, cover letters excluded
+  (27 topic covers plus 9 display subtopic covers).
 - All 184 apply cleanly in series order onto
   `a79543c10b20` (git apply, no fuzz).
 - The applied kernel tree is byte-identical to the
@@ -137,7 +151,7 @@ Register data is still inherited and unproven.
 | input | 2 | fallback-only compatibles, identity asserted not proven |
 | adc | 3 | bindings split per device; MT6366=MT6358 and MT6789=MT6765 identities unproven |
 | mmc | 1 | binding only, fallback form; only mmc1 |
-| cpufreq | 0 + cover | record only; generic mediatek,cpufreq-hw DTS in arm64-dts |
+| cpufreq | 1 | DTS companion only; generic mediatek,cpufreq-hw |
 | soc (half) | 1 of 3 | socinfo is exact upstream form |
 | thermal (half) | 3 of 6 | LVTS binding, generic mechanisms, MT6789 data |
 | clk | 15 | per-subsystem tristates, single CLK_IS_CRITICAL (66M AP bus), phase3 _ck parent names; boot-tested 2026-12-25 |
@@ -147,8 +161,8 @@ Register data is still inherited and unproven.
 
 | Topic | Patches | Notes |
 |---|---|---|
-| display | 43 | DDP per-component split sound; one topic spanning drm/phy/panel/i2c/pwm/iommu/mailbox/SMI/regulator, quirk layer parked in effect, PHY split into per-SoC file with old content verbatim in batch 2 |
-| arm64-dts | 30 | placement shaped, old node set; Makefile entry since batch 1 |
+| display | 43 + 2 DTS | split per subsystem (soc/drm/phy/panel/i2c/pwm/smi-iommu/mailbox/regulator) with DTS companions in drm and mailbox; DDP per-component split sound, quirk layer parked in effect, PHY per-SoC file with old content verbatim |
+| arm64-dts | 3 | SoC binding and SoC/board base only; per-topic DTS companions moved into subsystem topics, boundary-only |
 | touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
 | power | 9 | phase3 per-chip quirk split since batch 2, rename-first; real deltas boot-needed |
 

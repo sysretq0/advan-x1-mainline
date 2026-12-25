@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 02/30] arm64: dts: mediatek: add MT6789 SoC base device tree
+Subject: [PATCH 02/03] arm64: dts: mediatek: add MT6789 SoC base device tree
 
 CPU topology, GIC, PSCI, arch timer, fixed clocks and the
 soc container. Peripheral nodes land in the following

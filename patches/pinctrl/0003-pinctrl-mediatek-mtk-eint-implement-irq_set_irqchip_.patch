@@ -1,7 +1,7 @@
 From 5b7c4eb8ff4f5050ab1108ba68e056bb486128c8 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 23:31:43 +0700
-Subject: [PATCH 03/03] pinctrl: mediatek: mtk-eint: implement
+Subject: [PATCH 03/04] pinctrl: mediatek: mtk-eint: implement
  irq_set_irqchip_state
 
 Drivers with edge-triggered interrupts on MediaTek EINT pins (such as

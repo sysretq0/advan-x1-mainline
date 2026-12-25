@@ -1,7 +1,7 @@
 From 495e8ad92eef0985162d9a85c52598a192801439 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:28 +0000
-Subject: [PATCH 01/01] dt-bindings: mmc: mtk-sd: Add MT6789 compatible
+Subject: [PATCH 01/02] dt-bindings: mmc: mtk-sd: Add MT6789 compatible
 
 Document the MediaTek MT6789 MSDC host controller compatible string
 with mediatek,mt8183-mmc fallback.

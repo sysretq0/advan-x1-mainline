@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/01] rtc: mt6397: use 1968 year epoch offset (parked)
+Subject: [PATCH 00/02] rtc: mt6397: use 1968 year epoch offset (parked)
 
 Consolidation of the old 04-peripherals RTC patch into a
 topic series. Content is the old hardware-tested patch,

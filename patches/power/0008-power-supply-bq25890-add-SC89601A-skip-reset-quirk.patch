@@ -1,7 +1,7 @@
 From 18ff8e5e99ae03e9aa9bfdedfc5c9956ba104535 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sun, 20 Dec 2026 14:30:00 +0000
-Subject: [PATCH 08/09] power: supply: bq25890: add SC89601A skip-reset quirk
+Subject: [PATCH 08/10] power: supply: bq25890: add SC89601A skip-reset quirk
 
 Add a default-off per-chip quirk that applies the existing skip-reset
 behavior without requiring the linux,skip-reset property.  On boards

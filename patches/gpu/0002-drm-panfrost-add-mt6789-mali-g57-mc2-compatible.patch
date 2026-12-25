@@ -1,6 +1,6 @@
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:52 +0000
-Subject: [PATCH 02/02] drm/panfrost: add MT6789 Mali-G57 MC2 compatible
+Subject: [PATCH 02/03] drm/panfrost: add MT6789 Mali-G57 MC2 compatible
 
 Add mediatek,mt6789-mali match entry with GPU_QUIRK_FORCE_AARCH64_PGTABLE
 for the Mali-G57 MC2 Valhall GPU in MediaTek MT6789 (2 power domains,

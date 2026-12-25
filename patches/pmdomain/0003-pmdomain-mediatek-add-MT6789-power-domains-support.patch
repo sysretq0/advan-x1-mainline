@@ -1,7 +1,7 @@
 From 2f2b15991bb0f3cc1ca82aaa8531b612fcb662fe Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH 03/07] pmdomain: mediatek: add MT6789 power domains support
+Subject: [PATCH 03/08] pmdomain: mediatek: add MT6789 power domains support
 
 Add complete MT6789 SCPSYS power domain definitions (MD, CONN, MFG0-MFG3,
 ISP, IPE, VDEC, VENC, DISP, AUDIO, CAM, CAM_RAWA, CAM_RAWB) and explicit

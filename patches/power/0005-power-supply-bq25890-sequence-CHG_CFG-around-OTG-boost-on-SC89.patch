@@ -1,7 +1,7 @@
 From eb163e8e15028bf68c280da910863b00422c301f Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sun, 20 Dec 2026 14:15:00 +0000
-Subject: [PATCH 05/09] power: supply: bq25890: sequence CHG_CFG around OTG boost on SC89601A
+Subject: [PATCH 05/10] power: supply: bq25890: sequence CHG_CFG around OTG boost on SC89601A
 
 Add a default-off per-chip quirk that clears CHG_CONFIG before enabling
 OTG boost and restores it after disabling boost.  On the board VBUS does

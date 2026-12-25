@@ -1,7 +1,7 @@
 From 32c08066a61b21a45e545566cf2fe72677c4ed52 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:25 +0700
-Subject: [PATCH 10/12] ASoC: mediatek: mt8186: Restore MT6789 AFE across system
+Subject: [PATCH 10/13] ASoC: mediatek: mt8186: Restore MT6789 AFE across system
  sleep
 
 When the system enters s2idle while a PCM stream is open, the MT6789

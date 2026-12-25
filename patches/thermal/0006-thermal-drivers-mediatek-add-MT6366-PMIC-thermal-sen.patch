@@ -1,7 +1,7 @@
 From 8fd5bec9765c23d82889cd3ea81651311685f49c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
-Subject: [PATCH 06/06] thermal/drivers/mediatek: add MT6366 PMIC thermal sensor
+Subject: [PATCH 06/07] thermal/drivers/mediatek: add MT6366 PMIC thermal sensor
  driver
 
 Add a thermal sensor driver for the four on-die temperature

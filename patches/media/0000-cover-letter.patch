@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/04] media: mediatek: add MT6789 JPEG and VDEC support (parked)
+Subject: [PATCH 00/05] media: mediatek: add MT6789 JPEG and VDEC support (parked)
 
 MT6789 JPEG encoder binding, the generic JPEG DMA-mask
 patch, and the stateless VDEC binding and H.264 decoder.

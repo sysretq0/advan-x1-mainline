@@ -1,7 +1,7 @@
 From e859580b65fe90e35ca3c05605c241479402d658 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:32 +0000
-Subject: [PATCH 03/03] soc: mediatek: pwrap: add MT6789 and MT6366 slave support
+Subject: [PATCH 03/04] soc: mediatek: pwrap: add MT6789 and MT6366 slave support
 
 Add the MT6789 PMIC wrapper register map and platform data
 (PWRAP_CAP_ARB) and the MT6366 PMIC slave type (DEW register

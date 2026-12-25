@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/04] remoteproc: mediatek: add MT6789 SCP support (half-parked)
+Subject: [PATCH 00/06] remoteproc: mediatek: add MT6789 SCP support (half-parked)
 
 MT6789 SCP support, half-parked. Patches 1 and 2 are
 the phase3 RV55 remoteproc binding and driver. Patches

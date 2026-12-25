@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/18] net: wwan: add MediaTek MT6789 CCCI modem support (parked)
+Subject: [PATCH 00/19] net: wwan: add MediaTek MT6789 CCCI modem support (parked)
 
 Consolidation of the old 04-peripherals CCCI patches into
 a topic series: bindings, CCIF0 modem core, RPC responder,
@@ -8,7 +8,7 @@ bridge and DRD, WWAN AT port, DPMAIF/SMEM data path,
 suspend/resume wakeup, SRAM/reset readback, DPMAIF net_if
 IDs, IMSM/IPC/UART drain fixes, devm modernisation,
 ccci_aud speech bridge, debug-log trim, and the SoC-core
-split. DTS companions are in the arm64-dts topic.
+split. DTS companion is the last patch in this topic.
 
 PARKED. This is vendor-shaped bring-up scaffolding, not a
 mainline wwan driver: char-device bridges (/dev/ccci_fs,

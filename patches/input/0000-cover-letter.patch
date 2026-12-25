@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/02] Input: mediatek: MT6789 keys and keypad
+Subject: [PATCH 00/03] Input: mediatek: MT6789 keys and keypad
 
 Consolidation of the old input patch plus phase3 content
 taken under the 2026-12-25 policy (take phase3 where more

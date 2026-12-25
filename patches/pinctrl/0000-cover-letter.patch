@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] pinctrl: mediatek: add MT6789 pinctrl support
+Subject: [PATCH 00/04] pinctrl: mediatek: add MT6789 pinctrl support
 
 Phase3 tables/binding shape taken (shape-audit batch 2):
 separate eint_pins_mt6789[] with .eint_pin (upstream form;

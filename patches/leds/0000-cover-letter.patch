@@ -1,12 +1,12 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] leds: sgm3140: add Awinic AW3641E support
+Subject: [PATCH 00/04] leds: sgm3140: add Awinic AW3641E support
 
 Awinic AW3641E support in leds-sgm3140,
 reconsolidated after the shape audit: binding (including
 the two-GPIO interface description, formerly a duplicate
 0002 patch), then the generic optional vin-supply change
 as its own patch, then the AW3641E compatible. The board
-DTS node is in the arm64-dts topic. This is re-homed old
+DTS companion is the last patch in this topic. This is re-homed old
 content, not upstream-shaped beyond the binding.
 
 AI assistance: the original hardware-tested code in this

@@ -1,7 +1,7 @@
 From 8193603b398fdbd73dd309a696e470d7e8dbdbbe Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:29 +0700
-Subject: [PATCH 11/12] ASoC: codecs: mt6358-accdet: Modernize with Linux 7.4 devm
+Subject: [PATCH 11/13] ASoC: codecs: mt6358-accdet: Modernize with Linux 7.4 devm
  and cleanup helpers
 
 Convert mt6358-accdet.c to devm_kzalloc_obj(), devm_mutex_init(),

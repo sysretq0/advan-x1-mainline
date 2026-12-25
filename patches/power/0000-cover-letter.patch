@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/09] power: supply: add Southchip SC89601A charger support
+Subject: [PATCH 00/10] power: supply: add Southchip SC89601A charger support
 
 Phase3 shape taken (shape-audit batch 2): binding, then the
 rename-first per-chip quirk split. Patch 2 introduces

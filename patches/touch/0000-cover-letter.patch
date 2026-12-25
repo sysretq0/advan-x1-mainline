@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/02] Input: add Chipone ICNL9922C SPI TDDI touchscreen support
+Subject: [PATCH 00/03] Input: add Chipone ICNL9922C SPI TDDI touchscreen support
 
 Phase3 base taken (shape-audit batch 2). The earlier claim
 that phase3 lacks the ABBA, pending-IRQ and devm fixes was

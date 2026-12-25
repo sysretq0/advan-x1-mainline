@@ -1,7 +1,7 @@
 From ecaa00713b0e271bcc720413c60c1c3cde4c374a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 20:35:40 +0000
-Subject: [PATCH 09/18] net: wwan: mtk_ccci: Add DPMAIF v1 and SMEM UL WWAN data
+Subject: [PATCH 09/19] net: wwan: mtk_ccci: Add DPMAIF v1 and SMEM UL WWAN data
  plane
 
 Add the MT6789 DPMAIF v1 downlink DMA engine and SMEM uplink DRB data

@@ -1,7 +1,7 @@
 From 7994f748d943d128e7a7605a50f8e630a6c9a98d Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH 02/07] dt-bindings: mfd: mediatek: add MT6789 SCPSYS compatible
+Subject: [PATCH 02/08] dt-bindings: mfd: mediatek: add MT6789 SCPSYS compatible
 
 Add devicetree bindings and power domain ID header for the MediaTek
 MT6789 SCPSYS power controller.

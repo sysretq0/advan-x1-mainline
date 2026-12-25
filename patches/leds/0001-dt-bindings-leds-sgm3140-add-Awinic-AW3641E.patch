@@ -1,7 +1,7 @@
 From 58e1c6bb026a5a9fe53f8c2b80062887c9941d33 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:00:00 +0700
-Subject: [PATCH 01/03] dt-bindings: leds: sgm3140: add Awinic AW3641E
+Subject: [PATCH 01/04] dt-bindings: leds: sgm3140: add Awinic AW3641E
 
 Document the Awinic AW3641E LED torch/flash controller in
 the leds-sgm3140 binding, including its two-GPIO

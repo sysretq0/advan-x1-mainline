@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/43] drm/mediatek: add MT6789 display support
+Subject: [PATCH 00/00] drm/mediatek: add MT6789 display support (split record)
 
 Consolidation of the old 06-display group plus the display
 parts of 03-soc-power (mmsys, mutex, SMI, IOMMU) and
@@ -11,8 +11,15 @@ aal split out of the old combined pipeline patch), PHY,
 panel, DSI/DSC, support bus drivers, then the old proven
 fixes as their own patches. The phase3 mmsys clock patch
 is not repeated; it already landed in the clk topic. DTS
-companions landed in the arm64-dts consolidation
-(display patch 18 there, GCE node patch 29).
+companions are the last patches of the drm and
+mailbox subtopics. The 43 patches are split per
+subsystem under patches/display/: soc (6), drm (17
+plus DTS companion), phy (3), panel (2), i2c (3),
+pwm (2), smi-iommu (7), mailbox (2 plus GCE DTS
+node), regulator (1), each with its own cover
+letter. The split is boundary-only; application
+order, patch content, applied tree and DTB are
+unchanged.
 
 Content is the old hardware-tested series, not phase3
 content, where the two differ in behaviour: phase3 display
@@ -60,8 +67,10 @@ makes sense if the minimal-set experiment resumes here.
 Delta taken from phase3, behavior-free: GCE binding,
 mt6789-gce.h and mailbox platform data (patches 15 and
 33, regenerated for upstream mt6572-gce context). The
-board DTS had no GCE node; it landed as arm64-dts patch
-29 and enabling it is boot-needed. Those two patches keep their phase3
+board DTS had no GCE node; it landed as the mailbox
+subtopic DTS companion and enabling it was
+boot-needed (boot-tested 2026-12-25 with CMDQ
+wiring). Those two patches keep their phase3
 authorship, Diky Vinus <dikyvinus@gmail.com>, pending
 the author-identity decision; all other patches keep
 their old authorship as-is.

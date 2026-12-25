@@ -1,14 +1,14 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/00] arm64: dts: mediatek: MT6789 CPU DVFS (record only)
+Subject: [PATCH 00/01] arm64: dts: mediatek: MT6789 CPU DVFS (record only)
 
 Consolidation record for cpufreq. There is no applied
 patch in this topic: the CPU DVFS content is generic
-mediatek,cpufreq-hw DTS in the arm64-dts topic.
+mediatek,cpufreq-hw DTS companion in this topic.
 
 Correction to the earlier cover: the per-CPU
 #cooling-cells are in the SoC base DTS (arm64-dts patch
 2), not in the cpufreq extraction. The extraction
-(arm64-dts patch 16) carries the performance controller
+(patch 1 in this topic) carries the performance controller
 node, per-CPU performance-domains and CPU supplies,
 content unchanged. No content delta to take from
 phase3.

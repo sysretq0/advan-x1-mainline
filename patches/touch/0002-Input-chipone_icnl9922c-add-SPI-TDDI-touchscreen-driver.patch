@@ -1,7 +1,7 @@
 From 61ae2457506d9e5ae423b29dce1765d0c7ab7d37 Mon Sep 17 00:00:00 2001
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sat, 19 Dec 2026 05:31:41 +0000
-Subject: [PATCH 02/02] Input: chipone_icnl9922c - add SPI TDDI touchscreen driver
+Subject: [PATCH 02/03] Input: chipone_icnl9922c - add SPI TDDI touchscreen driver
 
 Add support for the Chipone ICNL9922C TDDI touchscreen controller. The
 controller is accessed over SPI, loads its volatile SRAM firmware via

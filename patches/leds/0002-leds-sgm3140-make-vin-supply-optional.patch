@@ -1,7 +1,7 @@
 From 579264aac10d9c7f152d170f691c179b611ffac0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:00:00 +0700
-Subject: [PATCH 02/03] leds: sgm3140: make vin-supply optional
+Subject: [PATCH 02/04] leds: sgm3140: make vin-supply optional
 
 Generic sgm3140 change, split out as its own patch: the
 binding does not require vin-supply, so use

@@ -1,7 +1,7 @@
 From 4e4bdb320bb8334dc01b9a7c7e35f9c3b1e16070 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Thu, 26 Nov 2026 10:45:01 +0000
-Subject: [PATCH 12/18] net: wwan: mtk_ccci: support all 21 DPMAIF net_if IDs and
+Subject: [PATCH 12/19] net: wwan: mtk_ccci: support all 21 DPMAIF net_if IDs and
  wwan0 rebinding
 
 MT6789 MOLY Gen95 dynamically assigns net_if IDs across 0..20 (matching

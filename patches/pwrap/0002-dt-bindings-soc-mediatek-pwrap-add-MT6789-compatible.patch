@@ -1,7 +1,7 @@
 From 1ff90b228029d0f790e1e71131a7e730de17d597 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:32 +0000
-Subject: [PATCH 02/03] dt-bindings: soc: mediatek: pwrap: add MT6789 compatible
+Subject: [PATCH 02/04] dt-bindings: soc: mediatek: pwrap: add MT6789 compatible
 
 Document the mediatek,mt6789-pwrap compatible in the
 MediaTek PMIC wrapper binding, in its final form: MT6789

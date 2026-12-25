@@ -1,7 +1,7 @@
 From a457548606e455f14e2ba99c496be71ccd948094 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 17:39:15 +0000
-Subject: [PATCH 03/18] net: wwan: mtk_ccci: Add CCCI RPC responder for MT6789
+Subject: [PATCH 03/19] net: wwan: mtk_ccci: Add CCCI RPC responder for MT6789
 
 Add Gen95 CCCI kernel RPC responder (ch=32 -> ch=33 over CCIF0 Q1) to
 unblock modem HS2 completion on MT6789 (Advan X1):

@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/01] dt-bindings: watchdog: mediatek: add MT6789 compatible
+Subject: [PATCH 00/02] dt-bindings: watchdog: mediatek: add MT6789 compatible
 
 Consolidation of the old 04-peripherals watchdog binding into
 a topic series. Content is the old hardware-tested patch
@@ -11,7 +11,7 @@ re-added to the fallback enum.
 
 Delta not taken: phase3 carries only the enum entry, without
 the syscon form or reboot-mode; the old binding is kept for
-zero diff. The DTS companion is in the arm64-dts topic.
+zero diff. The DTS companion is the last patch in this topic.
 
 Proof: applying patches/series onto the pinned baseline produces zero
 differing touched files vs the pre-consolidation applied tree,

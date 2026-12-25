@@ -1,7 +1,7 @@
 From d7b383addaae62393c2e102ad5fb80b29290f9c7 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:36:00 +0700
-Subject: [PATCH 15/15] clk: mediatek: add MT6789 vcodec clock driver
+Subject: [PATCH 15/16] clk: mediatek: add MT6789 vcodec clock driver
 
 Add the MediaTek MT6789 vcodec multimedia clock driver.
 

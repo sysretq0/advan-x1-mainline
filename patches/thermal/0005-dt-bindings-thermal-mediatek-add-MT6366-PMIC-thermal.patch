@@ -1,7 +1,7 @@
 From 4a82c9f3e96f71ec5a991bfe1549148646fd6ffb Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:04:16 +0000
-Subject: [PATCH 05/06] dt-bindings: thermal: mediatek: add MT6366 PMIC thermal
+Subject: [PATCH 05/07] dt-bindings: thermal: mediatek: add MT6366 PMIC thermal
  binding
 
 Add the devicetree binding for the MT6366 4-channel PMIC

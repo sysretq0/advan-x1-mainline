@@ -1,7 +1,7 @@
 From 3bf47e1b71fbca4aa87a6d10270334982adb1fa0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
-Subject: [PATCH 01/07] dt-bindings: power: mediatek: add MT6789 power domain IDs
+Subject: [PATCH 01/08] dt-bindings: power: mediatek: add MT6789 power domain IDs
 
 Add the MT6789 power domain ID header as
 mediatek,mt6789-power.h, the phase3 name. Squashed from the

@@ -1,6 +1,6 @@
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sat, 19 Dec 2026 05:47:08 +0000
-Subject: [PATCH 02/04] remoteproc: mediatek: add MT6789 SCP RV55 support
+Subject: [PATCH 02/06] remoteproc: mediatek: add MT6789 SCP RV55 support
 
 Add a remoteproc driver for the MT6789 SCP RV55. It requests both raw
 firmware images through the remoteproc framework, loads the reserved SCP

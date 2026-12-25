@@ -1,5 +1,5 @@
 From: Diky Vinus <dikyvinus@gmail.com>
-Subject: [PATCH 02/02] dt-bindings: input: mediatek: add MT6366 keys and MT6789 keypad compatibles
+Subject: [PATCH 02/03] dt-bindings: input: mediatek: add MT6366 keys and MT6789 keypad compatibles
 
 Take the phase3 input bindings: mediatek,mt6366-keys with
 mediatek,mt6358-keys fallback, and mediatek,mt6789-keypad

@@ -1,7 +1,7 @@
 From 385d8f8b778c49af5fa879d1ddfbf5c0f160fabc Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:02:40 +0000
-Subject: [PATCH 11/18] net: wwan: mtk_ccci: Read CCIF SRAM size and reset version
+Subject: [PATCH 11/19] net: wwan: mtk_ccci: Read CCIF SRAM size and reset version
  from DT
 
 Parse optional mediatek,ccif-sram-size (default 512 bytes, matching stock

@@ -1,7 +1,7 @@
 From 03727f11f761f3d6fcdcf30925626acdbb593605 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 01:19:07 +0700
-Subject: [PATCH 04/04] usb: musb: gadget: Preserve active host session when
+Subject: [PATCH 04/05] usb: musb: gadget: Preserve active host session when
  binding gadget
 
 In dual-role OTG configurations where userspace binds a ConfigFS gadget

@@ -1,7 +1,7 @@
 From 42d9e89e2f3c5bf2b56777891160740b5c3361aa Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 01:05:00 +0700
-Subject: [PATCH 01/01] rtc: mt6397: Use 1968 year epoch offset matching MediaTek
+Subject: [PATCH 01/02] rtc: mt6397: Use 1968 year epoch offset matching MediaTek
  firmware
 
 MediaTek Preloader, LK, and downstream Android drivers store the 7-bit

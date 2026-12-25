@@ -1,7 +1,7 @@
 From 6289ac902cd318da1a01ec8d609f68001b416183 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:38 +0000
-Subject: [PATCH 02/03] spi: spi-mt65xx: do not overwrite host flags for MUST_TX
+Subject: [PATCH 02/04] spi: spi-mt65xx: do not overwrite host flags for MUST_TX
 
 Generic spi-mt65xx fix, split out of the MT6789 patch:
 host->flags was assigned, not ORed, when setting

@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] soc: mediatek: add MT6789 pwrap support
+Subject: [PATCH 00/04] soc: mediatek: add MT6789 pwrap support
 
 MT6789 PMIC wrapper support, reconsolidated after the
 shape audit. Patch 1 is the generic arbiter guard, split
@@ -11,7 +11,7 @@ ulposc_osc, no syscon fallback for MT6789). Patch 3 is
 the MT6789 register table and platform data plus the
 MT6366 slave type.
 
-The board DTS node (arm64-dts topic) uses the four-clock
+The board DTS node (last patch in this topic) uses the four-clock
 form, so binding, driver and DTS agree. Boot-needed:
 ulposc clocks become enabled by the bulk clock get, and
 probe-time register writes change on arbiter SoCs. PMIC

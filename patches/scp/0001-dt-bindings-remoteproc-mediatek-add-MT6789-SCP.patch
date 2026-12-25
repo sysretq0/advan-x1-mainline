@@ -1,6 +1,6 @@
 From: Diky Vinus <dikyvinus@gmail.com>
 Date: Sat, 19 Dec 2026 05:47:07 +0000
-Subject: [PATCH 01/04] dt-bindings: remoteproc: mediatek: add MT6789 SCP
+Subject: [PATCH 01/06] dt-bindings: remoteproc: mediatek: add MT6789 SCP
 
 Document the MT6789 SCP RV55 node with its SRAM, core, clock and system
 registers plus the two raw firmware images.
