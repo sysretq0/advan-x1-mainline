@@ -1,4 +1,4 @@
-From e150856df9de9c403a6aae2035e689544dfbc0bb Mon Sep 17 00:00:00 2001
+From 6ac8c3e5f5170222e3b6ea3ff6afe3fa2876061a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 16:49:36 +0000
 Subject: [PATCH] ASoC: mediatek: mt8186: Add MT6789 AFE and MT6366 sound card
@@ -26,7 +26,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 sound/soc/mediatek/mt8186/mt6789-mt6366.c
 
 diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
-index ff28696..a0678f5 100644
+index b294f85..13a0a36 100644
 --- a/sound/soc/mediatek/Kconfig
 +++ b/sound/soc/mediatek/Kconfig
 @@ -241,6 +241,17 @@ config SND_SOC_MT8186_MT6366
@@ -58,7 +58,7 @@ index ab3f5b7..5423b29 100644
 +obj-$(CONFIG_SND_SOC_MT6789_MT6366) += mt6789-mt6366.o
 diff --git a/sound/soc/mediatek/mt8186/mt6789-mt6366.c b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 new file mode 100644
-index 0000000..94db35f
+index 0000000..bb1a06a
 --- /dev/null
 +++ b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 @@ -0,0 +1,280 @@
@@ -343,7 +343,7 @@ index 0000000..94db35f
 +MODULE_DESCRIPTION("MediaTek MT6789-MT6366 ALSA SoC machine driver");
 +MODULE_LICENSE("GPL");
 diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 59e71d9..14468ba 100644
+index d435392..37a9f64 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
 @@ -12,6 +12,7 @@
@@ -443,7 +443,7 @@ index 59e71d9..14468ba 100644
  		afe->memif[i].irq_usage = memif_irq_usage[i];
  		afe->memif[i].const_irq = 1;
  	}
-@@ -2910,13 +2968,19 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+@@ -2901,13 +2959,19 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
  		return dev_err_probe(dev, ret, "mtk_afe_combine_sub_dai fail\n");
  
  	/* reset controller to reset audio regs before regmap cache */
@@ -467,7 +467,7 @@ index 59e71d9..14468ba 100644
  
  	/* enable clock for regcache get default value from hw */
  	afe_priv->pm_runtime_bypass_reg_ctl = true;
-@@ -2930,7 +2994,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+@@ -2921,7 +2985,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
  		return dev_err_probe(dev, ret, "failed to resume device\n");
  
  	afe->regmap = devm_regmap_init_mmio(dev, afe->base_addr,
@@ -476,7 +476,7 @@ index 59e71d9..14468ba 100644
  	if (IS_ERR(afe->regmap)) {
  		ret = PTR_ERR(afe->regmap);
  		goto err_pm_disable;
-@@ -2977,7 +3041,8 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+@@ -2994,7 +3058,8 @@ static void mt8186_afe_pcm_dev_remove(struct platform_device *pdev)
  }
  
  static const struct of_device_id mt8186_afe_pcm_dt_match[] = {
@@ -504,5 +504,5 @@ index 53c3eb7..b61e3c7 100644
  #define AFE_IRQ_STATUS_BITS				0x87FFFFFF
  #define AFE_IRQ_CNT_SHIFT				0
 -- 
-2.55.0
+2.43.0
 

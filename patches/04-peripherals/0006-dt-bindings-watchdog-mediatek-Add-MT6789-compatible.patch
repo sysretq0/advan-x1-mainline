@@ -1,4 +1,4 @@
-From 451a0a824985cf4980ba9f0007796023490eb2e2 Mon Sep 17 00:00:00 2001
+From f4d2c63d98cd40501f03d1b10e7d0b03c93ba01a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:42 +0000
 Subject: [PATCH] dt-bindings: watchdog: mediatek: Add MT6789 compatible and
@@ -15,21 +15,21 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 9 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-index f9b725592..13c970195 100644
+index 55e687b..d4d8d97 100644
 --- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
 +++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-@@ -37,6 +37,7 @@ properties:
+@@ -42,6 +42,7 @@ properties:
                - mediatek,mt2701-wdt
                - mediatek,mt6572-wdt
                - mediatek,mt6582-wdt
 +              - mediatek,mt6789-wdt
-               - mediatek,mt6797-wdt
                - mediatek,mt7622-wdt
                - mediatek,mt7623-wdt
-@@ -48,6 +49,11 @@ properties:
-               - mediatek,mt8365-wdt
-               - mediatek,mt8516-wdt
+               - mediatek,mt7629-wdt
+@@ -56,6 +57,11 @@ properties:
+           - const: mediatek,mt6797-wdt
            - const: mediatek,mt6589-wdt
+         deprecated: true
 +      - items:
 +          - const: mediatek,mt6789-wdt
 +          - const: mediatek,mt6589-wdt
@@ -38,7 +38,7 @@ index f9b725592..13c970195 100644
  
    reg:
      maxItems: 1
-@@ -69,6 +75,9 @@ properties:
+@@ -77,6 +83,9 @@ properties:
    '#reset-cells':
      const: 1
  
@@ -49,5 +49,5 @@ index f9b725592..13c970195 100644
    - compatible
    - reg
 -- 
-2.55.0
+2.43.0
 

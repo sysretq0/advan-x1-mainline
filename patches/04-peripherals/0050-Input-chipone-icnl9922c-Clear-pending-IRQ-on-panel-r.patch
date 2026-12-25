@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ca02c19761bbb3fdf05fc1cbf846553db8fc5985 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 22:50:00 +0700
 Subject: [PATCH] Input: chipone-icnl9922c - mask IRQ unlazily and clear
@@ -21,10 +21,10 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/input/touchscreen/chipone_icnl9922c.c b/drivers/input/touchscreen/chipone_icnl9922c.c
-index d960b66bd..5c2d9a81e 100644
+index d960b66..ae9a508 100644
 --- a/drivers/input/touchscreen/chipone_icnl9922c.c
 +++ b/drivers/input/touchscreen/chipone_icnl9922c.c
-@@ -16,6 +16,7 @@
+@@ -14,6 +14,7 @@
  #include <linux/input/mt.h>
  #include <linux/input/touchscreen.h>
  #include <linux/interrupt.h>
@@ -32,7 +32,7 @@ index d960b66bd..5c2d9a81e 100644
  #include <linux/math.h>
  #include <linux/module.h>
  #include <linux/mutex.h>
-@@ -520,6 +521,7 @@ static int icnl9922c_ensure_input(struct icnl9922c_ts *ts, u16 fwid, u16 fwver,
+@@ -518,6 +519,7 @@ static int icnl9922c_ensure_input(struct icnl9922c_ts *ts, u16 fwid, u16 fwver,
  		return ret;
  	}
  
@@ -40,7 +40,7 @@ index d960b66bd..5c2d9a81e 100644
  	ret = devm_request_threaded_irq(dev, ts->spi->irq, NULL,
  					icnl9922c_irq_handler,
  					IRQF_ONESHOT | IRQF_NO_AUTOEN,
-@@ -713,6 +715,7 @@ static void icnl9922c_fw_work(struct work_struct *work)
+@@ -711,6 +713,7 @@ static void icnl9922c_fw_work(struct work_struct *work)
  
  	mutex_lock(&ts->lock);
  	if (ts->running && !ts->irq_enabled) {
@@ -49,4 +49,5 @@ index d960b66bd..5c2d9a81e 100644
  		ts->irq_enabled = true;
  	}
 -- 
-2.55.0
+2.43.0
+

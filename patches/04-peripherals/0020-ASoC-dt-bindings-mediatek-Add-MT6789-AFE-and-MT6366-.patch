@@ -1,4 +1,4 @@
-From 6a0d25d0c50ffc6202b194023037c688196073e7 Mon Sep 17 00:00:00 2001
+From 5a65bce4d8ae66944902f2f33c5b6df145022bf0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 14:15:48 +0000
 Subject: [PATCH] ASoC: dt-bindings: mediatek: Add MT6789 AFE and MT6366 sound
@@ -141,5 +141,5 @@ index f5af2cf..1c3d31f 100644
  
  examples:
 -- 
-2.55.0
+2.43.0
 

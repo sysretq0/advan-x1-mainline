@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 49f87008fc2eb69575aae781449b78f0fa8f9af0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 18:20:00 +0000
-Subject: [PATCH] iommu/mediatek: Restore IOMMU registers even when
- wr_len_ctrl is zero
+Subject: [PATCH] iommu/mediatek: Restore IOMMU registers even when wr_len_ctrl
+ is zero
 
 mtk_iommu_runtime_resume() currently uses `if (!reg->wr_len_ctrl)` to
 detect the initial resume before mtk_iommu_hw_init() has run. On SoCs
@@ -21,7 +21,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index 038ed9e1f..8c66c4b42 100644
+index 6388164..3e7d621 100644
 --- a/drivers/iommu/mtk_iommu.c
 +++ b/drivers/iommu/mtk_iommu.c
 @@ -196,6 +196,7 @@ struct mtk_iommu_suspend_reg {
@@ -32,7 +32,7 @@ index 038ed9e1f..8c66c4b42 100644
  };
  
  struct mtk_iommu_plat_data {
-@@ -1492,6 +1493,7 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
+@@ -1494,6 +1495,7 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
  	struct mtk_iommu_data *data = dev_get_drvdata(dev);
  	struct mtk_iommu_suspend_reg *reg = &data->reg;
  	void __iomem *base;
@@ -40,7 +40,7 @@ index 038ed9e1f..8c66c4b42 100644
  	int i = 0;
  
  	base = data->bank[i].base;
-@@ -1507,7 +1509,10 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
+@@ -1509,7 +1511,10 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
  		reg->int_control[i] = readl_relaxed(base + REG_MMU_INT_CONTROL0);
  		reg->int_main_control[i] = readl_relaxed(base + REG_MMU_INT_MAIN_CONTROL);
  		reg->ivrp_paddr[i] = readl_relaxed(base + REG_MMU_IVRP_PADDR);
@@ -51,7 +51,7 @@ index 038ed9e1f..8c66c4b42 100644
  	clk_disable_unprepare(data->bclk);
  	return 0;
  }
-@@ -1527,10 +1532,12 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
+@@ -1529,10 +1534,12 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
  	}
  
  	/*
@@ -67,3 +67,6 @@ index 038ed9e1f..8c66c4b42 100644
  		return 0;
  
  	base = data->bank[i].base;
+-- 
+2.43.0
+

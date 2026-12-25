@@ -1,4 +1,4 @@
-From aac20b16fa232d73ae1eb1212274ea01b7e50e3f Mon Sep 17 00:00:00 2001
+From 517f8f84b247de57a5c766f5d57799c6304b1d64 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 08:51:58 +0000
 Subject: [PATCH] phy: mediatek: mipi-dsi: Sequence MT6789 ULPS lane isolation
@@ -28,7 +28,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  3 files changed, 72 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
-index 07799de86..9c0e8335a 100644
+index 07799de..9c0e833 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
 @@ -290,35 +290,28 @@ static const struct clk_ops mtk_mipi_tx_pll_ops_mt6789 = {
@@ -134,7 +134,7 @@ index 07799de86..9c0e8335a 100644
 +	.mipi_tx_set_mode = mtk_mipi_tx_set_mode_mt6789,
  };
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
-index 7cf67ead3..a894e6040 100644
+index 7cf67ea..a894e60 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
 @@ -58,9 +58,22 @@ static int mtk_mipi_tx_power_off(struct phy *phy)
@@ -161,7 +161,7 @@ index 7cf67ead3..a894e6040 100644
  };
  
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi.h b/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
-index e03a08515..13d63e41a 100644
+index e03a085..13d63e4 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
 @@ -21,6 +21,8 @@ struct mtk_mipitx_data {
@@ -174,5 +174,5 @@ index e03a08515..13d63e41a 100644
  
  struct mtk_mipi_tx {
 -- 
-2.55.0
+2.43.0
 

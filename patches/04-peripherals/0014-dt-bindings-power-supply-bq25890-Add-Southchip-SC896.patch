@@ -1,4 +1,4 @@
-From 4acda147740e78a89f259666c6a9de80a77cf57c Mon Sep 17 00:00:00 2001
+From fdc0941283176d17a024b0e6cdfcce36ef3ca9ad Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:29 +0000
 Subject: [PATCH] dt-bindings: power: supply: bq25890: Add Southchip SC89601A
@@ -26,10 +26,10 @@ index 0ad302a..cac61f1 100644
                - ti,bq25895
                - ti,bq25896
 diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06..a0193e0 100644
+index 6dd6f08..706931f 100644
 --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1617,6 +1617,8 @@ patternProperties:
+@@ -1639,6 +1639,8 @@ patternProperties:
      description: Sophos Ltd.
    "^sourceparts,.*":
      description: Source Parts Inc.
@@ -39,5 +39,5 @@ index 5471a06..a0193e0 100644
      description: SpacemiT (Hangzhou) Technology Co. Ltd
    "^spansion,.*":
 -- 
-2.55.0
+2.43.0
 

@@ -1,4 +1,4 @@
-From cde3c7b1b538e72d0a6e69873552dc0f16244d50 Mon Sep 17 00:00:00 2001
+From 7b7432af631188c46676d492061a2a1c3fd6b23f Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:24:44 +0700
 Subject: [PATCH] clk: mediatek: mt6789: Add top_aud_1 factor clock for audsys
@@ -31,5 +31,5 @@ index 0686648..45929ee 100644
  	FACTOR(CLK_TOP_AES_UFSFDE, "top_aes_ufsfde", "aes_ufsfde_sel", 1, 1),
  	FACTOR(CLK_TOP_UFS, "top_ufs", "ufs_sel", 1, 1),
 -- 
-2.55.0
+2.43.0
 

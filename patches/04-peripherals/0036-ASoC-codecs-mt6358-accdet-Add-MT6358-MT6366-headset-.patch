@@ -1,4 +1,4 @@
-From 2e060067a876f0b78bdfe10b3ad0aeef70c509d3 Mon Sep 17 00:00:00 2001
+From 9e5485017b35d2227b258e38d136834b367de9b4 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:28 +0000
 Subject: [PATCH] ASoC: codecs: mt6358-accdet: Add MT6358/MT6366 headset jack
@@ -11,16 +11,16 @@ ACCDET ASoC jack and multi-button detection driver.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/mfd/mt6397-core.c        |  11 +
- sound/soc/codecs/Kconfig         |   7 +
+ sound/soc/codecs/Kconfig         |  10 +
  sound/soc/codecs/Makefile        |   2 +
- sound/soc/codecs/mt6358-accdet.c | 691 +++++++++++++++++++++++++++++++
+ sound/soc/codecs/mt6358-accdet.c | 703 +++++++++++++++++++++++++++++++
  sound/soc/codecs/mt6358-accdet.h |  25 ++
- 5 files changed, 736 insertions(+)
+ 5 files changed, 751 insertions(+)
  create mode 100644 sound/soc/codecs/mt6358-accdet.c
  create mode 100644 sound/soc/codecs/mt6358-accdet.h
 
 diff --git a/drivers/mfd/mt6397-core.c b/drivers/mfd/mt6397-core.c
-index 16dbcc783..1338d25f0 100644
+index 16dbcc7..1338d25 100644
 --- a/drivers/mfd/mt6397-core.c
 +++ b/drivers/mfd/mt6397-core.c
 @@ -84,6 +84,12 @@ static const struct resource mt6359_keys_resources[] = {
@@ -49,10 +49,10 @@ index 16dbcc783..1338d25f0 100644
  };
  
 diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index 5f22ec7cc..e15d1bedb 100644
+index 2680934..65f9631 100644
 --- a/sound/soc/codecs/Kconfig
 +++ b/sound/soc/codecs/Kconfig
-@@ -2896,6 +2896,16 @@ config SND_SOC_MT6358
+@@ -2979,6 +2979,16 @@ config SND_SOC_MT6358
  	  Enable support for the platform which uses MT6358 as
  	  external codec device.
  
@@ -70,10 +70,10 @@ index 5f22ec7cc..e15d1bedb 100644
  	tristate "MediaTek MT6359 Codec"
  	depends on MTK_PMIC_WRAP
 diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 5f454785d..f18ecc7d7 100644
+index f227fc3..eced4c1 100644
 --- a/sound/soc/codecs/Makefile
 +++ b/sound/soc/codecs/Makefile
-@@ -195,6 +195,7 @@ snd-soc-msm8916-digital-y := msm8916-wcd-digital.o
+@@ -199,6 +199,7 @@ snd-soc-msm8916-digital-y := msm8916-wcd-digital.o
  snd-soc-mt6351-y := mt6351.o
  snd-soc-mt6357-y := mt6357.o
  snd-soc-mt6358-y := mt6358.o
@@ -81,7 +81,7 @@ index 5f454785d..f18ecc7d7 100644
  snd-soc-mt6359-y := mt6359.o
  snd-soc-mt6359-accdet-y := mt6359-accdet.o
  snd-soc-mt6660-y := mt6660.o
-@@ -639,6 +640,7 @@ obj-$(CONFIG_SND_SOC_MSM8916_WCD_DIGITAL) +=snd-soc-msm8916-digital.o
+@@ -650,6 +651,7 @@ obj-$(CONFIG_SND_SOC_MSM8916_WCD_DIGITAL) +=snd-soc-msm8916-digital.o
  obj-$(CONFIG_SND_SOC_MT6351)	+= snd-soc-mt6351.o
  obj-$(CONFIG_SND_SOC_MT6357)	+= snd-soc-mt6357.o
  obj-$(CONFIG_SND_SOC_MT6358)	+= snd-soc-mt6358.o
@@ -91,7 +91,7 @@ index 5f454785d..f18ecc7d7 100644
  obj-$(CONFIG_SND_SOC_MT6660)	+= snd-soc-mt6660.o
 diff --git a/sound/soc/codecs/mt6358-accdet.c b/sound/soc/codecs/mt6358-accdet.c
 new file mode 100644
-index 000000000..bf8f756f4
+index 0000000..92ffb55
 --- /dev/null
 +++ b/sound/soc/codecs/mt6358-accdet.c
 @@ -0,0 +1,703 @@
@@ -800,7 +800,7 @@ index 000000000..bf8f756f4
 +MODULE_LICENSE("GPL");
 diff --git a/sound/soc/codecs/mt6358-accdet.h b/sound/soc/codecs/mt6358-accdet.h
 new file mode 100644
-index 000000000..18f141137
+index 0000000..18f1411
 --- /dev/null
 +++ b/sound/soc/codecs/mt6358-accdet.h
 @@ -0,0 +1,25 @@
@@ -829,3 +829,6 @@ index 000000000..18f141137
 +#endif
 +
 +#endif /* _MT6358_ACCDET_H_ */
+-- 
+2.43.0
+

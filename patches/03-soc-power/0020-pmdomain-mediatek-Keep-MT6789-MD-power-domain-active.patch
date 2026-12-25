@@ -1,7 +1,11 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e06718eb53cc9ae1518f4daf8807da2b0bd75738 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 08:54:00 +0000
-Subject: [PATCH] pmdomain: mediatek: Keep MT6789 MD power domain active across s2idle wakeup
+Subject: [PATCH] pmdomain: mediatek: Keep MT6789 MD power domain active across
+ s2idle wakeup
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 On MediaTek MT6789, the CCCI cellular modem device (d0cf000.modem) marks
 itself as a wakeup source (device_init_wakeup(..., true)) and enables
@@ -25,10 +29,10 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
-index 24189d837..e6cf98974 100644
+index d52a10f..331efea 100644
 --- a/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 +++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
-@@ -26,7 +26,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
+@@ -83,7 +83,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
  					MT6789_TOP_AXI_PROT_EN_VDNR_STA1),
  		},
  		.caps = MTK_SCPD_MODEM_PWRSEQ | MTK_SCPD_EXT_BUCK_ISO |
@@ -39,4 +43,5 @@ index 24189d837..e6cf98974 100644
  	[MT6789_POWER_DOMAIN_CONN] = {
  		.name = "conn",
 -- 
-2.47.2
+2.43.0
+

@@ -1,4 +1,4 @@
-From 5783ea63aa6692177147dcb096aeba4e815a5c6c Mon Sep 17 00:00:00 2001
+From e5c6201bd119d8a5595cd0222944e2610ed9bfae Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 01:19:06 +0700
 Subject: [PATCH] usb: musb: mediatek: Cleanly tear down, settle, and start
@@ -200,5 +200,5 @@ index 45eea9a..ab73737 100644
  	clk_bulk_disable_unprepare(MTK_MUSB_CLKS_NUM, glue->clks);
  
 -- 
-2.55.0
+2.43.0
 

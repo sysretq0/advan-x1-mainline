@@ -1,4 +1,4 @@
-From c0f427b322b278845d6d948f2cf460ee0564f17e Mon Sep 17 00:00:00 2001
+From 6d34faea9de41c4f6667ffd915a2b2d3f0766fa9 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:40 +0000
 Subject: [PATCH] i2c: mt65xx: Add MT6789 I2C support
@@ -14,11 +14,11 @@ corrupt DMA transfers. Keep the hardware-verified regs_v3 layout
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/i2c/busses/i2c-mt65xx.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/i2c/busses/i2c-mt65xx.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
-index 45d0d71..05731b6 100644
+index 516a80e..fc95436 100644
 --- a/drivers/i2c/busses/i2c-mt65xx.c
 +++ b/drivers/i2c/busses/i2c-mt65xx.c
 @@ -523,10 +523,25 @@ static const struct mtk_i2c_compatible mt8192_compat = {
@@ -47,3 +47,6 @@ index 45d0d71..05731b6 100644
  	{ .compatible = "mediatek,mt7622-i2c", .data = &mt7622_compat },
  	{ .compatible = "mediatek,mt7981-i2c", .data = &mt7981_compat },
  	{ .compatible = "mediatek,mt7986-i2c", .data = &mt7986_compat },
+-- 
+2.43.0
+

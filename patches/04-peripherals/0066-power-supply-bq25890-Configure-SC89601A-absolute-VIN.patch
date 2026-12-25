@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d3d287c14853c7ca07f0432d46d3dd5abdfb9f1f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 12:50:00 +0700
 Subject: [PATCH] power: supply: bq25890: Configure SC89601A absolute VINDPM
@@ -18,8 +18,11 @@ absolute VINDPM from the TCPM supplier's negotiated voltage (8.2 V for
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ drivers/power/supply/bq25890_charger.c | 45 ++++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 2 deletions(-)
+
 diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
-index b74d7cd..b6137e1 100644
+index b74d7cd..2496f3a 100644
 --- a/drivers/power/supply/bq25890_charger.c
 +++ b/drivers/power/supply/bq25890_charger.c
 @@ -790,9 +790,11 @@ static void bq25890_sc89601a_psy_work(struct work_struct *work)
@@ -77,7 +80,7 @@ index b74d7cd..b6137e1 100644
  	ret = bq25890_field_write(bq, F_IINLIM,
  				  bq25890_charger_get_scaled_iinlim_regval(bq, iinlim_ua));
  	if (!ret)
-@@ -1060,6 +1080,18 @@ static int bq25890_hw_init(struct bq25890_device *bq)
+@@ -1060,6 +1089,18 @@ static int bq25890_hw_init(struct bq25890_device *bq)
  			if (ret < 0)
  				return ret;
  		}
@@ -97,4 +100,5 @@ index b74d7cd..b6137e1 100644
  
  	/* initialize currents/voltages and other parameters */
 -- 
-2.55.0
+2.43.0
+

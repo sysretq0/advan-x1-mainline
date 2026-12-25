@@ -1,4 +1,4 @@
-From 68276d1880da319f284dede6a5419636092cbdbf Mon Sep 17 00:00:00 2001
+From 1d6981fb0746d8b7e81a844a9f9f5806ea25e8cc Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:02:41 +0000
 Subject: [PATCH] dt-bindings: soc: mediatek: Add MT6366 DCXO clock buffer
@@ -15,7 +15,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml
 
 diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
-index 673df49c9..1790788b1 100644
+index 673df49..1790788 100644
 --- a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 @@ -161,6 +161,13 @@ properties:
@@ -34,7 +34,7 @@ index 673df49c9..1790788b1 100644
      additionalProperties: false
 diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml
 new file mode 100644
-index 000000000..817a13ae5
+index 0000000..817a13a
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml
 @@ -0,0 +1,49 @@
@@ -88,5 +88,5 @@ index 000000000..817a13ae5
 +        mediatek,xo-buf-enable = <2>;
 +    };
 -- 
-2.55.0
+2.43.0
 

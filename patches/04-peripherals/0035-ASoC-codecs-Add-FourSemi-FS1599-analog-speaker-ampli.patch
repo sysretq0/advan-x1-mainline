@@ -1,4 +1,4 @@
-From 4f80ef35f8515dde5bee7c7414356104e5fbd344 Mon Sep 17 00:00:00 2001
+From a684ff72f20dc372811d4be79dd16fe9e509c993 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:27 +0700
 Subject: [PATCH] ASoC: codecs: Add FourSemi FS1599 analog speaker amplifier
@@ -17,10 +17,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 sound/soc/codecs/fs1599.c
 
 diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index ba59dab..6158278 100644
+index 9060f4a..2680934 100644
 --- a/sound/soc/codecs/Kconfig
 +++ b/sound/soc/codecs/Kconfig
-@@ -1351,6 +1351,19 @@ config SND_SOC_FRAMER
+@@ -1386,6 +1386,19 @@ config SND_SOC_FRAMER
  	  To compile this driver as a module, choose M here: the module
  	  will be called snd-soc-framer.
  
@@ -41,20 +41,20 @@ index ba59dab..6158278 100644
  	select CRC16
  	tristate
 diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 3826f9e..5f45478 100644
+index a8a7fd6..f227fc3 100644
 --- a/sound/soc/codecs/Makefile
 +++ b/sound/soc/codecs/Makefile
-@@ -143,6 +143,7 @@ snd-soc-es8389-y := es8389.o
- snd-soc-es9039q2m-y := es9039q2m.o
+@@ -146,6 +146,7 @@ snd-soc-es9039q2m-y := es9039q2m.o
  snd-soc-es9356-y := es9356.o
+ snd-soc-fm34ne-dsp-y := fm34ne-dsp.o
  snd-soc-framer-y := framer-codec.o
 +snd-soc-fs1599-y := fs1599.o
  snd-soc-fs-amp-lib-y := fs-amp-lib.o
  snd-soc-fs210x-y := fs210x.o
  snd-soc-gtm601-y := gtm601.o
-@@ -591,6 +592,7 @@ obj-$(CONFIG_SND_SOC_ES8389)    += snd-soc-es8389.o
- obj-$(CONFIG_SND_SOC_ES9039Q2M)	+= snd-soc-es9039q2m.o
+@@ -601,6 +602,7 @@ obj-$(CONFIG_SND_SOC_ES9039Q2M)	+= snd-soc-es9039q2m.o
  obj-$(CONFIG_SND_SOC_ES9356)    += snd-soc-es9356.o
+ obj-$(CONFIG_SND_SOC_FM34NE_DSP)	+= snd-soc-fm34ne-dsp.o
  obj-$(CONFIG_SND_SOC_FRAMER)	+= snd-soc-framer.o
 +obj-$(CONFIG_SND_SOC_FS1599)	+= snd-soc-fs1599.o
  obj-$(CONFIG_SND_SOC_FS_AMP_LIB)+= snd-soc-fs-amp-lib.o
@@ -394,3 +394,6 @@ index 0000000..9c75369
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("FourSemi FS1599 analog speaker amplifier driver");
 +MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 4e4bdb320bb8334dc01b9a7c7e35f9c3b1e16070 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Thu, 26 Nov 2026 10:45:01 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: support all 21 DPMAIF net_if IDs and wwan0 rebinding
+Subject: [PATCH] net: wwan: mtk_ccci: support all 21 DPMAIF net_if IDs and
+ wwan0 rebinding
 
 MT6789 MOLY Gen95 dynamically assigns net_if IDs across 0..20 (matching
 stock ccmni0..ccmni20) as PDNs are activated, deactivated, and reconnected
@@ -13,12 +14,12 @@ MOLY assigns in +EIF without creating 21 static WWAN netdevs.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h        |  2 +
- drivers/net/wwan/mtk_ccci/mtk_ccci_core.c   | 30 ++++++++++++
- drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c | 75 ++++++++++++++++++++++++++---
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c   | 30 +++++++++
+ drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c | 75 +++++++++++++++++++--
  3 files changed, 101 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index c30afc9fc..b6ed482b4 100644
+index c30afc9..b6ed482 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -515,6 +515,8 @@ int mtk_ccci_dpmaif_init(struct mtk_ccci_dev *ccci);
@@ -31,7 +32,7 @@ index c30afc9fc..b6ed482b4 100644
  void mtk_ccci_dpmaif_set_irq_wake(struct mtk_ccci_dev *ccci, bool on);
  
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 81f0a0bda..e586b0679 100644
+index 81f0a0b..e586b06 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -1509,9 +1509,39 @@ static ssize_t boot_store(struct device *dev, struct device_attribute *attr,
@@ -75,7 +76,7 @@ index 81f0a0bda..e586b0679 100644
  	&dev_attr_hs2_done.attr,
  	&dev_attr_wdt_count.attr,
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
-index 5e47e8605..3089538c3 100644
+index 5e47e86..3089538 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -28,6 +28,7 @@
@@ -207,3 +208,6 @@ index 5e47e8605..3089538c3 100644
  static const struct wwan_ops mtk_dpmaif_wwan_ops = {
  	.priv_size = sizeof(struct mtk_dpmaif_netif),
  	.setup = mtk_dpmaif_wwan_setup,
+-- 
+2.43.0
+

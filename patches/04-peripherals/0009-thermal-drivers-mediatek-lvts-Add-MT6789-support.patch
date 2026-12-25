@@ -1,4 +1,4 @@
-From bbafe5e10ca97eee2beea60e4e8a10df80500834 Mon Sep 17 00:00:00 2001
+From 37e3d417bae76ce314e5fdb8c089b64d95ff2b39 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:46 +0000
 Subject: [PATCH] thermal/drivers/mediatek/lvts: Add MT6789 support
@@ -9,14 +9,14 @@ mode).
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/thermal/mediatek/lvts_thermal.c      |  253 ++-
- 1 file changed, 252 insertions(+), 1 deletion(-)
+ drivers/thermal/mediatek/lvts_thermal.c | 249 ++++++++++++++++++++++++
+ 1 file changed, 249 insertions(+)
 
 diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 81df7920f..376f0f082 100644
+index 405b18d..3d123bf 100644
 --- a/drivers/thermal/mediatek/lvts_thermal.c
 +++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -57,6 +57,7 @@
+@@ -59,6 +59,7 @@
  #define LVTS_IMMD1(__base)		(__base + 0x00A4)
  #define LVTS_IMMD2(__base)		(__base + 0x00A8)
  #define LVTS_IMMD3(__base)		(__base + 0x00AC)
@@ -24,7 +24,7 @@ index 81df7920f..376f0f082 100644
  #define LVTS_PROTCTL(__base)	(__base + 0x00C0)
  #define LVTS_PROTTA(__base)		(__base + 0x00C4)
  #define LVTS_PROTTB(__base)		(__base + 0x00C8)
-@@ -85,6 +86,12 @@
+@@ -87,6 +88,12 @@
  #define LVTS_INT_SENSOR2			0x00247C00
  #define LVTS_INT_SENSOR3			0x1FC00000
  
@@ -37,7 +37,7 @@ index 81df7920f..376f0f082 100644
  #define LVTS_SENSOR_MAX				4
  #define LVTS_GOLDEN_TEMP_MAX		62
  #define LVTS_GOLDEN_TEMP_DEFAULT	50
-@@ -108,6 +115,20 @@
+@@ -110,6 +117,20 @@
  #define LVTS_NUM_CAL_OFFSETS_MT7988	3
  #define LVTS_NUM_CAL_OFFSETS_MT8196	2
  
@@ -58,7 +58,7 @@ index 81df7920f..376f0f082 100644
  static int golden_temp = LVTS_GOLDEN_TEMP_DEFAULT;
  static int golden_temp_offset;
  
-@@ -125,6 +146,7 @@ struct lvts_sensor_data {
+@@ -127,6 +148,7 @@ struct lvts_sensor_data {
  struct lvts_ctrl_data {
  	struct lvts_sensor_data lvts_sensor[LVTS_SENSOR_MAX];
  	u8 valid_sensor_mask;
@@ -66,7 +66,7 @@ index 81df7920f..376f0f082 100644
  	int offset;
  	enum lvts_msr_mode mode;
  };
-@@ -162,6 +184,8 @@ struct lvts_data {
+@@ -164,6 +186,8 @@ struct lvts_data {
  	u16 msr_offset;
  	u16 start_settle_us;
  	bool skip_zero_msr;
@@ -75,7 +75,7 @@ index 81df7920f..376f0f082 100644
  };
  
  struct lvts_sensor {
-@@ -179,6 +203,7 @@ struct lvts_ctrl {
+@@ -181,6 +205,7 @@ struct lvts_ctrl {
  	struct lvts_sensor sensors[LVTS_SENSOR_MAX];
  	const struct lvts_data *lvts_data;
  	u32 calibration[LVTS_SENSOR_MAX];
@@ -83,7 +83,7 @@ index 81df7920f..376f0f082 100644
  	u8 valid_sensor_mask;
  	int mode;
  	void __iomem *base;
-@@ -878,6 +903,21 @@ static int lvts_calibration_init(struct device *dev, struct lvts_ctrl *lvts_ctrl
+@@ -941,6 +966,21 @@ static int lvts_calibration_init(struct device *dev, struct lvts_ctrl *lvts_ctrl
  		}
  	}
  
@@ -105,7 +105,7 @@ index 81df7920f..376f0f082 100644
  	return 0;
  }
  
-@@ -1157,6 +1197,86 @@ static int lvts_ctrl_initialize(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1221,6 +1261,86 @@ static int lvts_ctrl_initialize(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  	return 0;
  }
  
@@ -192,7 +192,7 @@ index 81df7920f..376f0f082 100644
  static int lvts_ctrl_calibrate(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  {
  	int i;
-@@ -1167,6 +1287,9 @@ static int lvts_ctrl_calibrate(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1231,6 +1351,9 @@ static int lvts_ctrl_calibrate(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  		LVTS_EDATA03(lvts_ctrl->base)
  	};
  
@@ -202,17 +202,7 @@ index 81df7920f..376f0f082 100644
  	/*
  	 * LVTS_EDATA0X : Efuse calibration reference value for sensor X
  	 *
-@@ -1211,8 +1334,8 @@ static int lvts_ctrl_configure(struct device *dev, struct lvts_ctrl *lvts_ctrl)
- 	/*
- 	 * LVTS_CALSCALE : ADC voltage round
- 	 */
--	value = 0x300;
- 	value = LVTS_CALSCALE_CONF;
-+	writel(value, LVTS_CALSCALE(lvts_ctrl->base));
- 
- 	/*
- 	 * LVTS_MSRCTL0 : Sensor filtering strategy
-@@ -1296,11 +1419,44 @@ static int lvts_ctrl_configure(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1360,11 +1483,44 @@ static int lvts_ctrl_configure(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  	return lvts_irq_init(lvts_ctrl);
  }
  
@@ -257,7 +247,7 @@ index 81df7920f..376f0f082 100644
  	int i;
  	/*
  	 * Bitmaps to enable each sensor on immediate and filtered modes, as
-@@ -1342,6 +1498,11 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1406,6 +1562,11 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  		 */
  		lvts_sensors[i].tz = tz;
  
@@ -269,7 +259,7 @@ index 81df7920f..376f0f082 100644
  		/*
  		 * This sensor was correctly associated with a thermal
  		 * zone, let's set the corresponding bit in the sensor
-@@ -1351,6 +1512,9 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1415,6 +1576,9 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  		sensor_map |= sensor_bitmap[i];
  	}
  
@@ -279,7 +269,7 @@ index 81df7920f..376f0f082 100644
  	/*
  	 * The initialization of the thermal zones give us
  	 * which sensor point to enable. If any thermal zone
-@@ -1662,6 +1826,72 @@ static const u32 mt7988_init_cmds[] = {
+@@ -1726,6 +1890,72 @@ static const u32 mt7988_init_cmds[] = {
   *
   * Hence the rather confusing offsets provided below.
   */
@@ -352,7 +342,7 @@ index 81df7920f..376f0f082 100644
  static const struct lvts_ctrl_data mt8186_lvts_data_ctrl[] = {
  	{
  		.lvts_sensor = {
-@@ -2073,6 +2303,24 @@ static const struct lvts_data mt7988_lvts_ap_data = {
+@@ -2137,6 +2367,24 @@ static const struct lvts_data mt7988_lvts_ap_data = {
  	.ops = &lvts_platform_ops_mt7988,
  };
  
@@ -377,7 +367,7 @@ index 81df7920f..376f0f082 100644
  static const struct lvts_data mt8186_lvts_data = {
  	.lvts_ctrl	= mt8186_lvts_data_ctrl,
  	.conn_cmd	= default_conn_cmds,
-@@ -2203,6 +2451,7 @@ static const struct lvts_data mt8196_lvts_ap_data = {
+@@ -2267,6 +2515,7 @@ static const struct lvts_data mt8196_lvts_ap_data = {
  };
  
  static const struct of_device_id lvts_of_match[] = {
@@ -386,4 +376,5 @@ index 81df7920f..376f0f082 100644
  	{ .compatible = "mediatek,mt7988-lvts-ap", .data = &mt7988_lvts_ap_data },
  	{ .compatible = "mediatek,mt8186-lvts", .data = &mt8186_lvts_data },
 -- 
-2.55.0
+2.43.0
+

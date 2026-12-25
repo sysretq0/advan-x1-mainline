@@ -1,4 +1,4 @@
-From 9b718620a0efb396e6162a47f9add89505d0e5f0 Mon Sep 17 00:00:00 2001
+From fb184674b21db95f5c20fd827527c834f87c1a06 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:27 +0000
 Subject: [PATCH] dt-bindings: sound/mfd/usb: Add FS1599, MT6358 ACCDET, and
@@ -16,15 +16,15 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  .../bindings/mfd/mediatek,mt6397.yaml         |   7 ++
  .../bindings/power/supply/bq25890.yaml        |   6 +
  .../bindings/sound/foursemi,fs1599.yaml       |  43 +++++++
- .../sound/mediatek,mt6358-accdet.yaml         | 119 ++++++++++++++++++
+ .../sound/mediatek,mt6358-accdet.yaml         | 118 ++++++++++++++++++
  .../sound/mediatek,mt6789-mt6366-sound.yaml   |   8 ++
  .../bindings/usb/mediatek,musb.yaml           |   5 +-
- 6 files changed, 178 insertions(+), 1 deletion(-)
+ 6 files changed, 186 insertions(+), 1 deletion(-)
  create mode 100644 Documentation/devicetree/bindings/sound/foursemi,fs1599.yaml
  create mode 100644 Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
 
 diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
-index 055625362..673df49c9 100644
+index 0556253..673df49 100644
 --- a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 @@ -154,6 +154,13 @@ properties:
@@ -42,7 +42,7 @@ index 055625362..673df49c9 100644
      type: object
      additionalProperties: false
 diff --git a/Documentation/devicetree/bindings/power/supply/bq25890.yaml b/Documentation/devicetree/bindings/power/supply/bq25890.yaml
-index cac61f128..c11d0baa3 100644
+index cac61f1..c11d0ba 100644
 --- a/Documentation/devicetree/bindings/power/supply/bq25890.yaml
 +++ b/Documentation/devicetree/bindings/power/supply/bq25890.yaml
 @@ -86,6 +86,12 @@ properties:
@@ -60,7 +60,7 @@ index cac61f128..c11d0baa3 100644
    - reg
 diff --git a/Documentation/devicetree/bindings/sound/foursemi,fs1599.yaml b/Documentation/devicetree/bindings/sound/foursemi,fs1599.yaml
 new file mode 100644
-index 000000000..db35fd737
+index 0000000..db35fd7
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/sound/foursemi,fs1599.yaml
 @@ -0,0 +1,43 @@
@@ -109,7 +109,7 @@ index 000000000..db35fd737
 +    };
 diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
 new file mode 100644
-index 000000000..fb2a36609
+index 0000000..6142c4b
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
 @@ -0,0 +1,118 @@
@@ -232,7 +232,7 @@ index 000000000..fb2a36609
 +        mediatek,four-key-threshold = <0 58 121 192 400>;
 +    };
 diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6789-mt6366-sound.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6789-mt6366-sound.yaml
-index 7c921c6e1..7cda4d7d0 100644
+index 7c921c6..7cda4d7 100644
 --- a/Documentation/devicetree/bindings/sound/mediatek,mt6789-mt6366-sound.yaml
 +++ b/Documentation/devicetree/bindings/sound/mediatek,mt6789-mt6366-sound.yaml
 @@ -26,6 +26,14 @@ properties:
@@ -251,7 +251,7 @@ index 7c921c6e1..7cda4d7d0 100644
  
  patternProperties:
 diff --git a/Documentation/devicetree/bindings/usb/mediatek,musb.yaml b/Documentation/devicetree/bindings/usb/mediatek,musb.yaml
-index 8ac573ff5..253fd7fc5 100644
+index 8ac573f..253fd7f 100644
 --- a/Documentation/devicetree/bindings/usb/mediatek,musb.yaml
 +++ b/Documentation/devicetree/bindings/usb/mediatek,musb.yaml
 @@ -68,8 +68,11 @@ properties:
@@ -267,3 +267,6 @@ index 8ac573ff5..253fd7fc5 100644
    connector: [ usb-role-switch ]
  
  required:
+-- 
+2.43.0
+

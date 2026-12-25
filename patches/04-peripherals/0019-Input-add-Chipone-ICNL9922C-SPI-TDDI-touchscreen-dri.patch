@@ -1,4 +1,4 @@
-From 0c740c547b7230974070c803841cda113fa7982a Mon Sep 17 00:00:00 2001
+From 5024488a0ba3afa6fb43d0ee45cc76323710b210 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 16:52:39 +0000
 Subject: [PATCH] Input: add Chipone ICNL9922C SPI TDDI touchscreen driver
@@ -19,7 +19,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/input/touchscreen/chipone_icnl9922c.c
 
 diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8ac3..1fadc7630 100644
+index 9b9ae8a..1fadc76 100644
 --- a/drivers/input/touchscreen/Kconfig
 +++ b/drivers/input/touchscreen/Kconfig
 @@ -210,6 +210,20 @@ config TOUCHSCREEN_CHIPONE_ICN8505
@@ -44,7 +44,7 @@ index 9b9ae8ac3..1fadc7630 100644
  	tristate "cy8ctma140 touchscreen"
  	depends on I2C
 diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de833..6b34656e8 100644
+index bfd9de8..6b34656 100644
 --- a/drivers/input/touchscreen/Makefile
 +++ b/drivers/input/touchscreen/Makefile
 @@ -23,6 +23,7 @@ obj-$(CONFIG_TOUCHSCREEN_BU21013)	+= bu21013_ts.o
@@ -57,7 +57,7 @@ index bfd9de833..6b34656e8 100644
  obj-$(CONFIG_TOUCHSCREEN_CYTTSP_CORE)	+= cyttsp_core.o
 diff --git a/drivers/input/touchscreen/chipone_icnl9922c.c b/drivers/input/touchscreen/chipone_icnl9922c.c
 new file mode 100644
-index 000000000..1e3371dac
+index 0000000..6a5f5f6
 --- /dev/null
 +++ b/drivers/input/touchscreen/chipone_icnl9922c.c
 @@ -0,0 +1,904 @@
@@ -966,5 +966,5 @@ index 000000000..1e3371dac
 +MODULE_DESCRIPTION("Chipone ICNL9922C SPI TDDI Touchscreen Driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.55.0
+2.43.0
 

@@ -1,7 +1,7 @@
-From 9f17e6c16ea8202efd685c651bcdef1d62de90b8 Mon Sep 17 00:00:00 2001
+From 09a4d608c814cb19c349e6f5410cb402a0d53c2e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:28 +0000
-Subject: [PATCH 3/4] clk: mediatek: Add MT6789 IMP I2C wrapper clock driver
+Subject: [PATCH] clk: mediatek: Add MT6789 IMP I2C wrapper clock driver
 
 Add clock gate driver for the four MediaTek MT6789 IMP I2C wrapper
 clock controllers (imp_iic_wrap_c, imp_iic_wrap_en, imp_iic_wrap_n,
@@ -15,7 +15,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/clk/mediatek/clk-mt6789-imp_iic_wrap.c
 
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index d0af93d81..df385be13 100644
+index 247fbd9..b9fdaf2 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
 @@ -24,7 +24,7 @@ obj-$(CONFIG_COMMON_CLK_MT6779_VENCSYS) += clk-mt6779-venc.o
@@ -29,7 +29,7 @@ index d0af93d81..df385be13 100644
  obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
 diff --git a/drivers/clk/mediatek/clk-mt6789-imp_iic_wrap.c b/drivers/clk/mediatek/clk-mt6789-imp_iic_wrap.c
 new file mode 100644
-index 000000000..e1b1b0245
+index 0000000..f64e2d5
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-imp_iic_wrap.c
 @@ -0,0 +1,97 @@
@@ -131,5 +131,5 @@ index 000000000..e1b1b0245
 +MODULE_DESCRIPTION("MediaTek MT6789 I2C Wrapper clocks driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.55.0
+2.43.0
 

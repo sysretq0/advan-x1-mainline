@@ -1,4 +1,4 @@
-From aa3d7c4a688646599b476a0450f40fef170e30a4 Mon Sep 17 00:00:00 2001
+From 46dcf1b07bea7d227a20f767556d0b77c208d4aa Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 19:17:19 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Initialize Gen95 CCB control headers in
@@ -20,7 +20,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  2 files changed, 72 insertions(+)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index 3ccf21052..f3a1a752f 100644
+index 22b582d..e26f978 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -213,6 +213,26 @@ enum mtk_ccci_rt_feat_id {
@@ -51,7 +51,7 @@ index 3ccf21052..f3a1a752f 100644
  /* Ringbuf framing constants */
  #define CCCI_RBF_HEADER_MAGIC		0xee0000eeU
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 166dee4cc..acc3b5251 100644
+index f2995be..fffa867 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -52,6 +52,40 @@ static const u32 mtk_ccif_exp_sz[MTK_CCIF_QUEUE_NUM] = {
@@ -117,7 +117,7 @@ index 166dee4cc..acc3b5251 100644
  	/* Normal CCIF0 ringbuffers in SMEM_USER_CCISM_MCU (0x8e829000) */
  	off = 0;
  	for (i = 0; i < MTK_CCIF_QUEUE_NUM; i++) {
-@@ -1472,6 +1521,9 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1517,6 +1566,9 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  	static_assert(sizeof(struct mtk_ccci_sram_layout) <= MTK_CCIF_SRAM_SIZE);
  	static_assert(sizeof(union mtk_ccci_ex_content_v3) == 276);
  	static_assert(sizeof(struct mtk_ccci_ex_overview_v3) <= 512);
@@ -128,5 +128,5 @@ index 166dee4cc..acc3b5251 100644
  	ccci = devm_kzalloc(&pdev->dev, sizeof(*ccci), GFP_KERNEL);
  	if (!ccci)
 -- 
-2.55.0
+2.43.0
 

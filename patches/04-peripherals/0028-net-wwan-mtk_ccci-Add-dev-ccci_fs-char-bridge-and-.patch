@@ -1,4 +1,4 @@
-From 635fb8fb9b6dcf093d336f1e3e25d32505d5cb51 Mon Sep 17 00:00:00 2001
+From 58a9bd34ee54b623dda4e172153b6b5b6bd98602 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 18:24:03 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add /dev/ccci_fs char bridge and sysfs
@@ -24,12 +24,13 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/Makefile        |   2 +-
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      |  25 +++
- drivers/net/wwan/mtk_ccci/mtk_ccci_core.c | 176 ++++++++++++++++-----
- drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c   | 250 ++++++++++++++++++++++++++++++
- 4 files changed, 411 insertions(+), 42 deletions(-)
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c | 187 ++++++++++++----
+ drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c   | 250 ++++++++++++++++++++++
+ 4 files changed, 422 insertions(+), 42 deletions(-)
+ create mode 100644 drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c
 
 diff --git a/drivers/net/wwan/mtk_ccci/Makefile b/drivers/net/wwan/mtk_ccci/Makefile
-index f92bec6fa..92ab3d9ab 100644
+index f92bec6..92ab3d9 100644
 --- a/drivers/net/wwan/mtk_ccci/Makefile
 +++ b/drivers/net/wwan/mtk_ccci/Makefile
 @@ -2,4 +2,4 @@
@@ -39,7 +40,7 @@ index f92bec6fa..92ab3d9ab 100644
 -mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o mtk_ccci_rpc.o
 +mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o mtk_ccci_rpc.o mtk_ccci_fs.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index f03eb8808..2132e08b9 100644
+index f03eb88..2132e08 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -13,11 +13,14 @@
@@ -115,7 +116,7 @@ index f03eb8808..2132e08b9 100644
 +
  #endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 0e5e9ac14..9f080c286 100644
+index 0e5e9ac..0b69e7d 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -54,6 +54,7 @@ static const u32 mtk_ccif_exp_sz[MTK_CCIF_QUEUE_NUM] = {
@@ -285,7 +286,7 @@ index 0e5e9ac14..9f080c286 100644
  	/*
  	 * Reset CCIF0 hardware, clear AP+MD SRAM, and install the Gen95
  	 * 0x7274626e ("rtbn") + MDSS_DBG footer while MD is powered off
-@@ -1034,7 +1068,7 @@ static void mtk_ccci_boot_work(struct work_struct *work)
+@@ -1034,7 +1079,7 @@ static void mtk_ccci_boot_work(struct work_struct *work)
  	dev_info(ccci->dev, "MD MTCMOS ON: ret=%d pwr_sta=0x%08x\n", ret, pwr_sta);
  	if (ret) {
  		dev_err(ccci->dev, "MD MTCMOS power-on failed: %d\n", ret);
@@ -294,7 +295,7 @@ index 0e5e9ac14..9f080c286 100644
  		return;
  	}
  
-@@ -1052,28 +1086,30 @@ static void mtk_ccci_boot_work(struct work_struct *work)
+@@ -1052,28 +1097,30 @@ static void mtk_ccci_boot_work(struct work_struct *work)
  		 res.a0, res.a1, res.a2, res.a3);
  	if (ret) {
  		dev_err(ccci->dev, "MD_KERNEL_BOOT_UP SMC failed (%d)\n", ret);
@@ -332,7 +333,7 @@ index 0e5e9ac14..9f080c286 100644
  		WRITE_ONCE(ccci->state, MTK_CCCI_STATE_FAILED);
  	}
  }
-@@ -1135,14 +1171,64 @@ static ssize_t rpc_count_show(struct device *dev, struct device_attribute *attr,
+@@ -1135,14 +1182,64 @@ static ssize_t rpc_count_show(struct device *dev, struct device_attribute *attr,
  }
  static DEVICE_ATTR_RO(rpc_count);
  
@@ -397,7 +398,7 @@ index 0e5e9ac14..9f080c286 100644
  	NULL,
  };
  ATTRIBUTE_GROUPS(mtk_ccci);
-@@ -1369,11 +1455,18 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1369,11 +1466,18 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  	if (ret)
  		goto err_wq;
  
@@ -419,7 +420,7 @@ index 0e5e9ac14..9f080c286 100644
  	return 0;
  
  err_wq:
-@@ -1393,6 +1486,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
+@@ -1393,6 +1497,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
  		disable_irq(ccci->ccif_irq0);
  		disable_irq(ccci->ccif_irq1);
  	}
@@ -429,7 +430,7 @@ index 0e5e9ac14..9f080c286 100644
  
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c
 new file mode 100644
-index 000000000..ca31d09ff
+index 0000000..e3c9e0a
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c
 @@ -0,0 +1,250 @@
@@ -684,4 +685,5 @@ index 000000000..ca31d09ff
 +	mtk_ccci_fs_purge_rx(ccci);
 +}
 -- 
-2.55.0
+2.43.0
+

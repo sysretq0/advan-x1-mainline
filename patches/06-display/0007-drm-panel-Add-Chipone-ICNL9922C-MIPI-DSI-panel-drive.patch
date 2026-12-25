@@ -1,7 +1,7 @@
-From 7f8b6873cfc7ce8b7001bb2fae0b917c7b909543 Mon Sep 17 00:00:00 2001
+From 547112842a7a6090f82fb8d18c72d78ebbd00683 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:57 +0000
-Subject: [PATCH 7/7] drm/panel: Add Chipone ICNL9922C MIPI-DSI panel driver
+Subject: [PATCH] drm/panel: Add Chipone ICNL9922C MIPI-DSI panel driver
 
 Add MIPI-DSI panel driver for the Chipone ICNL9922C 1080x2460 4-lane
 VESA DSC 1.1 video-mode LCD panel (60/90/120 Hz) found on the
@@ -16,10 +16,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 
 diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 7a520b4d6..5db2e4041 100644
+index 40d186d..35ca726 100644
 --- a/drivers/gpu/drm/panel/Kconfig
 +++ b/drivers/gpu/drm/panel/Kconfig
-@@ -127,6 +127,16 @@ config DRM_PANEL_CHIPONE_ICNA35XX
+@@ -142,6 +142,16 @@ config DRM_PANEL_CHIPONE_ICNA35XX
  	  around the Chipone ICNA3512 and ICNA3520 display controllers,
  	  such as some Tianma panels used in AYN Odin2 Portal and Thor.
  
@@ -37,10 +37,10 @@ index 7a520b4d6..5db2e4041 100644
  	tristate "CHIPWEALTH CH13726A-based DSI panel"
  	depends on OF
 diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index da5175909..dc56bf2cd 100644
+index 964d7c8..fdc3026 100644
 --- a/drivers/gpu/drm/panel/Makefile
 +++ b/drivers/gpu/drm/panel/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_DRM_PANEL_BOE_TH101MB31UIG002_28A) += panel-boe-th101mb31ig002-28a.
+@@ -12,6 +12,7 @@ obj-$(CONFIG_DRM_PANEL_BOE_TH101MB31UIG002_28A) += panel-boe-th101mb31ig002-28a.
  obj-$(CONFIG_DRM_PANEL_BOE_TV101WUM_LL2) += panel-boe-tv101wum-ll2.o
  obj-$(CONFIG_DRM_PANEL_BOE_TV101WUM_NL6) += panel-boe-tv101wum-nl6.o
  obj-$(CONFIG_DRM_PANEL_CHIPONE_ICNA35XX) += panel-chipone-icna35xx.o
@@ -50,7 +50,7 @@ index da5175909..dc56bf2cd 100644
  obj-$(CONFIG_DRM_PANEL_LVDS) += panel-lvds.o
 diff --git a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 new file mode 100644
-index 000000000..02fab7b40
+index 0000000..83bc0d6
 --- /dev/null
 +++ b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 @@ -0,0 +1,565 @@
@@ -620,5 +620,5 @@ index 000000000..02fab7b40
 +MODULE_DESCRIPTION("Chipone ICNL9922C MIPI-DSI panel driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.55.0
+2.43.0
 

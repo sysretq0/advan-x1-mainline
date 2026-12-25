@@ -1,4 +1,4 @@
-From d33326a3fa7b756534cb049837dec032b0f5f618 Mon Sep 17 00:00:00 2001
+From fd711077985f5276fa2a81aa3256ca0a4d855355 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 12:55:49 +0000
 Subject: [PATCH] iommu/mediatek: Add MT6789 IOMMU support
@@ -18,7 +18,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 30 insertions(+)
 
 diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index e3d471701..038ed9e1f 100644
+index 0e03959..6388164 100644
 --- a/drivers/iommu/mtk_iommu.c
 +++ b/drivers/iommu/mtk_iommu.c
 @@ -168,6 +168,7 @@
@@ -29,7 +29,7 @@ index e3d471701..038ed9e1f 100644
  	M4U_MT6795,
  	M4U_MT8167,
  	M4U_MT8173,
-@@ -1589,6 +1590,34 @@ static const struct mtk_iommu_plat_data mt6779_data = {
+@@ -1591,6 +1592,34 @@ static const struct mtk_iommu_plat_data mt6779_data = {
  	.larbid_remap  = {{0}, {1}, {2}, {3}, {5}, {7, 8}, {10}, {9}},
  };
  
@@ -64,7 +64,7 @@ index e3d471701..038ed9e1f 100644
  static const struct mtk_iommu_plat_data mt6795_data = {
  	.m4u_plat     = M4U_MT6795,
  	.flags	      = HAS_4GB_MODE | HAS_BCLK | RESET_AXI |
-@@ -1902,6 +1931,7 @@ static const struct mtk_iommu_plat_data mt8365_data = {
+@@ -1904,6 +1933,7 @@ static const struct mtk_iommu_plat_data mt8365_data = {
  static const struct of_device_id mtk_iommu_of_ids[] = {
  	{ .compatible = "mediatek,mt2712-m4u", .data = &mt2712_data},
  	{ .compatible = "mediatek,mt6779-m4u", .data = &mt6779_data},
@@ -73,5 +73,5 @@ index e3d471701..038ed9e1f 100644
  	{ .compatible = "mediatek,mt6893-iommu-mm", .data = &mt6893_data},
  	{ .compatible = "mediatek,mt8167-m4u", .data = &mt8167_data},
 -- 
-2.55.0
+2.43.0
 

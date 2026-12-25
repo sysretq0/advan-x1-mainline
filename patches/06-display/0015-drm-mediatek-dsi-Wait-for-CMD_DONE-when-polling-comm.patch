@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 403e6766880f83c6f46be881a5c0e24e6eddce89 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 20:14:51 +0700
 Subject: [PATCH] drm/mediatek: dsi: Wait for CMD_DONE when polling commands on
@@ -31,10 +31,10 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  2 files changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index 88442dd..aa3178a 100644
+index fa9fee2..677821a 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -727,12 +727,12 @@ static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
+@@ -731,12 +731,12 @@ static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
  
  static void mtk_dsi_irq_data_set(struct mtk_dsi *dsi, u32 irq_bit)
  {
@@ -49,7 +49,7 @@ index 88442dd..aa3178a 100644
  }
  
  static s32 mtk_dsi_wait_for_irq_done(struct mtk_dsi *dsi, u32 irq_flag,
-@@ -782,12 +782,14 @@ static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
+@@ -785,12 +785,14 @@ static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
  	struct drm_device *drm = dsi->bridge.dev;
  
  	mtk_dsi_irq_data_clear(dsi, irq_flag);
@@ -64,7 +64,7 @@ index 88442dd..aa3178a 100644
  		ret = readl_poll_timeout(dsi->regs + DSI_INTSTA, val,
  					 !(val & DSI_BUSY), 100, t * 1000);
  		if (ret) {
-@@ -1416,8 +1418,22 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
+@@ -1428,8 +1430,22 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
  		u32 val;
  		int ret;
  
@@ -101,3 +101,6 @@ index 83bc0d6..01f314d 100644
  	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
  	mipi_dsi_msleep(&dsi_ctx, 20);
  	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+-- 
+2.43.0
+

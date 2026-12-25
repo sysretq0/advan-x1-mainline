@@ -1,4 +1,4 @@
-From ff24b9938ef2f68767a20b4eaf07b2b7e1c82817 Mon Sep 17 00:00:00 2001
+From 4ecc0303c262f9e7e5a68b39f5181585c9988cbb Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:04:16 +0000
 Subject: [PATCH] dt-bindings: nvmem: thermal: Add MT6358 PMIC eFuse and MT6366
@@ -12,18 +12,18 @@ nvmem-cells in mediatek,mt6358-accdet.yaml.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/mfd/mediatek,mt6397.yaml         |  6 +-
- .../bindings/nvmem/mediatek,mt6358-efuse.yaml | 46 +++++++++++
+ .../bindings/nvmem/mediatek,mt6358-efuse.yaml | 46 ++++++++++++
  .../sound/mediatek,mt6358-accdet.yaml         | 17 +++++
  .../thermal/mediatek,mt6366-pmic-temp.yaml    | 70 +++++++++++++++++++
- 4 files changed, 134 insertions(+), 1 deletion(-)
+ 4 files changed, 138 insertions(+), 1 deletion(-)
  create mode 100644 Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
  create mode 100644 Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml
 
 diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
-index 1790788b1..b2f3a189c 100644
+index 1790788..961ec18 100644
 --- a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
-@@ -188,13 +188,17 @@ properties:
+@@ -187,6 +187,7 @@ properties:
  
    efuse:
      type: object
@@ -31,7 +31,7 @@ index 1790788b1..b2f3a189c 100644
      unevaluatedProperties: false
      description:
        The efuse is responsible for storing calibration data, such as thermal
-       sensor calibration.
+@@ -194,7 +195,10 @@ properties:
  
      properties:
        compatible:
@@ -45,7 +45,7 @@ index 1790788b1..b2f3a189c 100644
          $ref: /schemas/nvmem/layouts/nvmem-layout.yaml#
 diff --git a/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml b/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
 new file mode 100644
-index 000000000..8ac0f926e
+index 0000000..78754be
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
 @@ -0,0 +1,46 @@
@@ -96,7 +96,7 @@ index 000000000..8ac0f926e
 +        };
 +    };
 diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
-index 6142c4bb1..5fd7b16b6 100644
+index 6142c4b..5fd7b16 100644
 --- a/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
 +++ b/Documentation/devicetree/bindings/sound/mediatek,mt6358-accdet.yaml
 @@ -93,6 +93,23 @@ properties:
@@ -125,7 +125,7 @@ index 6142c4bb1..5fd7b16b6 100644
  
 diff --git a/Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml b/Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml
 new file mode 100644
-index 000000000..719382ecc
+index 0000000..719382e
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/thermal/mediatek,mt6366-pmic-temp.yaml
 @@ -0,0 +1,70 @@
@@ -200,5 +200,5 @@ index 000000000..719382ecc
 +        #thermal-sensor-cells = <1>;
 +    };
 -- 
-2.55.0
+2.43.0
 

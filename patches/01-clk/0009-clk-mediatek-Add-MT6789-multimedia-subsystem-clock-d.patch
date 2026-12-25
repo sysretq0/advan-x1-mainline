@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 8e13d4759a5cde5a3295dc50cec0aa74de913424 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:36:00 +0700
 Subject: [PATCH] clk: mediatek: Add MT6789 multimedia subsystem clock drivers
@@ -20,18 +20,18 @@ power on their parent genpd.
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile            |   4 +-
- drivers/clk/mediatek/clk-mt6789-cam.c    |  96 +++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt6789-img.c    |  77 ++++++++++++++++++
- drivers/clk/mediatek/clk-mt6789-mdp.c    |  75 ++++++++++++++++++
- drivers/clk/mediatek/clk-mt6789-vcodec.c |  95 ++++++++++++++++++++++
- 5 files changed, 346 insertions(+), 1 deletion(-)
+ drivers/clk/mediatek/clk-mt6789-cam.c    |  95 ++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6789-img.c    |  79 +++++++++++++++
+ drivers/clk/mediatek/clk-mt6789-mdp.c    |  78 +++++++++++++++
+ drivers/clk/mediatek/clk-mt6789-vcodec.c | 119 +++++++++++++++++++++++
+ 5 files changed, 374 insertions(+), 1 deletion(-)
  create mode 100644 drivers/clk/mediatek/clk-mt6789-cam.c
  create mode 100644 drivers/clk/mediatek/clk-mt6789-img.c
  create mode 100644 drivers/clk/mediatek/clk-mt6789-mdp.c
  create mode 100644 drivers/clk/mediatek/clk-mt6789-vcodec.c
 
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index ade9dcb..6c41e19 100644
+index d50371e..8541b64 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
 @@ -25,7 +25,9 @@ obj-$(CONFIG_COMMON_CLK_MT6779_MFGCFG) += clk-mt6779-mfg.o
@@ -47,7 +47,7 @@ index ade9dcb..6c41e19 100644
  obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
 diff --git a/drivers/clk/mediatek/clk-mt6789-cam.c b/drivers/clk/mediatek/clk-mt6789-cam.c
 new file mode 100644
-index 0000000..f114b0e
+index 0000000..d402bab
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-cam.c
 @@ -0,0 +1,95 @@
@@ -148,7 +148,7 @@ index 0000000..f114b0e
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/mediatek/clk-mt6789-img.c b/drivers/clk/mediatek/clk-mt6789-img.c
 new file mode 100644
-index 0000000..47c8a11
+index 0000000..36cf95b
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-img.c
 @@ -0,0 +1,79 @@
@@ -233,7 +233,7 @@ index 0000000..47c8a11
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/mediatek/clk-mt6789-mdp.c b/drivers/clk/mediatek/clk-mt6789-mdp.c
 new file mode 100644
-index 0000000..c0d7d8f
+index 0000000..306edfe
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-mdp.c
 @@ -0,0 +1,78 @@
@@ -317,7 +317,7 @@ index 0000000..c0d7d8f
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/clk/mediatek/clk-mt6789-vcodec.c b/drivers/clk/mediatek/clk-mt6789-vcodec.c
 new file mode 100644
-index 0000000..9e4c5a0
+index 0000000..97b99f8
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-vcodec.c
 @@ -0,0 +1,119 @@
@@ -441,4 +441,5 @@ index 0000000..9e4c5a0
 +MODULE_DESCRIPTION("MediaTek MT6789 VDEC and VENC clocks driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.47.2
+2.43.0
+

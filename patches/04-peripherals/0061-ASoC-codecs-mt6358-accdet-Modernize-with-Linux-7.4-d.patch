@@ -1,4 +1,4 @@
-From 987b549691e36218779a2bfe247ebc60a355d970 Mon Sep 17 00:00:00 2001
+From 8193603b398fdbd73dd309a696e470d7e8dbdbbe Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:29 +0700
 Subject: [PATCH] ASoC: codecs: mt6358-accdet: Modernize with Linux 7.4 devm
@@ -149,3 +149,6 @@ index 99cd584..e7dc601 100644
  	if (!priv->wq)
  		return -ENOMEM;
  
+-- 
+2.43.0
+

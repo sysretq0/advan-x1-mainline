@@ -1,4 +1,4 @@
-From ec0bf1a85b487b39b6a00456eb849cca12626dab Mon Sep 17 00:00:00 2001
+From 385d8f8b778c49af5fa879d1ddfbf5c0f160fabc Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:02:40 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Read CCIF SRAM size and reset version
@@ -12,12 +12,12 @@ version 0.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/net/wwan/mtk_ccci/mtk_ccci.h          |  2 ++
- drivers/net/wwan/mtk_ccci/mtk_ccci_core.c     | 27 ++++++++++++++-----
- 2 files changed, 21 insertions(+), 6 deletions(-)
+ drivers/net/wwan/mtk_ccci/mtk_ccci.h      |  2 ++
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c | 27 ++++++++++++++++++-----
+ 2 files changed, 23 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index 1fe473e84..c30afc9fc 100644
+index 1fe473e..c30afc9 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -408,6 +408,8 @@ struct mtk_ccci_dev {
@@ -30,7 +30,7 @@ index 1fe473e84..c30afc9fc 100644
  	int wdt_irq;
  	int ccif_irq0;
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index e784e7ccc..81f0a0bda 100644
+index e784e7c..81f0a0b 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -168,7 +168,7 @@ static void mtk_ccif_hw_reset(struct mtk_ccci_dev *ccci)
@@ -97,5 +97,5 @@ index e784e7ccc..81f0a0bda 100644
  	ccci->ccif_irq1 = of_irq_get(ccif_np, 1);
  	if (ccci->ccif_irq0 <= 0 || ccci->ccif_irq1 <= 0) {
 -- 
-2.55.0
+2.43.0
 
