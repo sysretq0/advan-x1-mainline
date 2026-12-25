@@ -1,0 +1,125 @@
+From 579264aac10d9c7f152d170f691c179b611ffac0 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sat, 28 Nov 2026 04:00:00 +0700
+Subject: [PATCH 02/03] leds: sgm3140: make vin-supply optional
+
+Generic sgm3140 change, split out as its own patch: the
+binding does not require vin-supply, so use
+devm_regulator_get_optional() and skip regulator
+enable/disable when no vin regulator is described, instead
+of taking a dummy regulator. Boards that describe vin-supply
+are unchanged.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/leds/flash/leds-sgm3140.c | 58 +++++++++++++++++++------------
+ 1 file changed, 35 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/leds-sgm3140.c
+index 107d02c31..699d6f403 100644
+--- a/drivers/leds/flash/leds-sgm3140.c
++++ b/drivers/leds/flash/leds-sgm3140.c
+@@ -44,11 +44,13 @@ static int sgm3140_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ 		return 0;
+ 
+ 	if (state) {
+-		ret = regulator_enable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(fled_cdev->led_cdev.dev,
+-				"failed to enable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_enable(priv->vin_regulator);
++			if (ret) {
++				dev_err(fled_cdev->led_cdev.dev,
++					"failed to enable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 1);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 1);
+@@ -58,11 +60,13 @@ static int sgm3140_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ 		timer_delete_sync(&priv->powerdown_timer);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+-		ret = regulator_disable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(fled_cdev->led_cdev.dev,
+-				"failed to disable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_disable(priv->vin_regulator);
++			if (ret) {
++				dev_err(fled_cdev->led_cdev.dev,
++					"failed to disable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 	}
+ 
+@@ -108,11 +112,13 @@ static int sgm3140_brightness_set(struct led_classdev *led_cdev,
+ 		return 0;
+ 
+ 	if (enable) {
+-		ret = regulator_enable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(led_cdev->dev,
+-				"failed to enable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_enable(priv->vin_regulator);
++			if (ret) {
++				dev_err(led_cdev->dev,
++					"failed to enable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 1);
+@@ -120,11 +126,13 @@ static int sgm3140_brightness_set(struct led_classdev *led_cdev,
+ 		timer_delete_sync(&priv->powerdown_timer);
+ 		gpiod_set_value_cansleep(priv->flash_gpio, 0);
+ 		gpiod_set_value_cansleep(priv->enable_gpio, 0);
+-		ret = regulator_disable(priv->vin_regulator);
+-		if (ret) {
+-			dev_err(led_cdev->dev,
+-				"failed to disable regulator: %d\n", ret);
+-			return ret;
++		if (priv->vin_regulator) {
++			ret = regulator_disable(priv->vin_regulator);
++			if (ret) {
++				dev_err(led_cdev->dev,
++					"failed to disable regulator: %d\n", ret);
++				return ret;
++			}
+ 		}
+ 	}
+ 
+@@ -139,7 +147,8 @@ static void sgm3140_powerdown_timer(struct timer_list *t)
+ 
+ 	gpiod_set_value(priv->enable_gpio, 0);
+ 	gpiod_set_value(priv->flash_gpio, 0);
+-	regulator_disable(priv->vin_regulator);
++	if (priv->vin_regulator)
++		regulator_disable(priv->vin_regulator);
+ 
+ 	priv->enabled = false;
+ }
+@@ -208,11 +217,14 @@ static int sgm3140_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to request enable gpio\n");
+ 
+-	priv->vin_regulator = devm_regulator_get(&pdev->dev, "vin");
++	priv->vin_regulator = devm_regulator_get_optional(&pdev->dev, "vin");
+ 	ret = PTR_ERR_OR_ZERO(priv->vin_regulator);
+-	if (ret)
++	if (ret == -ENODEV) {
++		priv->vin_regulator = NULL;
++	} else if (ret) {
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to request regulator\n");
++	}
+ 
+ 	child_node = device_get_next_child_node(&pdev->dev, NULL);
+ 	if (!child_node) {
