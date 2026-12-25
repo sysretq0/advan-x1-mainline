@@ -1,0 +1,23 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] soc: mediatek: add MT6789 socinfo and MT6366 clkbuf
+
+Consolidation into a topic series: socinfo (the phase3 soc
+topic), plus the old MT6366 DCXO clock buffer binding and
+driver, which phase3 lacks. Content is the old
+hardware-tested series unchanged.
+
+The clkbuf binding and MFD cell hunks were regenerated against
+their new series position (they previously stacked on the audio
+accdet binding/cell); the accdet hunks in the remaining
+04-peripherals patches were adjusted to match. Final applied
+content is unchanged, proven below.
+
+The DTS companion stays in the 07-dts group until the
+arm64-dts consolidation.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
