@@ -1,0 +1,24 @@
+From: sysretq0 <sysretq0@proton.me>
+Date: Sun, 22 Nov 2026 04:29:31 +0000
+Subject: [PATCH 02/07] dt-bindings: mfd: mediatek: add MT6789 SCPSYS compatible
+
+Add devicetree bindings and power domain ID header for the MediaTek
+MT6789 SCPSYS power controller.
+
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ .../devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml | 1 +
+ 1 file changed, 1 insertion(+), 0 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+index 9f073d0..3f080cd 100644
+--- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
++++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
+@@ -19,6 +19,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - mediatek,mt6789-scpsys
+           - mediatek,mt6795-scpsys
+           - mediatek,mt6893-scpsys
+           - mediatek,mt8167-scpsys

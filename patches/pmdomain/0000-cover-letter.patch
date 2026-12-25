@@ -1,0 +1,32 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/07] pmdomain: mediatek: add MT6789 power domains
+
+Consolidation of the old 03-soc-power pmdomain patches into a
+topic series, following the advan-x1-linux phase3-quirks shape:
+power domain IDs, SCPSYS binding, driver, regulator coupler.
+Content is the old hardware-tested series unchanged, including
+the MFG domain supplies and bus protection that phase3 carries
+as a separate patch; they stay folded into the driver patch
+here rather than being split by hunk.
+
+Parked, documented not fixed: patches 5-7 are the old
+keep-active bring-up policy (MD, CONN, multimedia domains).
+Patch 6 also carries the generic drivers/pmdomain/core.c and
+include/linux/pm_domain.h change. Neither series is
+mainline-shaped here. Unpark trigger: a genpd-core discussion
+for the generic flag, or a proven suspend/resume story that
+lets the domains power down. Until then these patches are
+frozen except for mechanical rebase-conflict resolution.
+
+Delta not taken: phase3 names the ID header
+mediatek,mt6789-power.h; the old mt6789-power.h name is kept
+for zero diff, deferred to maintainer preference. The DTS
+companion stays in the 07-dts group until the arm64-dts
+consolidation.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.

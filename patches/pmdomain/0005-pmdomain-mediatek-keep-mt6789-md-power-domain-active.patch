@@ -1,8 +1,7 @@
-From e06718eb53cc9ae1518f4daf8807da2b0bd75738 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 08:54:00 +0000
-Subject: [PATCH] pmdomain: mediatek: Keep MT6789 MD power domain active across
- s2idle wakeup
+Subject: [PATCH 05/07] pmdomain: mediatek: keep MT6789 MD power domain active across s2idle wakeup
+
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -42,6 +41,3 @@ index d52a10f..331efea 100644
  	},
  	[MT6789_POWER_DOMAIN_CONN] = {
  		.name = "conn",
--- 
-2.43.0
-
