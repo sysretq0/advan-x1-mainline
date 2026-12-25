@@ -145,7 +145,7 @@ Register data is still inherited and unproven.
 | Topic | Patches | Notes |
 |---|---|---|
 | clk | 15 | per-subsystem tristates since batch 1; builtin_platform_driver, own clock binding, mfgcfg re-init remain; single critical clock unbooted |
-| pinctrl | 3 | phase3 tables/binding since batch 2, mt6765 debounce kept (phase3 mt6878 debounce unproven); table equivalence not generated-compared |
+| pinctrl | 3 | phase3 tables/binding since batch 2, mt6765 debounce kept (phase3 mt6878 debounce unproven); generated pin-by-pin equivalence, 222 pins, 0 reg diffs (see cover letter) |
 | display | 43 | DDP per-component split sound; one topic spanning drm/phy/panel/i2c/pwm/iommu/mailbox/SMI/regulator, quirk layer parked in effect, PHY split into per-SoC file with old content verbatim in batch 2 |
 | arm64-dts | 30 | placement shaped, old node set; Makefile entry since batch 1 |
 | touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
