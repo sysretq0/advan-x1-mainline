@@ -1,0 +1,22 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] media: mediatek: add MT6789 JPEG and VDEC support (parked)
+
+Consolidation of the old 04-peripherals media patches into
+a topic series: JPEG encoder binding and 34-bit DMA mask,
+stateless VDEC binding and H264 decoder. DTS companions
+stay in 07-dts until the arm64-dts consolidation.
+
+PARKED. The JPEG and VDEC support grew as bring-up
+scaffolding: the DMA-mask workaround and the stateless
+decoder have not been through the review shape mainline
+media drivers need (firmware interface documentation,
+per-SoC data separation, conformance testing). A proper
+version needs those, plus a decision on how much of the
+vendor codec interface is documented. Unpark trigger:
+media work resumes with that documentation and testing.
+Until then this topic is frozen except for mechanical
+rebase-conflict resolution; no opportunistic fixes.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
