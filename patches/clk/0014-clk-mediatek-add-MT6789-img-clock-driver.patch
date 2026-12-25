@@ -83,21 +83,21 @@ index 000000000..36cf95b65
 +		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 +
 +static const struct mtk_gate imgsys1_clks[] = {
-+	GATE_IMG(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "top_img1", 0),
-+	GATE_IMG(CLK_IMGSYS1_LARB10, "imgsys1_larb10", "top_img1", 1),
-+	GATE_IMG(CLK_IMGSYS1_DIP, "imgsys1_dip", "top_img1", 2),
-+	GATE_IMG(CLK_IMGSYS1_GALS, "imgsys1_gals", "top_img1", 12),
++	GATE_IMG(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "img1_ck", 0),
++	GATE_IMG(CLK_IMGSYS1_LARB10, "imgsys1_larb10", "img1_ck", 1),
++	GATE_IMG(CLK_IMGSYS1_DIP, "imgsys1_dip", "img1_ck", 2),
++	GATE_IMG(CLK_IMGSYS1_GALS, "imgsys1_gals", "img1_ck", 12),
 +};
 +
 +static const struct mtk_gate ipe_clks[] = {
-+	GATE_IMG(CLK_IPE_LARB19, "ipe_larb19", "top_ipe", 0),
-+	GATE_IMG(CLK_IPE_LARB20, "ipe_larb20", "top_ipe", 1),
-+	GATE_IMG(CLK_IPE_SMI_SUBCOM, "ipe_smi_subcom", "top_ipe", 2),
-+	GATE_IMG(CLK_IPE_FD, "ipe_fd", "top_ipe", 3),
-+	GATE_IMG(CLK_IPE_FE, "ipe_fe", "top_ipe", 4),
-+	GATE_IMG(CLK_IPE_RSC, "ipe_rsc", "top_ipe", 5),
-+	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "top_ipe", 6),
-+	GATE_IMG(CLK_IPE_GALS, "ipe_gals", "top_img1", 8),
++	GATE_IMG(CLK_IPE_LARB19, "ipe_larb19", "ipe_ck", 0),
++	GATE_IMG(CLK_IPE_LARB20, "ipe_larb20", "ipe_ck", 1),
++	GATE_IMG(CLK_IPE_SMI_SUBCOM, "ipe_smi_subcom", "ipe_ck", 2),
++	GATE_IMG(CLK_IPE_FD, "ipe_fd", "ipe_ck", 3),
++	GATE_IMG(CLK_IPE_FE, "ipe_fe", "ipe_ck", 4),
++	GATE_IMG(CLK_IPE_RSC, "ipe_rsc", "ipe_ck", 5),
++	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "ipe_ck", 6),
++	GATE_IMG(CLK_IPE_GALS, "ipe_gals", "img1_ck", 8),
 +};
 +
 +static const struct mtk_clk_desc imgsys1_desc = {
