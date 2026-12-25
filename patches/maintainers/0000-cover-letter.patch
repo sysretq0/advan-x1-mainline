@@ -1,0 +1,14 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] MAINTAINERS: add MT6789 entries
+
+Consolidation of the advan-x1-linux phase3-quirks
+maintainers series, adapted to the topics consolidated so
+far. New content by design: the applied tree gains
+MAINTAINERS entries and nothing else; behavior-free, no
+boot test needed. CW2217 entry dropped, upstream merged
+its own. Maintainer identity lines are as phase3 carries
+them, pending the author-identity decision.
+
+Proof: applying patches/series onto the pinned baseline
+differs from the pre-consolidation applied tree only in
+MAINTAINERS, board DTB byte-identical.
