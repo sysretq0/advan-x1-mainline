@@ -1,7 +1,7 @@
-From 79a859b826f55137f8fec3fcbf046dda0657893c Mon Sep 17 00:00:00 2001
+From 434bae91ab5380309db542d1450d100f3ab6a158 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:24:44 +0700
-Subject: [PATCH] dt-bindings: clock: mt6789: Add CLK_TOP_AUD_1 clock ID
+Subject: [PATCH 09/15] dt-bindings: clock: mt6789: add CLK_TOP_AUD_1 clock ID
 
 Add CLK_TOP_AUD_1 to the MT6789 topckgen clock binding header so
 topckgen can expose the "top_aud_1" 1:1 factor clock expected by the
@@ -13,7 +13,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/include/dt-bindings/clock/mt6789-clk.h b/include/dt-bindings/clock/mt6789-clk.h
-index e36ad77..2a1f545 100644
+index e36ad7763..2a1f5455e 100644
 --- a/include/dt-bindings/clock/mt6789-clk.h
 +++ b/include/dt-bindings/clock/mt6789-clk.h
 @@ -178,7 +178,8 @@

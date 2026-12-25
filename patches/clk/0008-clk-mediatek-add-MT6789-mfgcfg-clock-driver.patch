@@ -1,22 +1,9 @@
-From e0e80eefd49d34a05c83229d2548f60fa3a9f829 Mon Sep 17 00:00:00 2001
+From a30923be676f318333594c252634b36af6a1aa8d Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:25 +0700
-Subject: [PATCH] clk: mediatek: Add MT6789 MFGCFG clock driver
+Subject: [PATCH 08/15] clk: mediatek: add MT6789 mfgcfg clock driver
 
-Add the MediaTek MT6789 MFGCFG (0x13fbf000) clock gate driver providing
-CLK_MFGCFG_BG3D for the Mali-G57 MC2 GPU.
-
-When the MFG1 power domain cycles off during GPU runtime suspend, the
-MFG_TOP_CONFIG registers hardware-reset to gated state (MFG_CG_CON[0]=1)
-and default external CG/AXI bridge configuration. Ungating BG3D and
-re-applying the MT6789 external CG / AXI bridge settings on every clock
-enable (driven by Panfrost GPU_PM_RT runtime PM while MFG1 is powered on)
-restores the GPU clock path before Panfrost issues GPU_CMD_SOFT_RESET.
-
-Guard MFG_CG_CON hardware readback in is_enabled() with a spinlock and
-active-state flag so clk_disable_unused and clk_summary verify real
-hardware gate state while MFG1 is active without touching MFG_TOP_CONFIG
-MMIO while MFG1 is powered off.
+Add the MediaTek MT6789 MFGCFG clock driver.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
@@ -26,7 +13,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/clk/mediatek/clk-mt6789-mfgcfg.c
 
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index 5831ed3..d50371e 100644
+index 5831ed376..d50371e10 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
 @@ -25,7 +25,7 @@ obj-$(CONFIG_COMMON_CLK_MT6779_MFGCFG) += clk-mt6779-mfg.o
@@ -40,7 +27,7 @@ index 5831ed3..d50371e 100644
  obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
 diff --git a/drivers/clk/mediatek/clk-mt6789-mfgcfg.c b/drivers/clk/mediatek/clk-mt6789-mfgcfg.c
 new file mode 100644
-index 0000000..e1b71e8
+index 000000000..e1b71e848
 --- /dev/null
 +++ b/drivers/clk/mediatek/clk-mt6789-mfgcfg.c
 @@ -0,0 +1,180 @@

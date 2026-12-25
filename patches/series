@@ -2,15 +2,21 @@
 # Paths are relative to this directory. Cover letters (0000-*) are not applied.
 # Topic series first (clk, pinctrl, ...), then remaining numeric groups
 # in their original order until each is consolidated. See docs/consolidation.md.
-01-clk/0001-dt-bindings-clock-mediatek-Add-MT6789-clock-and-rese.patch
-01-clk/0002-clk-mediatek-Add-MT6789-core-clock-drivers.patch
-01-clk/0003-clk-mediatek-Add-MT6789-IMP-I2C-wrapper-clock-driver.patch
-01-clk/0004-clk-mediatek-Add-MT6789-MMSYS-clock-driver.patch
-01-clk/0005-clk-mediatek-Add-MT6789-MFGCFG-clock-driver.patch
-01-clk/0006-dt-bindings-clock-mt6789-Add-CLK_TOP_AUD_1-clock-ID.patch
-01-clk/0007-clk-mediatek-mt6789-Add-top_aud_1-factor-clock-for-a.patch
-01-clk/0008-dt-bindings-clock-mediatek-Add-MT6789-multimedia-clo.patch
-01-clk/0009-clk-mediatek-Add-MT6789-multimedia-subsystem-clock-d.patch
+clk/0001-dt-bindings-clock-mediatek-add-MT6789-clock-and-rese.patch
+clk/0002-dt-bindings-clock-mediatek-add-MT6789-clock-controll.patch
+clk/0003-clk-mediatek-add-MT6789-apmixedsys-clock-driver.patch
+clk/0004-clk-mediatek-add-MT6789-topckgen-clock-driver.patch
+clk/0005-clk-mediatek-add-MT6789-infra_ao-clock-driver.patch
+clk/0006-clk-mediatek-add-MT6789-imp_iic_wrap-clock-driver.patch
+clk/0007-clk-mediatek-add-MT6789-mm-clock-driver.patch
+clk/0008-clk-mediatek-add-MT6789-mfgcfg-clock-driver.patch
+clk/0009-dt-bindings-clock-mt6789-add-CLK_TOP_AUD_1-clock-ID.patch
+clk/0010-clk-mediatek-mt6789-add-top_aud_1-factor-clock-for-a.patch
+clk/0011-dt-bindings-clock-mediatek-add-MT6789-multimedia-clo.patch
+clk/0012-clk-mediatek-add-MT6789-mdp-clock-driver.patch
+clk/0013-clk-mediatek-add-MT6789-cam-clock-driver.patch
+clk/0014-clk-mediatek-add-MT6789-img-clock-driver.patch
+clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
 02-pinctrl/0001-dt-bindings-pinctrl-mediatek-Add-MT6789-pinctrl-bind.patch
 02-pinctrl/0002-pinctrl-mediatek-Add-MT6789-pinctrl-driver.patch
 03-soc-power/0001-dt-bindings-power-mediatek-Add-MT6789-power-domains.patch

@@ -1,7 +1,8 @@
-From 7b7432af631188c46676d492061a2a1c3fd6b23f Mon Sep 17 00:00:00 2001
+From 9c0cfc54876fc7d785c0608ecb5589a0da53ef08 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:24:44 +0700
-Subject: [PATCH] clk: mediatek: mt6789: Add top_aud_1 factor clock for audsys
+Subject: [PATCH 10/15] clk: mediatek: mt6789: add top_aud_1 factor clock for
+ audsys
 
 The shared MT8186/MT6789 audsys clock driver registers aud_tdm_clk with
 parent "top_aud_1", matching MT8186's topckgen naming. MT6789 topckgen
@@ -19,7 +20,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/clk/mediatek/clk-mt6789-topckgen.c b/drivers/clk/mediatek/clk-mt6789-topckgen.c
-index 0686648..45929ee 100644
+index 068664855..45929eed6 100644
 --- a/drivers/clk/mediatek/clk-mt6789-topckgen.c
 +++ b/drivers/clk/mediatek/clk-mt6789-topckgen.c
 @@ -99,6 +99,7 @@ static const struct mtk_fixed_factor top_divs[] = {
