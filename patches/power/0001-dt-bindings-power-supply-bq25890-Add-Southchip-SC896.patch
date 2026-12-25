@@ -1,7 +1,7 @@
 From fdc0941283176d17a024b0e6cdfcce36ef3ca9ad Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:29 +0000
-Subject: [PATCH] dt-bindings: power: supply: bq25890: Add Southchip SC89601A
+Subject: [PATCH 01/05] dt-bindings: power: supply: bq25890: Add Southchip SC89601A
  compatible
 
 Add the Southchip vendor prefix and document the register-compatible

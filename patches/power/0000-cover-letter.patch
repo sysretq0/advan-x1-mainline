@@ -1,0 +1,25 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/05] power: supply: add Southchip SC89601A charger support
+
+Consolidation of the old 04-peripherals bq25890/SC89601A
+patches into a topic series: binding, driver support, then
+the proven fixes (IINLIM sync from TCPM, disable charging
+before probe, absolute VINDPM) as their own patches. DTS
+companions stay in 07-dts until the arm64-dts consolidation.
+
+The phase3 power series splits the same support into per-chip
+quirk-data patches, which is the more mainline-shaped
+structure, but its own cover letter states the quirk paths
+are untested on the board, and its content differs from the
+old series in about 250 diff lines in bq25890_charger.c.
+Taking it would replace hardware-tested charging behaviour
+with unproven behaviour, so old content is kept and the
+quirk split is documented here as the proper shape for a
+future rewrite. That rewrite is boot-needed (charging,
+OTG boost, VINDPM and reset paths) and is not done
+opportunistically here. The phase3 CW2217 patches are not
+taken; upstream merged its own CW2217 driver in the rebase.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
