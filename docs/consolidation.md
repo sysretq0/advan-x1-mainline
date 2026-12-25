@@ -31,10 +31,9 @@ old numbered groups. Patch subjects are the renumbered
 per-topic subjects from the reference; `Assisted-by:`
 trailers and cover letters are preserved verbatim, so
 some cover text still describes the reference-branch
-consolidation batches (and, in untouched topics, the old
-07-dts group); that text is inherited, not a claim about
-this branch's history. `mt6789-linux` and PR #2 are
-untouched; this branch is local only, nothing pushed.
+consolidation batches; that text is inherited, not a claim
+about this branch's history. `mt6789-linux` and PR #2 are
+untouched.
 
 Non-patch content (connsys drivers under
 `drivers/connsys`, config, rootfs, gentoo) is inherited
@@ -50,8 +49,13 @@ upstream-acceptability criterion, and it was wrong: two of
 the 17 (pwrap, thermal) were internally inconsistent as an
 applied set, because phase3 binding/driver content had been
 taken without its DTS companion. The classification below
-is the honest recount. About 7 of 27 topics are
-upstream-shaped, two of them halves.
+is the honest recount. 9 of 27 topics are
+upstream-shaped, two of them halves (clk and pinctrl
+count: per-subsystem tristate Kconfig, consistent
+binding/driver/DTS and a single CLK_IS_CRITICAL for
+clk, phase3 tables/binding with generated equivalence
+for pinctrl; boot-tested 2026-12-25 after the topckgen
+_ck parent-name fix).
 
 ## Rules
 
@@ -105,16 +109,13 @@ upstream-shaped, two of them halves.
   the patch files are verbatim from the reference.
 - The board has a Makefile entry (arm64-dts patch 3), so
   `make dtbs` covers it and `dtbs_check` will too.
-  dtbs_check has not been run: there is no dtschema in
-  this environment, so its result is unproven. Expect
-  the first errors in the parked connsys bindings
-  (generic compatibles `mediatek,wifi`, `mediatek,btif`,
-  `mediatek,consys_emi_reserved`, vendor properties, no
-  mainline consumer); a previous dt_binding_check run
-  already flagged an example schema error in
-  `mediatek,mt6789-consys.yaml`. Surfacing those errors
-  is the point of the Makefile entry; fixing the parked
-  bindings is not done here.
+  dtbs_check (dt-validate) run 2026-12-25: only the
+  parked connsys node errors (consys@18002000 pmic
+  property type, no schema match for
+  mediatek,mt6789-consys, example schema error in
+  mediatek,mt6789-consys.yaml), plus an upstream
+  qcom,eud.yaml parse error unrelated to this series.
+  Fixing the parked bindings is not done here.
 - DTS mirror: `dts/mt6789.dtsi` and
   `dts/mt6789-advan-x1.dts` match the applied DTS
   exactly (zero drift), which is what
@@ -139,13 +140,13 @@ Register data is still inherited and unproven.
 | cpufreq | 0 + cover | record only; generic mediatek,cpufreq-hw DTS in arm64-dts |
 | soc (half) | 1 of 3 | socinfo is exact upstream form |
 | thermal (half) | 3 of 6 | LVTS binding, generic mechanisms, MT6789 data |
+| clk | 15 | per-subsystem tristates, single CLK_IS_CRITICAL (66M AP bus), phase3 _ck parent names; boot-tested 2026-12-25 |
+| pinctrl | 3 | phase3 tables/binding, generated equivalence 222 pins 0 reg diffs; debounce table see cover |
 
 ### Upstream-shaped shell, re-homed or phase3 content
 
 | Topic | Patches | Notes |
 |---|---|---|
-| clk | 15 | per-subsystem tristates since batch 1; builtin_platform_driver, own clock binding, mfgcfg re-init remain; single critical clock unbooted |
-| pinctrl | 3 | phase3 tables/binding since batch 2, mt6765 debounce kept (phase3 mt6878 debounce unproven); generated pin-by-pin equivalence, 222 pins, 0 reg diffs (see cover letter) |
 | display | 43 | DDP per-component split sound; one topic spanning drm/phy/panel/i2c/pwm/iommu/mailbox/SMI/regulator, quirk layer parked in effect, PHY split into per-SoC file with old content verbatim in batch 2 |
 | arm64-dts | 30 | placement shaped, old node set; Makefile entry since batch 1 |
 | touch | 2 | phase3 base since batch 2; firmware-in-probe delta boot-needed with counted suspend/resume |
@@ -283,11 +284,8 @@ this category, not the one-boot list.
   push. PR #1 (rebase branch) remains open; whether it
   closes once a consolidated branch is pushed is
   undecided.
-- Covers of untouched topics still mention the old
-  07-dts group; DTS companions are in arm64-dts. Fixing
-  those cover texts is deferred, not done here.
-- dtbs_check result is unproven (no dtschema here);
-  connsys binding errors are expected first.
+- dtbs_check: only parked connsys errors remain (see
+  Verification).
 
 ## AI assistance provenance
 

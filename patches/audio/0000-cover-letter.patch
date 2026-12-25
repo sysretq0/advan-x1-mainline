@@ -7,8 +7,8 @@ and ACCDET codec bindings and drivers, auxiliary amp
 wiring, the accdet eFuse-cell binding remnant (old 0043),
 eFuse moisture compensation, lineout event, AFE system
 suspend restore, devm modernisation, and the PCM2 MD1
-voice-call path. DTS companions stay in 07-dts until the
-arm64-dts consolidation. The combined bindings patch (old
+voice-call path. DTS companions are in the arm64-dts
+topic. The combined bindings patch (old
 0034) also touches the bq25890 and musb bindings; it is
 kept intact rather than split, so this topic applies after
 power and usb in patches/series.
