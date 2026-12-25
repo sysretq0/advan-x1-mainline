@@ -1,7 +1,7 @@
 From 984eed04baacea7cb7b91730ee06223c31509a51 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 14:15:47 +0000
-Subject: [PATCH] dt-bindings: input: touchscreen: Add Chipone ICNL9922C SPI
+Subject: [PATCH 01/05] dt-bindings: input: touchscreen: Add Chipone ICNL9922C SPI
  TDDI binding
 
 Add the devicetree binding for the Chipone ICNL9922C SPI TDDI

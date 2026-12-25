@@ -1,7 +1,7 @@
 From 680ffa1595e821baa2c8409dfcbf4092fae82b0f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Thu, 26 Nov 2026 10:45:00 +0000
-Subject: [PATCH] Input: chipone-icnl9922c - avoid ABBA deadlock in
+Subject: [PATCH 03/05] Input: chipone-icnl9922c - avoid ABBA deadlock in
  panel_unpreparing
 
 icnl9922c_panel_unpreparing() previously held ts->lock while calling
