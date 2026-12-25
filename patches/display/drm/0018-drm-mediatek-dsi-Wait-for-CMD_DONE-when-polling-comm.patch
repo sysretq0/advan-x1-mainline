@@ -1,7 +1,7 @@
 From 0f65dba679c2ce3b62d78ecc3c9d56601e65b38f Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 25 Dec 2026 10:17:35 +0000
-Subject: [PATCH 17/18] drm/mediatek: dsi: Wait for CMD_DONE when polling commands on
+Subject: [PATCH 18/19] drm/mediatek: dsi: Wait for CMD_DONE when polling commands on
  MT6789
 
 On MediaTek MT6789, mtk_dsi_host_send_cmd() previously polled

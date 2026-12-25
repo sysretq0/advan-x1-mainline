@@ -1,7 +1,7 @@
 From 57bf14c12432417b22ca9bb7a66cd85af7226d51 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:31 +0000
-Subject: [PATCH 14/18] drm/mediatek: Add MT6789 DDP shadow-bypass data, disabled
+Subject: [PATCH 15/19] drm/mediatek: Add MT6789 DDP shadow-bypass data, disabled
 
 Add bypass_shadow match-data fields and the gated BYPASS_SHADOW
 write paths for MT6789 OVL, COLOR, CCORR, AAL and DITHER, following

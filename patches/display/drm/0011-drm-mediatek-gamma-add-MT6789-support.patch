@@ -1,7 +1,7 @@
 From ee65c2ac80030126f3cbf5112e9f02f7b616d87c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:08 +0000
-Subject: [PATCH 10/18] drm/mediatek: gamma: add MT6789 support
+Subject: [PATCH 11/19] drm/mediatek: gamma: add MT6789 support
 
 Add MediaTek MT6789 display subsystem match data across mtk_drm_drv
 and the DDP subdrivers (OVL, RDMA, COLOR, CCORR, AAL, GAMMA), plus a

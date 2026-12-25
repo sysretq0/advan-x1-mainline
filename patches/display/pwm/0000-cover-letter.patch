@@ -1,7 +1,7 @@
 From: sysretq0 <sysretq0@proton.me>
 Subject: [PATCH 00/02] pwm: mediatek: MT6789 DISP PWM
 
-Per-subsystem split of the 43-patch display topic.
+Per-subsystem split of the 44-patch display topic.
 The proven minimal quirk set (Q01+Q10+Q11+Q14) is
 folded into the series. Content,
 provenance, quirk decision and boot-needed items are

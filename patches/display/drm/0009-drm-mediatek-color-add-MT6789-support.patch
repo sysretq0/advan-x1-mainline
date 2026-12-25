@@ -1,7 +1,7 @@
-From f6709792cd8a6fd73b59ecd74b48a8dac81fbc23 Mon Sep 17 00:00:00 2001
+From c82ae2f0ce324635642bb8c30108197de306eeb1 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
-Date: Fri, 25 Dec 2026 10:17:07 +0000
-Subject: [PATCH 09/18] drm/mediatek: ccorr: add MT6789 support
+Date: Fri, 25 Dec 2026 10:17:06 +0000
+Subject: [PATCH 09/19] drm/mediatek: color: add MT6789 support
 
 Add MediaTek MT6789 display subsystem match data across mtk_drm_drv
 and the DDP subdrivers (OVL, RDMA, COLOR, CCORR, AAL, GAMMA), plus a
@@ -21,19 +21,19 @@ Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
- drivers/gpu/drm/mediatek/mtk_disp_ccorr.c | 2 ++
+ drivers/gpu/drm/mediatek/mtk_disp_color.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-index 5f64a0a6e..631c8bbcc 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-@@ -178,6 +178,8 @@ static const struct mtk_disp_ccorr_data mt8192_ccorr_driver_data = {
- };
- 
- static const struct of_device_id mtk_disp_ccorr_driver_dt_match[] = {
-+	{ .compatible = "mediatek,mt6789-disp-ccorr",
-+	  .data = &mt8192_ccorr_driver_data},
- 	{ .compatible = "mediatek,mt8183-disp-ccorr",
- 	  .data = &mt8183_ccorr_driver_data},
- 	{ .compatible = "mediatek,mt8192-disp-ccorr",
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
+index 7af9966c0..5d3ca9fc7 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
+@@ -147,6 +147,8 @@ static const struct mtk_disp_color_data mt8173_color_driver_data = {
+ static const struct of_device_id mtk_disp_color_driver_dt_match[] = {
+ 	{ .compatible = "mediatek,mt2701-disp-color",
+ 	  .data = &mt2701_color_driver_data},
++	{ .compatible = "mediatek,mt6789-disp-color",
++	  .data = &mt8173_color_driver_data},
+ 	{ .compatible = "mediatek,mt8167-disp-color",
+ 	  .data = &mt8167_color_driver_data},
+ 	{ .compatible = "mediatek,mt8173-disp-color",

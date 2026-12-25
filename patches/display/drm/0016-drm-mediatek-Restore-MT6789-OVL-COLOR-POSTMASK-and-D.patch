@@ -1,7 +1,7 @@
 From 2af97503ce4f5d11732d2da8aedcbbc6ebb2e44e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:33 +0000
-Subject: [PATCH 15/18] drm/mediatek: Restore MT6789 OVL, COLOR, POSTMASK, and DSI
+Subject: [PATCH 16/19] drm/mediatek: Restore MT6789 OVL, COLOR, POSTMASK, and DSI
  cold-start registers
 
 Add MT6789 cold-start register definitions and gated restore paths

@@ -1,0 +1,53 @@
+From 01c5d6dadd16ca857d65669897c8c2a18e1ed476 Mon Sep 17 00:00:00 2001
+From: CoreShift <324514544+sysretq0@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 20:18:53 +0000
+Subject: [PATCH 02/19] drm/mediatek: Program DDP bgclr input by pipeline topology
+
+mtk_crtc_ddp_hw_init() only enables the external
+background-colour input on the second DDP component and
+leaves the head component's select bit at whatever state
+it was in. The head component has no predecessor, so its
+external background-colour input has no source; on MT6789
+leaving it selected stalls frame completion with vblank
+timeouts, and clearing it is required for display
+bring-up.
+
+Program the select explicitly for every component on
+every hw_init: internal background colour for the head
+component, external input for every later component. The
+mtk_ddp_comp_bgclr_in_on/off wrappers already no-op on
+components without bgclr support, so this is
+deterministic regardless of reset state and does not
+change pipelines where the head select bit already
+resets to internal.
+
+Assisted-by: CoreShift:muse-spark-1.3
+
+Signed-off-by: CoreShift <324514544+sysretq0@users.noreply.github.com>
+---
+ drivers/gpu/drm/mediatek/mtk_crtc.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index 4ec74da66..04d13bbab 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -409,7 +409,17 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+ 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+ 
+-		if (i == 1)
++		/*
++		 * The head component has no predecessor, so it must use
++		 * its internal background colour; later components take
++		 * the external background-colour input from the previous
++		 * component. Program this explicitly on every hw_init
++		 * instead of relying on the reset state of the select
++		 * bit. Components without bgclr support are a no-op.
++		 */
++		if (i == 0)
++			mtk_ddp_comp_bgclr_in_off(comp);
++		else
+ 			mtk_ddp_comp_bgclr_in_on(comp);
+ 
+ 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);

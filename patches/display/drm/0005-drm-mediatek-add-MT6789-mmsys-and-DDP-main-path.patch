@@ -1,7 +1,7 @@
 From 84f013285c0548d8bf785090ab352029cf390f59 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:01 +0000
-Subject: [PATCH 04/18] drm/mediatek: add MT6789 mmsys and DDP main path
+Subject: [PATCH 05/19] drm/mediatek: add MT6789 mmsys and DDP main path
 
 Add MediaTek MT6789 display subsystem match data across mtk_drm_drv
 and the DDP subdrivers (OVL, RDMA, COLOR, CCORR, AAL, GAMMA), plus a

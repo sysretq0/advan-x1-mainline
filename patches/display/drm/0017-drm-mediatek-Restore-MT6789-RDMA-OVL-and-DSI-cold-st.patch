@@ -1,7 +1,7 @@
 From b78d45ea44ecd2561c00692c482b0f02d43d7e23 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 25 Dec 2026 10:17:34 +0000
-Subject: [PATCH 16/18] drm/mediatek: Restore MT6789 RDMA, OVL, and DSI cold-start
+Subject: [PATCH 17/19] drm/mediatek: Restore MT6789 RDMA, OVL, and DSI cold-start
  registers
 
 Add MT6789 RDMA cold-start register definitions and the gated
