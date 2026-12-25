@@ -1,7 +1,7 @@
 From 5024488a0ba3afa6fb43d0ee45cc76323710b210 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 16:52:39 +0000
-Subject: [PATCH] Input: add Chipone ICNL9922C SPI TDDI touchscreen driver
+Subject: [PATCH 02/05] Input: add Chipone ICNL9922C SPI TDDI touchscreen driver
 
 Add a mainline SPI touchscreen driver for the Chipone ICNL9922C TDDI
 controller supporting TCS normal-mode multitouch readout, DRW

@@ -1,7 +1,7 @@
 From ca02c19761bbb3fdf05fc1cbf846553db8fc5985 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 22:50:00 +0700
-Subject: [PATCH] Input: chipone-icnl9922c - mask IRQ unlazily and clear
+Subject: [PATCH 04/05] Input: chipone-icnl9922c - mask IRQ unlazily and clear
  pending IRQ on resume
 
 The ICNL9922C TDDI touchscreen uses an edge-falling EINT interrupt.

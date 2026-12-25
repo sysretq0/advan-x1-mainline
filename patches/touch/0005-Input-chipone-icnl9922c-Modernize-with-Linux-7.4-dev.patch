@@ -1,7 +1,7 @@
 From dfc0a652b86d88d197353f21523769749600a8e7 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:29 +0700
-Subject: [PATCH] Input: chipone-icnl9922c - modernize with Linux 7.4 devm and
+Subject: [PATCH 05/05] Input: chipone-icnl9922c - modernize with Linux 7.4 devm and
  cleanup helpers
 
 Convert chipone_icnl9922c.c to devm_kzalloc_obj(), devm_mutex_init(),
