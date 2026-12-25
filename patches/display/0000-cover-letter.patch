@@ -1,0 +1,91 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/43] drm/mediatek: add MT6789 display support
+
+Consolidation of the old 06-display group plus the display
+parts of 03-soc-power (mmsys, mutex, SMI, IOMMU) and
+04-peripherals (I2C, DISP PWM, TPS65132) into a topic
+series following the advan-x1-linux phase3-quirks shape:
+generic prep fixes, bindings, mmsys/mutex, DDP main path
+and per-component patches (ovl, rdma, color, ccorr, gamma,
+aal split out of the old combined pipeline patch), PHY,
+panel, DSI/DSC, support bus drivers, then the old proven
+fixes as their own patches. The phase3 mmsys clock patch
+is not repeated; it already landed in the clk topic. DTS
+companions landed in the arm64-dts consolidation
+(display patch 18 there, GCE node patch 29).
+
+Content is the old hardware-tested series, not phase3
+content, where the two differ in behaviour: phase3 display
+is not reliably working on the board (vblank stall and
+TPS65132 probe failure are intermittent and independent),
+while the old series is hardware-tested. Kept from old:
+cold-start register restores, ULPS lane isolation, DSI
+runtime-PM/suspend sequence, CMD_DONE polling, the
+union-resolved DSI poweron from the rebase, SMI
+sub-commons and arbiter init, mutex/mmsys DSI0 restore,
+and the TPS65132 I2C wakeup mechanism (probe wake wait,
+enable-GPIO sync, bounded retry). The unproven TPS65132
+candidates T1/T2/T3 are not absorbed. MM_RST_SEL is
+BIT(9), the proven stock value; phase3 carries BIT(10),
+which is wrong and was not taken. Old bindings are kept
+where they match the proven DTS (SMI sub-common schema,
+mediatek,mt6789-iommu-mm, panel additionalProperties);
+phase3 binding variants there are not more proper. The
+MT6789 PHY code is old content verbatim, moved to its
+own per-SoC phy-mtk-mipi-dsi-mt6789.c (shape-audit
+batch 2, equivalence-proven file split, sanity boot
+needed); the phase3 file of that name carries different,
+unproven Q08/Q10 code, which was not taken.
+
+Quirk decision, explicit: all Q01-Q14 equivalents remain
+in the series, because in the old content they are folded
+into the pipeline, DSI, PHY, IOMMU, SMI, I2C and panel
+patches and are not separable groups. The 2026-12-22
+direction to absorb only Q09-Q11 and ditch the other
+quirks was a minimal-working-set experiment on the
+phase3 tree, where no combination reliably works; it is
+not applied here, because ditching proven old content to
+match it would be the riskier silent move. Reducing to a
+minimal set remains open work and is boot-needed: it
+needs counted boots per group against the intermittent
+vblank failure, which 2-3 boots cannot discriminate.
+Q09/Q10/Q11 are required (panel command path, no
+scheduling-while-atomic, IOMMU restore) and are present.
+The tests/quirk-reverts scaffolding is not carried: this
+repository has no quirk CI, the reverts do not apply to
+the consolidated tree (Q09 and Q-ALL already failed on
+the synced phase3 tree), and regenerating them only
+makes sense if the minimal-set experiment resumes here.
+
+Delta taken from phase3, behavior-free: GCE binding,
+mt6789-gce.h and mailbox platform data (patches 15 and
+33, regenerated for upstream mt6572-gce context). The
+board DTS had no GCE node; it landed as arm64-dts patch
+29 and enabling it is boot-needed. Those two patches keep their phase3
+authorship, Diky Vinus <dikyvinus@gmail.com>, pending
+the author-identity decision; all other patches keep
+their old authorship as-is.
+
+Proof: applying patches/series onto the pinned baseline
+a79543c10b20 differs from the pre-consolidation applied
+tree in exactly the three GCE files (gce-mailbox.yaml,
+mtk-cmdq-mailbox.c, new mt6789-gce.h); every other
+touched file is identical and the board DTB is unchanged.
+No boot test needed for this reshape; boot-needed items
+are the GCE node, any minimal-quirk-set reduction, and
+the phase3 PHY file/content if ever taken.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
