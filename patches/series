@@ -115,8 +115,10 @@ touch/0004-Input-chipone-icnl9922c-Clear-pending-IRQ-on-panel-r.patch
 touch/0005-Input-chipone-icnl9922c-Modernize-with-Linux-7.4-dev.patch
 04-peripherals/0020-ASoC-dt-bindings-mediatek-Add-MT6789-AFE-and-MT6366-.patch
 04-peripherals/0021-ASoC-mediatek-mt8186-Add-MT6789-AFE-and-MT6366-sound.patch
-04-peripherals/0022-dt-bindings-ufs-usb-phy-Add-MT6789-compatibles.patch
-04-peripherals/0024-phy-mediatek-tphy-Add-MT6789-USB2-PHY-wakeup-and-OTG.patch
+usb/0001-dt-bindings-ufs-usb-phy-Add-MT6789-compatibles.patch
+usb/0002-phy-mediatek-tphy-Add-MT6789-USB2-PHY-wakeup-and-OTG.patch
+usb/0003-usb-musb-mediatek-Balance-OTG-PHY-power-and-order-ph.patch
+usb/0004-usb-musb-gadget-Preserve-active-host-session-when-bi.patch
 04-peripherals/0025-dt-bindings-net-Add-MediaTek-MT6789-CCCI-CCIF-and-DP.patch
 04-peripherals/0026-net-wwan-Add-MediaTek-MT6789-CCCI-CCIF0-modem-core-d.patch
 04-peripherals/0027-net-wwan-mtk_ccci-Add-CCCI-RPC-responder-for-MT6789.patch
@@ -138,8 +140,6 @@ touch/0005-Input-chipone-icnl9922c-Modernize-with-Linux-7.4-dev.patch
 04-peripherals/0051-net-wwan-mtk_ccci-Quietly-drain-CCCI_CH_IMSM_RX-chan.patch
 04-peripherals/0052-ASoC-codecs-mt6358-Implement-mt_lo_event-for-lineout.patch
 04-peripherals/0055-net-wwan-mtk_ccci-Quietly-drain-CCCI-IPC-and-IPC_UAR.patch
-04-peripherals/0057-usb-musb-mediatek-Balance-OTG-PHY-power-and-order-ph.patch
-04-peripherals/0058-usb-musb-gadget-Preserve-active-host-session-when-bi.patch
 04-peripherals/0059-ASoC-mediatek-mt8186-Restore-MT6789-AFE-across-syste.patch
 04-peripherals/0061-ASoC-codecs-mt6358-accdet-Modernize-with-Linux-7.4-d.patch
 04-peripherals/0062-net-wwan-mtk_ccci-Modernize-with-Linux-7.4-alloc-and.patch
