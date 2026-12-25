@@ -1,7 +1,6 @@
-From 31d7bc955aaff29ddb08f5d0d34c818c866f033e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:38 +0000
-Subject: [PATCH] spi: spi-mt65xx: Add MT6789 SPI support
+Subject: [PATCH 02/02] spi: spi-mt65xx: add MT6789 SPI support
 
 Add mediatek,mt6789-spi support to spi-mt65xx with a dedicated
 mt6789_compat descriptor enabling SPI_CONTROLLER_MUST_RX alongside
@@ -72,6 +71,3 @@ index 850b3f8..806c772 100644
  	if (mdata->dev_comp->ipm_design)
  		host->mode_bits |= SPI_LOOP | SPI_RX_DUAL | SPI_TX_DUAL |
  				   SPI_RX_QUAD | SPI_TX_QUAD;
--- 
-2.43.0
-

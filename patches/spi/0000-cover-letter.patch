@@ -1,0 +1,15 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/02] spi: mediatek: add MT6789 SPI support
+
+Consolidation of the old spi patches into a topic series,
+following the advan-x1-linux phase3-quirks shape (binding,
+driver). Content is the old hardware-tested series
+unchanged. DTS companions stay in the 07-dts group until
+the arm64-dts consolidation.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
