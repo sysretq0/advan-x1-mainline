@@ -7,15 +7,15 @@ Artifact name encodes the combination, e.g.
 inside the bundle records it too.
 
 - `minimal_quirk`: applies `minimal-quirk.patch` after the series.
-  End state Q02+Q08+Q10+Q11+shadow-bypass datapath only: Q02 DSC
-  force-commit/obuf and Q08 ULPS sleepout kept, Q09 equivalents
+  End state Q02+Q08+Q10+Q11+Q12+shadow-bypass datapath only: Q02 DSC
+  force-commit/obuf, Q08 ULPS sleepout and Q12 SMI common init kept, Q09 equivalents
   removed (mt6789_dphy_timing/poll_for_idle off), bypass_shadow/
   force_relay/cold-start datapath flags kept (shadow parts of
   Q03/Q04/Q05/Q06), other quirks ditched as before.
   Counted boots: picture / TPS65132 probe / vblank rate vs baseline.
   Note: non-Q v2 extras stay (TPS sync, DSI runtime-PM, mutex/mmsys
   restore, SMI sub-common init, CMDQ wiring), so this is
-  Q02+Q08+Q10+Q11+shadow-bypass plus those, not in isolation.
+  Q02+Q08+Q10+Q11+Q12+shadow-bypass plus those, not in isolation.
 - `scp_enable`: merges `config/extra/scp-enable.configfrag`
   (CONFIG_REMOTEPROC, CONFIG_MTK_SCP_RV55). DTS node is already
   status="okay". Firmware `mediatek/mt6789/scp_rv55.bin` and
