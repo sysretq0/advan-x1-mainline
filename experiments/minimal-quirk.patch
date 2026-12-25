@@ -1,19 +1,23 @@
-Subject: [EXPERIMENT] MT6789 display: Q10+Q11+shadow-bypass datapath only
+Subject: [EXPERIMENT] MT6789 display: Q02+Q10+Q11+shadow-bypass only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q10 + Q11 + the shadow-bypass datapath mechanism only.
+End state: Q02 + Q10 + Q11 + the shadow-bypass datapath mechanism only.
 Passthrough display works on full v2, so bootloader/handover state is
 not a variable; the lit-but-blank minimal+scp boot points at the
 datapath shadow/relay handling this patch now keeps, with Q09 removed.
+Shadow bypass alone was not enough (lit-but-blank), so Q02 DSC is
+kept as the next single variable.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
 
 Kept:
+  Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT in
+       mtk_dsc_start stays (unconditional in v2), untouched.
   Q10  phy-mtk-mipi-dsi-mt6789 PLL prepare early return when
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
@@ -29,8 +33,6 @@ Kept:
 
 Ditched:
   Q01  crtc head bgclr_in_off (drm/0012).
-  Q02  DSC need_obuf_sw off, DSC_FORCE_COMMIT in mtk_dsc_start removed
-       (unconditional in v2).
   Q03  postmask_ext_cfg off (drm/0014,0015); dither bypass_shadow
        kept, see above. Upstream DITHER_RELAY_MODE/
        POSTMASK_RELAY_MODE writes remain.
@@ -62,7 +64,7 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
+  Q02+Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -88,19 +90,7 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/
 index 674713db6..a0bb65495 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-@@ -412,11 +412,6 @@ static void mtk_dsc_start(struct device *dev)
- {
- 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
- 
--	if (priv->dsc)
--		mtk_ddp_write_mask(NULL, DSC_FORCE_COMMIT, &priv->cmdq_reg,
--				   priv->regs, DISP_REG_DSC_SHADOW,
--				   DSC_FORCE_COMMIT);
--
- 	/* write with mask to reserve the value set in mtk_dsc_config */
- 	mtk_ddp_write_mask(NULL, DSC_EN, &priv->cmdq_reg, priv->regs, DISP_REG_DSC_CON, DSC_EN);
- }
-@@ -1001,15 +996,15 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
+@@ -1001,14 +1001,14 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
  }
  
  static const struct mtk_ddp_comp_data mt6789_dither_driver_data = {
@@ -108,8 +98,7 @@ index 674713db6..a0bb65495 100644
  };
  
  static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
--	.need_obuf_sw = true,
-+	.need_obuf_sw = false,
+ 	.need_obuf_sw = true,
  };
  
  static const struct mtk_ddp_comp_data mt6789_postmask_driver_data = {
