@@ -17,8 +17,9 @@ clk/0012-clk-mediatek-add-MT6789-mdp-clock-driver.patch
 clk/0013-clk-mediatek-add-MT6789-cam-clock-driver.patch
 clk/0014-clk-mediatek-add-MT6789-img-clock-driver.patch
 clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
-02-pinctrl/0001-dt-bindings-pinctrl-mediatek-Add-MT6789-pinctrl-bind.patch
-02-pinctrl/0002-pinctrl-mediatek-Add-MT6789-pinctrl-driver.patch
+pinctrl/0001-dt-bindings-pinctrl-mediatek-add-MT6789-pinctrl-bind.patch
+pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
+pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch
 03-soc-power/0001-dt-bindings-power-mediatek-Add-MT6789-power-domains.patch
 03-soc-power/0002-pmdomain-mediatek-Add-MT6789-power-domains-support.patch
 03-soc-power/0003-dt-bindings-soc-mediatek-pwrap-Add-MT6789-compatible.patch
@@ -91,7 +92,6 @@ clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
 04-peripherals/0050-Input-chipone-icnl9922c-Clear-pending-IRQ-on-panel-r.patch
 04-peripherals/0051-net-wwan-mtk_ccci-Quietly-drain-CCCI_CH_IMSM_RX-chan.patch
 04-peripherals/0052-ASoC-codecs-mt6358-Implement-mt_lo_event-for-lineout.patch
-04-peripherals/0053-pinctrl-mediatek-mtk-eint-Implement-irq_set_irqchip_.patch
 04-peripherals/0054-iio-adc-mt6359-auxadc-Fix-MT6358-VCDT-request-bit-sh.patch
 04-peripherals/0055-net-wwan-mtk_ccci-Quietly-drain-CCCI-IPC-and-IPC_UAR.patch
 04-peripherals/0056-power-supply-bq25890-Disable-charging-before-SC89601.patch

@@ -1,7 +1,8 @@
-From cebd30145e3945b5e5a710a20d443075d6e4b555 Mon Sep 17 00:00:00 2001
+From 5b7c4eb8ff4f5050ab1108ba68e056bb486128c8 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 23:31:43 +0700
-Subject: [PATCH] pinctrl: mediatek: mtk-eint: Implement irq_set_irqchip_state
+Subject: [PATCH 3/3] pinctrl: mediatek: mtk-eint: implement
+ irq_set_irqchip_state
 
 Drivers with edge-triggered interrupts on MediaTek EINT pins (such as
 touchscreens whose INT line toggles during panel reset and firmware
@@ -19,7 +20,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 20 insertions(+)
 
 diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
-index 1ee1ec3..13556d7 100644
+index 1ee1ec309..13556d7cf 100644
 --- a/drivers/pinctrl/mediatek/mtk-eint.c
 +++ b/drivers/pinctrl/mediatek/mtk-eint.c
 @@ -305,6 +305,25 @@ static void mtk_eint_irq_release_resources(struct irq_data *d)
