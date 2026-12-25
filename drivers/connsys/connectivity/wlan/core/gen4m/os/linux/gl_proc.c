@@ -701,8 +701,6 @@ static ssize_t procMCRWrite(struct file *file, char *buffer,
 	uint32_t rStatus = WLAN_STATUS_SUCCESS;
 	int num = 0;
 
-	ASSERT(data);
-
 	u4CopySize = (count < sizeof(acBuf)) ? count : (sizeof(acBuf) - 1);
 	memcpy(acBuf, buffer, u4CopySize);
 	acBuf[u4CopySize] = '\0';
