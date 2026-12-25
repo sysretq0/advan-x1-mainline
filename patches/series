@@ -102,7 +102,7 @@ display/0040-drm-mediatek-Restore-MT6789-OVL-COLOR-POSTMASK-and-D.patch
 display/0041-drm-mediatek-Restore-MT6789-RDMA-OVL-and-DSI-cold-st.patch
 display/0042-drm-mediatek-dsi-Wait-for-CMD_DONE-when-polling-comm.patch
 display/0043-regulator-tps65132-Sync-enable-GPIO-state-and-poll-f.patch
-04-peripherals/0013-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
+mmc/0001-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
 04-peripherals/0014-dt-bindings-power-supply-bq25890-Add-Southchip-SC896.patch
 04-peripherals/0015-power-supply-bq25890-Add-Southchip-SC89601A-support.patch
 04-peripherals/0018-dt-bindings-input-touchscreen-Add-Chipone-ICNL9922C-.patch
