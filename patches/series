@@ -20,10 +20,10 @@ clk/0015-clk-mediatek-add-MT6789-vcodec-clock-driver.patch
 pinctrl/0001-dt-bindings-pinctrl-mediatek-add-MT6789-pinctrl-bind.patch
 pinctrl/0002-pinctrl-mediatek-add-MT6789-pinctrl-driver.patch
 pinctrl/0003-pinctrl-mediatek-mtk-eint-implement-irq_set_irqchip_.patch
+pwrap/0001-dt-bindings-soc-mediatek-pwrap-add-mt6789-compatible.patch
+pwrap/0002-soc-mediatek-pwrap-add-mt6789-pmic-wrapper-support.patch
 03-soc-power/0001-dt-bindings-power-mediatek-Add-MT6789-power-domains.patch
 03-soc-power/0002-pmdomain-mediatek-Add-MT6789-power-domains-support.patch
-03-soc-power/0003-dt-bindings-soc-mediatek-pwrap-Add-MT6789-compatible.patch
-03-soc-power/0004-soc-mediatek-pwrap-Add-MT6789-PMIC-wrapper-support.patch
 03-soc-power/0005-soc-mediatek-regulator-coupler-Add-MT6789-support.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
