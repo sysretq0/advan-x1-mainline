@@ -1,0 +1,192 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 07/30] arm64: dts: mediatek: add MT6789 SCPSYS power domains
+
+SCPSYS node with all power domains, extracted unchanged.
+Keep-active policy remains parked as documented in the
+pmdomain cover letter.
+
+Assisted-by: Gemini:neon
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+--- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+@@ -312,6 +312,176 @@
+ 			reg = <0x00 0x10001000 0x00 0x1000>;
+ 			#clock-cells = <1>;
+ 			#reset-cells = <1>;
++		};
++
++		scpsys: syscon@10006000 {
++			compatible = "mediatek,mt6789-scpsys", "syscon", "simple-mfd";
++			reg = <0x00 0x10006000 0x00 0x1000>;
++
++			/* System Power Manager */
++			spm: power-controller {
++				compatible = "mediatek,mt6789-power-controller";
++				#address-cells = <1>;
++				#size-cells = <0>;
++				#power-domain-cells = <1>;
++
++				/* power domain of the SoC */
++				md: power-domain@0 {
++					reg = <MT6789_POWER_DOMAIN_MD>;
++					mediatek,infracfg = <&infracfg_ao>;
++					#power-domain-cells = <0>;
++				};
++
++				conn: power-domain@1 {
++					reg = <MT6789_POWER_DOMAIN_CONN>;
++					mediatek,infracfg = <&infracfg_ao>;
++					#power-domain-cells = <0>;
++				};
++
++				mfg0: power-domain@2 {
++					reg = <MT6789_POWER_DOMAIN_MFG0>;
++					clocks = <&topckgen CLK_TOP_MFG_PLL_SEL>,
++						 <&topckgen CLK_TOP_MFG_REF_SEL>;
++					clock-names = "mfg", "alt";
++					#address-cells = <1>;
++					#size-cells = <0>;
++					#power-domain-cells = <1>;
++
++					mfg1: power-domain@3 {
++						reg = <MT6789_POWER_DOMAIN_MFG1>;
++						mediatek,infracfg = <&infracfg_ao>;
++						#address-cells = <1>;
++						#size-cells = <0>;
++						#power-domain-cells = <1>;
++
++						mfg2: power-domain@4 {
++							reg = <MT6789_POWER_DOMAIN_MFG2>;
++							#power-domain-cells = <0>;
++						};
++
++						mfg3: power-domain@5 {
++							reg = <MT6789_POWER_DOMAIN_MFG3>;
++							#power-domain-cells = <0>;
++						};
++					};
++				};
++
++				power-domain@10 {
++					reg = <MT6789_POWER_DOMAIN_DISP>;
++					clocks = <&topckgen CLK_TOP_DISP_SEL>,
++						 <&topckgen CLK_TOP_MDP_SEL>,
++						 <&mdpsys CLK_MDP_SMI0>,
++						 <&mmsys CLK_MM_SMI_INFRA>,
++						 <&mmsys CLK_MM_SMI_COMMON>,
++						 <&mmsys CLK_MM_SMI_GALS>,
++						 <&mmsys CLK_MM_SMI_IOMMU>,
++						 <&mmsys CLK_MM_APB_BUS>,
++						 <&mmsys CLK_MM_DISP_26M>;
++					clock-names = "disp",
++						      "mdp",
++						      "subsys-mdp-smi0",
++						      "subsys-smi-infra",
++						      "subsys-smi-common",
++						      "subsys-smi-gals",
++						      "subsys-smi-iommu",
++						      "subsys-apb-bus",
++						      "subsys-disp-26m";
++					mediatek,infracfg = <&infracfg_ao>;
++					#address-cells = <1>;
++					#size-cells = <0>;
++					#power-domain-cells = <1>;
++
++					power-domain@6 {
++						reg = <MT6789_POWER_DOMAIN_ISP>;
++						clocks = <&topckgen CLK_TOP_IMG1_SEL>,
++							 <&imgsys1 CLK_IMGSYS1_GALS>,
++							 <&imgsys1 CLK_IMGSYS1_LARB9>;
++						clock-names = "isp",
++							      "subsys-isp-0",
++							      "subsys-isp-1";
++						mediatek,infracfg = <&infracfg_ao>;
++						#power-domain-cells = <0>;
++					};
++
++					power-domain@7 {
++						reg = <MT6789_POWER_DOMAIN_IPE>;
++						clocks = <&topckgen CLK_TOP_IPE_SEL>,
++							 <&ipesys CLK_IPE_SMI_SUBCOM>,
++							 <&ipesys CLK_IPE_GALS>,
++							 <&ipesys CLK_IPE_LARB19>,
++							 <&ipesys CLK_IPE_LARB20>;
++						clock-names = "ipe",
++							      "subsys-ipe-0",
++							      "subsys-ipe-1",
++							      "subsys-ipe-2",
++							      "subsys-ipe-3";
++						mediatek,infracfg = <&infracfg_ao>;
++						#power-domain-cells = <0>;
++					};
++
++					power-domain@8 {
++						reg = <MT6789_POWER_DOMAIN_VDEC>;
++						clocks = <&topckgen CLK_TOP_VDEC_SEL>,
++							 <&vdecsys CLK_VDE2_VDEC_CKEN>,
++							 <&vdecsys CLK_VDE2_LARB1_CKEN>;
++						clock-names = "vdec",
++							      "subsys-vdec-0",
++							      "subsys-vdec-1";
++						mediatek,infracfg = <&infracfg_ao>;
++						#power-domain-cells = <0>;
++					};
++
++					power-domain@9 {
++						reg = <MT6789_POWER_DOMAIN_VENC>;
++						clocks = <&topckgen CLK_TOP_VENC_SEL>,
++							 <&vencsys CLK_VEN1_CKE1_VENC>;
++						clock-names = "venc",
++							      "subsys-venc-0";
++						mediatek,infracfg = <&infracfg_ao>;
++						#power-domain-cells = <0>;
++					};
++
++					power-domain@12 {
++						reg = <MT6789_POWER_DOMAIN_CAM>;
++						clocks = <&topckgen CLK_TOP_CAM_SEL>,
++							 <&camsys_main CLK_CAM_M_LARB13>,
++							 <&camsys_main CLK_CAM_M_LARB14>;
++						clock-names = "cam",
++							      "subsys-cam-0",
++							      "subsys-cam-1";
++						mediatek,infracfg = <&infracfg_ao>;
++						#address-cells = <1>;
++						#size-cells = <0>;
++						#power-domain-cells = <1>;
++
++						power-domain@13 {
++							reg = <MT6789_POWER_DOMAIN_CAM_RAWA>;
++							clocks = <&camsys_rawa CLK_CAM_RA_LARBX>;
++							clock-names = "subsys-cam-rawa-0";
++							#power-domain-cells = <0>;
++						};
++
++						power-domain@14 {
++							reg = <MT6789_POWER_DOMAIN_CAM_RAWB>;
++							clocks = <&camsys_rawb CLK_CAM_RB_LARBX>;
++							clock-names = "subsys-cam-rawb-0";
++							#power-domain-cells = <0>;
++						};
++					};
++				};
++
++				power-domain@11 {
++					reg = <MT6789_POWER_DOMAIN_AUDIO>;
++					clocks = <&topckgen CLK_TOP_AUD_INTBUS_SEL>,
++						 <&infracfg_ao CLK_IFRAO_AUDIO_26M_BCLK>,
++						 <&infracfg_ao CLK_IFRAO_AUDIO>;
++					clock-names = "audio",
++						      "subsys-audio-0",
++						      "subsys-audio-1";
++					mediatek,infracfg = <&infracfg_ao>;
++					#power-domain-cells = <0>;
++				};
++			};
+ 		};
+ 
+ 		apmixedsys: clock-controller@1000c000 {
