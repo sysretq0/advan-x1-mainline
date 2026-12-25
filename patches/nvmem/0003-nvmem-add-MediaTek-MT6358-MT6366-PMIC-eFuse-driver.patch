@@ -21,8 +21,8 @@ Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
  drivers/mfd/mt6397-core.c    |   3 +
  drivers/nvmem/Kconfig        |  11 ++
  drivers/nvmem/Makefile       |   2 +
- drivers/nvmem/mt6358-efuse.c | 200 +++++++++++++++++++++++++++++++++++
- 4 files changed, 216 insertions(+)
+ drivers/nvmem/mt6358-efuse.c | 199 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 215 insertions(+)
  create mode 100644 drivers/nvmem/mt6358-efuse.c
 
 diff --git a/drivers/mfd/mt6397-core.c b/drivers/mfd/mt6397-core.c
@@ -74,7 +74,7 @@ new file mode 100644
 index 000000000..3999b631b
 --- /dev/null
 +++ b/drivers/nvmem/mt6358-efuse.c
-@@ -0,0 +1,200 @@
+@@ -0,0 +1,199 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * MediaTek MT6358/MT6366 PMIC OTP eFuse NVMEM driver.
@@ -258,7 +258,6 @@ index 000000000..3999b631b
 +
 +static const struct of_device_id mt6358_efuse_of_match[] = {
 +	{ .compatible = "mediatek,mt6358-efuse" },
-+	{ .compatible = "mediatek,mt6359p-efuse" },
 +	{ }
 +};
 +MODULE_DEVICE_TABLE(of, mt6358_efuse_of_match);

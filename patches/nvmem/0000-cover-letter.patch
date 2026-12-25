@@ -6,13 +6,13 @@ eFuse binding and driver in final form: the former delta
 patch is squashed in (mt6366-efuse fallback form,
 mt6397 efuse child referencing the binding,
 put_unaligned_le16 read path). Kept from old where
-phase3 is less complete: mt6359p-efuse compatible and
-the accdet/clock-buffer child schemas.
-
-Known gaps, stated not hidden: no DTS node or driver
-match uses mediatek,mt6366-efuse yet, mt6359p-efuse has
-no MFD cell in this series, and the read path assumes
-even offsets. Binding maintainer line is as phase3
+phase3 is less complete: the accdet/clock-buffer child
+schemas. Dead mt6359p-efuse support is dropped: no MFD
+cell, DTS node, consumer, or register evidence for it.
+Board DTS uses mediatek,mt6366-efuse with the
+mediatek,mt6358-efuse fallback. Even offsets are
+guaranteed by nvmem core stride=2, not assumed.
+Binding maintainer line is as phase3
 carries it, pending the author-identity decision.
 
 AI assistance: the original hardware-tested code in this

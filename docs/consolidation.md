@@ -222,7 +222,7 @@ Register data is still inherited and unproven.
 | Topic | Patches | What is wrong |
 |---|---|---|
 | leds | 3 | generic vin-supply split out in batch 3; no DTS in topic |
-| nvmem | 3 | mt6366-efuse in binding only, mt6359p-efuse without MFD cell, even-offset read assumption |
+| nvmem | 3 | mt6366-efuse fallback wired in DTS, dead mt6359p dropped, stride=2 guarantees even offsets |
 | watchdog | 1 | binding only; syscon+simple-mfd+reboot-mode is required mechanism (NONRST_REG2 0x24, values match Loki U-Boot), timeout-sec 31 explicit, bark IRQ unproven and omitted like mt8183/8186/8188/8192/8195 |
 | soc (half) | 2 of 3 | clkbuf invented ABI: mediatek,xo-buf-enable, not a clock provider, no precedent in tree |
 | usb | 4 | generic musb patches separated in batch 3; tphy force-OTG bits and sleeps remain |

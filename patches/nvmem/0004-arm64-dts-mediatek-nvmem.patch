@@ -42,11 +42,11 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
 --- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 +++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 @@ -231,6 +231,36 @@
- 			mediatek,xo-buf-enable = <2>;
+ 			#clock-cells = <1>;
  		};
  
 +		pmic_efuse: efuse {
-+			compatible = "mediatek,mt6358-efuse";
++			compatible = "mediatek,mt6366-efuse", "mediatek,mt6358-efuse";
 +
 +			nvmem-layout {
 +				compatible = "fixed-layout";

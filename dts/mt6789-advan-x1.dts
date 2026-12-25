@@ -641,7 +641,7 @@
 		};
 
 		pmic_efuse: efuse {
-			compatible = "mediatek,mt6358-efuse";
+			compatible = "mediatek,mt6366-efuse", "mediatek,mt6358-efuse";
 
 			nvmem-layout {
 				compatible = "fixed-layout";
