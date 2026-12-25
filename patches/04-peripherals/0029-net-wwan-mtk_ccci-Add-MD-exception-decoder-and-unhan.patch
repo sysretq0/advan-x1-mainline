@@ -1,4 +1,4 @@
-From 0b17f0bed0aeb526d7abd88cbdd187827848d8a8 Mon Sep 17 00:00:00 2001
+From c814663f1c1761f1b6c088a35b04e14d57aa4145 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 19:00:36 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add MD exception decoder and unhandled
@@ -27,7 +27,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  2 files changed, 266 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index 2f2fcc089..3ccf21052 100644
+index 2132e08..22b582d 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -15,6 +15,7 @@
@@ -155,7 +155,7 @@ index 2f2fcc089..3ccf21052 100644
  
  	struct completion hs1_comp;
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 85e0d365a..166dee4cc 100644
+index 0b69e7d..f2995be 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -159,6 +159,10 @@ static void mtk_ccif_hw_reset(struct mtk_ccci_dev *ccci)
@@ -384,7 +384,7 @@ index 85e0d365a..166dee4cc 100644
  	return IRQ_HANDLED;
  }
  
-@@ -1304,6 +1470,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1349,6 +1515,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  	static_assert(sizeof(struct mtk_ccci_ap_query_v2_1) == 156);
  	static_assert(offsetof(struct mtk_ccci_sram_layout, up_header) == 240);
  	static_assert(sizeof(struct mtk_ccci_sram_layout) <= MTK_CCIF_SRAM_SIZE);
@@ -393,7 +393,7 @@ index 85e0d365a..166dee4cc 100644
  
  	ccci = devm_kzalloc(&pdev->dev, sizeof(*ccci), GFP_KERNEL);
  	if (!ccci)
-@@ -1316,6 +1484,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1361,6 +1529,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  	init_completion(&ccci->hs2_comp);
  	INIT_WORK(&ccci->boot_work, mtk_ccci_boot_work);
  	INIT_WORK(&ccci->rx_work, mtk_ccci_rx_work);
@@ -402,7 +402,7 @@ index 85e0d365a..166dee4cc 100644
  	platform_set_drvdata(pdev, ccci);
  
  	ccci->rx_buf = devm_kmalloc(&pdev->dev, MTK_CCCI_RX_BUF_SIZE, GFP_KERNEL);
-@@ -1453,6 +1623,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
+@@ -1498,6 +1668,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
  		disable_irq(ccci->ccif_irq1);
  	}
  	mtk_ccci_fs_unregister(ccci);
@@ -411,5 +411,5 @@ index 85e0d365a..166dee4cc 100644
  	destroy_workqueue(ccci->rx_wq);
  
 -- 
-2.55.0
+2.43.0
 

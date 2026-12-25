@@ -1,4 +1,4 @@
-From 3a43af92aecbc3692e8cfe3dfda3b69b2b1621d4 Mon Sep 17 00:00:00 2001
+From 98e1ea5a606037677d33165ae0cd75664b3c0817 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 21:10:00 +0000
 Subject: [PATCH] regulator: tps65132: Sync enable GPIO state and poll for I2C
@@ -24,8 +24,11 @@ the I2C slave is awake and fails permanently with -ENXIO.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ drivers/regulator/tps65132-regulator.c | 45 ++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
 diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
-index fecda3fd8..2f84203ca 100644
+index 42388a1..3852e6b 100644
 --- a/drivers/regulator/tps65132-regulator.c
 +++ b/drivers/regulator/tps65132-regulator.c
 @@ -22,6 +22,7 @@
@@ -94,3 +97,6 @@ index fecda3fd8..2f84203ca 100644
  	for (id = 0; id < TPS65132_MAX_REGULATORS; ++id) {
  		config.regmap = rmap;
  		config.dev = dev;
+-- 
+2.43.0
+

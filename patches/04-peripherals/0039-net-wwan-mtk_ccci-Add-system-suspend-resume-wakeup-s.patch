@@ -1,4 +1,4 @@
-From 73ee22f9602818d6bf9eca55daf40f5f4ef39e0a Mon Sep 17 00:00:00 2001
+From daf7bb183108111fbebafe440c7f0e1a46b7d6c5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 06:58:17 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add system suspend/resume wakeup support
@@ -16,7 +16,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  3 files changed, 49 insertions(+)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index 46b5e5358..377ba5f5f 100644
+index 4cdd6d4..1fe473e 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -412,6 +412,7 @@ struct mtk_ccci_dev {
@@ -27,7 +27,7 @@ index 46b5e5358..377ba5f5f 100644
  
  	phys_addr_t nc_smem_phys;
  	size_t nc_smem_size;
-@@ -511,5 +512,6 @@ void mtk_ccci_dpmaif_uninit(struct mtk_ccci_dev *ccci);
+@@ -513,5 +514,6 @@ void mtk_ccci_dpmaif_uninit(struct mtk_ccci_dev *ccci);
  int mtk_ccci_dpmaif_start(struct mtk_ccci_dev *ccci);
  int mtk_ccci_dpmaif_register_wwan(struct mtk_ccci_dev *ccci);
  void mtk_ccci_dpmaif_smem_tx_irq(struct mtk_ccci_dev *ccci);
@@ -35,10 +35,10 @@ index 46b5e5358..377ba5f5f 100644
  
  #endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 6b34aa641..48d458115 100644
+index 7b102c1..e784e7c 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-@@ -1733,6 +1733,7 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1778,6 +1778,7 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  			 ret);
  
  	pm_runtime_enable(&pdev->dev);
@@ -46,7 +46,7 @@ index 6b34aa641..48d458115 100644
  	mtk_ccci_park_md(ccci);
  
  	dev_info(&pdev->dev, "MT6789 CCCI modem probed (nc=%pa c=%pa md=%pa, state=%s)\n",
-@@ -1777,6 +1778,41 @@ static void mtk_ccci_remove(struct platform_device *pdev)
+@@ -1822,6 +1823,41 @@ static void mtk_ccci_remove(struct platform_device *pdev)
  		clk_put(ccci->ccif_clks[i].clk);
  }
  
@@ -88,7 +88,7 @@ index 6b34aa641..48d458115 100644
  static const struct of_device_id mtk_ccci_of_match[] = {
  	{ .compatible = "mediatek,mt6789-ccci" },
  	{ }
-@@ -1790,6 +1826,7 @@ static struct platform_driver mtk_ccci_driver = {
+@@ -1835,6 +1871,7 @@ static struct platform_driver mtk_ccci_driver = {
  		.name = "mtk-ccci",
  		.of_match_table = mtk_ccci_of_match,
  		.dev_groups = mtk_ccci_groups,
@@ -97,7 +97,7 @@ index 6b34aa641..48d458115 100644
  };
  module_platform_driver(mtk_ccci_driver);
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
-index c566dc676..5e47e8605 100644
+index c566dc6..5e47e86 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -1491,3 +1491,13 @@ void mtk_ccci_dpmaif_uninit(struct mtk_ccci_dev *ccci)
@@ -115,5 +115,5 @@ index c566dc676..5e47e8605 100644
 +	irq_set_irq_wake(dp->irq, on);
 +}
 -- 
-2.55.0
+2.43.0
 

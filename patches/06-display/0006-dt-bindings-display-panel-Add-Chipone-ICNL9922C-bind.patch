@@ -1,4 +1,4 @@
-From 1aafa3f93b957e7ed9701f51bda82b0e33ef0f41 Mon Sep 17 00:00:00 2001
+From 9bbd704af84c1e6a25f7e388c0e601b9fbf1e329 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:56 +0000
 Subject: [PATCH] dt-bindings: display: panel: Add Chipone ICNL9922C binding
@@ -91,5 +91,5 @@ index 0000000..1499a5d
 +    };
 +...
 -- 
-2.55.0
+2.43.0
 

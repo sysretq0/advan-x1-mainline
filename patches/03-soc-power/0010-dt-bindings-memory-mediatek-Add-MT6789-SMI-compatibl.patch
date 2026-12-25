@@ -1,4 +1,4 @@
-From 6726b634ee2163ca8a403ba9f1c6e8f462549703 Mon Sep 17 00:00:00 2001
+From 253aa9383d68fc9b3feccd1a830def5fdb3d94ad Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:36 +0000
 Subject: [PATCH] dt-bindings: memory: mediatek: Add MT6789 SMI compatibles
@@ -9,11 +9,11 @@ memory port header.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../bindings/iommu/mediatek,iommu.yaml        |  3 +++
- .../mediatek,smi-common.yaml                  |  2 ++
- .../memory-controllers/mediatek,smi-larb.yaml |  2 ++
- .../memory/mediatek,mt6789-memory-port.h      | 24 +++++++++++++++++++
- 4 files changed, 31 insertions(+)
+ .../bindings/iommu/mediatek,iommu.yaml        |  3 ++
+ .../mediatek,smi-common.yaml                  |  2 +
+ .../memory-controllers/mediatek,smi-larb.yaml |  2 +
+ .../memory/mediatek,mt6789-memory-port.h      | 53 +++++++++++++++++++
+ 4 files changed, 60 insertions(+)
  create mode 100644 include/dt-bindings/memory/mediatek,mt6789-memory-port.h
 
 diff --git a/Documentation/devicetree/bindings/iommu/mediatek,iommu.yaml b/Documentation/devicetree/bindings/iommu/mediatek,iommu.yaml
@@ -45,18 +45,18 @@ index cbda221..d6c2eef 100644
              - mediatek,mt8186-iommu-mm
              - mediatek,mt8188-iommu-vdo
 diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-index 33c989f..83c4322 100644
+index a2544f5..f5147ed 100644
 --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
 +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
-@@ -47,6 +47,7 @@ properties:
+@@ -48,6 +48,7 @@ properties:
            - mediatek,mt2701-smi-common
            - mediatek,mt2712-smi-common
            - mediatek,mt6779-smi-common
 +          - mediatek,mt6789-smi-common
            - mediatek,mt6795-smi-common
+           - mediatek,mt6797-smi-common
            - mediatek,mt6893-smi-common
-           - mediatek,mt8167-smi-common
-@@ -148,6 +149,7 @@ allOf:
+@@ -152,6 +153,7 @@ allOf:
          compatible:
            enum:
              - mediatek,mt6779-smi-common
@@ -65,7 +65,7 @@ index 33c989f..83c4322 100644
              - mediatek,mt8186-smi-common
              - mediatek,mt8192-smi-common
 diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
-index 9a5dafd..f20de26 100644
+index fbccb1b..fd567f7 100644
 --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
 +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
 @@ -20,6 +20,7 @@ properties:
@@ -76,7 +76,7 @@ index 9a5dafd..f20de26 100644
            - mediatek,mt6795-smi-larb
            - mediatek,mt6893-smi-larb
            - mediatek,mt8167-smi-larb
-@@ -119,6 +120,7 @@ allOf:
+@@ -129,6 +130,7 @@ allOf:
                - mediatek,mt2701-smi-larb
                - mediatek,mt2712-smi-larb
                - mediatek,mt6779-smi-larb
@@ -86,7 +86,7 @@ index 9a5dafd..f20de26 100644
                - mediatek,mt8189-smi-larb
 diff --git a/include/dt-bindings/memory/mediatek,mt6789-memory-port.h b/include/dt-bindings/memory/mediatek,mt6789-memory-port.h
 new file mode 100644
-index 0000000..896a2de
+index 0000000..903755c
 --- /dev/null
 +++ b/include/dt-bindings/memory/mediatek,mt6789-memory-port.h
 @@ -0,0 +1,53 @@
@@ -144,5 +144,5 @@ index 0000000..896a2de
 +
 +#endif /* _DT_BINDINGS_MEMORY_MT6789_MEMORY_PORT_H_ */
 -- 
-2.55.0
+2.43.0
 

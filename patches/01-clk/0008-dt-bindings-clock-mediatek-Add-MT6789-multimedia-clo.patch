@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7e8307a8e099a42014417c3e4c188b9b9d21b9ff Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:35:00 +0700
 Subject: [PATCH] dt-bindings: clock: mediatek: Add MT6789 multimedia clock
@@ -15,7 +15,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 8 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
-index 04ec9a7..a8e41c2 100644
+index 04ec9a7..8595256 100644
 --- a/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
 +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6789-clock.yaml
 @@ -19,11 +19,19 @@ properties:
@@ -39,4 +39,5 @@ index 04ec9a7..a8e41c2 100644
  
    reg:
 -- 
-2.47.2
+2.43.0
+

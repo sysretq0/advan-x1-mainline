@@ -1,4 +1,4 @@
-From e4c2d7d37825e5d03f6bfee5be82bfb14d3f5c3d Mon Sep 17 00:00:00 2001
+From 5fae3dcf5fde53617ebce484cd12c675f96aca95 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
 Subject: [PATCH] thermal/drivers/mediatek: Add MT6366 PMIC thermal sensor
@@ -281,3 +281,6 @@ index 0000000..e15186b
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6366 PMIC thermal sensor driver");
 +MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

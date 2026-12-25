@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 49e1ad64955284a6ebec448d811bbc917be0b889 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 19:06:00 +0000
 Subject: [PATCH] soc: mediatek: mutex,mmsys: Restore MT6789 DSI0 mutex mod and
@@ -28,7 +28,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  2 files changed, 43 insertions(+)
 
 diff --git a/drivers/soc/mediatek/mt6789-mmsys.h b/drivers/soc/mediatek/mt6789-mmsys.h
-index f6dae1161..e064308ea 100644
+index f6dae11..e064308 100644
 --- a/drivers/soc/mediatek/mt6789-mmsys.h
 +++ b/drivers/soc/mediatek/mt6789-mmsys.h
 @@ -5,6 +5,19 @@
@@ -68,7 +68,7 @@ index f6dae1161..e064308ea 100644
  		    MT6789_DISP_RDMA0_SOUT_SEL, MT6789_RDMA0_SOUT_SEL_MASK,
  		    MT6789_RDMA0_SOUT_TO_COLOR0),
 diff --git a/drivers/soc/mediatek/mtk-mutex.c b/drivers/soc/mediatek/mtk-mutex.c
-index d1e269188..bf0403d61 100644
+index d1e2691..bf0403d 100644
 --- a/drivers/soc/mediatek/mtk-mutex.c
 +++ b/drivers/soc/mediatek/mtk-mutex.c
 @@ -60,6 +60,7 @@
@@ -135,4 +135,5 @@ index d1e269188..bf0403d61 100644
  	case DDP_COMPONENT_DSI2:
  	case DDP_COMPONENT_DSI3:
 -- 
-2.47.2
+2.43.0
+

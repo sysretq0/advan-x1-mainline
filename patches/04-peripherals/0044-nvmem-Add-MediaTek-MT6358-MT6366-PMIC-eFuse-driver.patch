@@ -1,4 +1,4 @@
-From 73c1f5cd3030d0d6b473f6d615d14ad7d12c2a59 Mon Sep 17 00:00:00 2001
+From f73b6b30989fefd237abba725cdd7a24796c5f81 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:28 +0700
 Subject: [PATCH] nvmem: Add MediaTek MT6358/MT6366 PMIC eFuse driver
@@ -265,3 +265,6 @@ index 0000000..7c159d8
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6358/MT6366 PMIC eFuse NVMEM driver");
 +MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

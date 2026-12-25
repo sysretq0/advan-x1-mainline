@@ -1,4 +1,4 @@
-From 6f366f96e9536e638d07250a639a2227e616be1b Mon Sep 17 00:00:00 2001
+From b9ea5268a4371ca9f7074821ef3f65a7c44612e9 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:31 +0000
 Subject: [PATCH] pmdomain: mediatek: Add MT6789 power domains support

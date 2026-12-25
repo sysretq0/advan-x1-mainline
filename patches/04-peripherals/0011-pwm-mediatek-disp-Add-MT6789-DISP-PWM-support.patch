@@ -1,7 +1,7 @@
-From 5966e2afb6fd2b298f9008f29e73e84997ccda88 Mon Sep 17 00:00:00 2001
+From ac5214b6c0d8530542999741acb3b1b98f84ddf7 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:49 +0000
-Subject: [PATCH 11/11] pwm: mediatek-disp: Add MT6789 DISP PWM support
+Subject: [PATCH] pwm: mediatek-disp: Add MT6789 DISP PWM support
 
 Add mediatek,mt6789-disp-pwm match entry to pwm-mtk-disp using
 mt8183_pwm_data (con0=0x18, con1=0x1c, bls_debug=0x80 mask 0x3,
@@ -23,10 +23,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/pwm/pwm-mtk-disp.c b/drivers/pwm/pwm-mtk-disp.c
-index 56d10cde5..9f887d32a 100644
+index 56d10cd..e7c012a 100644
 --- a/drivers/pwm/pwm-mtk-disp.c
 +++ b/drivers/pwm/pwm-mtk-disp.c
-@@ -297,6 +297,7 @@
+@@ -297,6 +297,7 @@ static const struct mtk_pwm_data mt8183_pwm_data = {
  static const struct of_device_id mtk_disp_pwm_of_match[] = {
  	{ .compatible = "mediatek,mt2701-disp-pwm", .data = &mt2701_pwm_data },
  	{ .compatible = "mediatek,mt6595-disp-pwm", .data = &mt8173_pwm_data },
@@ -35,4 +35,5 @@ index 56d10cde5..9f887d32a 100644
  	{ .compatible = "mediatek,mt8183-disp-pwm", .data = &mt8183_pwm_data },
  	{ }
 -- 
-2.55.0
+2.43.0
+

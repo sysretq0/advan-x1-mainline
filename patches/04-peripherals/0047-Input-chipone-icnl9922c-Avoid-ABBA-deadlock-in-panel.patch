@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 680ffa1595e821baa2c8409dfcbf4092fae82b0f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Thu, 26 Nov 2026 10:45:00 +0000
-Subject: [PATCH] Input: chipone-icnl9922c - avoid ABBA deadlock in panel_unpreparing
+Subject: [PATCH] Input: chipone-icnl9922c - avoid ABBA deadlock in
+ panel_unpreparing
 
 icnl9922c_panel_unpreparing() previously held ts->lock while calling
 synchronous disable_irq(ts->spi->irq), while the threaded IRQ handler
@@ -19,7 +20,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/input/touchscreen/chipone_icnl9922c.c b/drivers/input/touchscreen/chipone_icnl9922c.c
-index 6a5f5f6f9..d960b66bd 100644
+index 6a5f5f6..d960b66 100644
 --- a/drivers/input/touchscreen/chipone_icnl9922c.c
 +++ b/drivers/input/touchscreen/chipone_icnl9922c.c
 @@ -730,14 +730,27 @@ static int icnl9922c_panel_unpreparing(struct drm_panel_follower *follower)
@@ -51,3 +52,6 @@ index 6a5f5f6f9..d960b66bd 100644
  	if (ts->input) {
  		input_mt_sync_frame(ts->input);
  		input_sync(ts->input);
+-- 
+2.43.0
+

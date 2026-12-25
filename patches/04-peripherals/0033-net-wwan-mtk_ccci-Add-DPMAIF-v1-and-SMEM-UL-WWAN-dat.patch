@@ -1,4 +1,4 @@
-From 4220505d4b249e674a97b0b24b0d46105ea1080d Mon Sep 17 00:00:00 2001
+From ecaa00713b0e271bcc720413c60c1c3cde4c374a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 20:35:40 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add DPMAIF v1 and SMEM UL WWAN data
@@ -32,10 +32,10 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  create mode 100644 drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 
 diff --git a/drivers/net/wwan/Kconfig b/drivers/net/wwan/Kconfig
-index 7eb5ae8ec..054ca6948 100644
+index 1c95132..f7e6b24 100644
 --- a/drivers/net/wwan/Kconfig
 +++ b/drivers/net/wwan/Kconfig
-@@ -127,8 +127,8 @@ config MTK_CCCI
+@@ -128,8 +128,8 @@ config MTK_CCCI
  	select REGMAP
  	help
  	  Enables the MediaTek MT6789 (Helio G99 / Gen95) CCCI/CCIF0 modem
@@ -47,7 +47,7 @@ index 7eb5ae8ec..054ca6948 100644
  	  To compile this driver as a module, choose M here: the module will
  	  be called mtk_ccci.
 diff --git a/drivers/net/wwan/mtk_ccci/Makefile b/drivers/net/wwan/mtk_ccci/Makefile
-index bf65dda7b..4b550b726 100644
+index bf65dda..4b550b7 100644
 --- a/drivers/net/wwan/mtk_ccci/Makefile
 +++ b/drivers/net/wwan/mtk_ccci/Makefile
 @@ -2,4 +2,5 @@
@@ -58,7 +58,7 @@ index bf65dda7b..4b550b726 100644
 +mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o mtk_ccci_rpc.o mtk_ccci_fs.o \
 +	      mtk_ccci_at.o mtk_ccci_dpmaif.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index aef6a87ec..46b5e5358 100644
+index d80c254..4cdd6d4 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -70,6 +70,7 @@
@@ -89,7 +89,7 @@ index aef6a87ec..46b5e5358 100644
  	enum mtk_ccci_state state;
  	atomic_t boot_triggered;
  	atomic_t hs1_done;
-@@ -499,4 +506,10 @@ int mtk_ccci_at_register(struct mtk_ccci_dev *ccci);
+@@ -501,4 +508,10 @@ int mtk_ccci_at_register(struct mtk_ccci_dev *ccci);
  void mtk_ccci_at_unregister(struct mtk_ccci_dev *ccci);
  void mtk_ccci_at_rx(struct mtk_ccci_dev *ccci, const u8 *pkt, u32 len);
  
@@ -101,7 +101,7 @@ index aef6a87ec..46b5e5358 100644
 +
  #endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 34c9d42d6..6b34aa641 100644
+index 53970e8..7b102c1 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -1102,10 +1102,17 @@ static irqreturn_t mtk_ccci_ccif_irq1(int irq, void *data)
@@ -126,7 +126,7 @@ index 34c9d42d6..6b34aa641 100644
  	}
  	return IRQ_HANDLED;
  }
-@@ -1256,6 +1263,15 @@ static void mtk_ccci_boot_work(struct work_struct *work)
+@@ -1301,6 +1308,15 @@ static void mtk_ccci_boot_work(struct work_struct *work)
  		return;
  	}
  
@@ -142,7 +142,7 @@ index 34c9d42d6..6b34aa641 100644
  	enable_irq(ccci->ccif_irq0);
  	enable_irq(ccci->ccif_irq1);
  	enable_irq(ccci->wdt_irq);
-@@ -1298,8 +1314,10 @@ static void mtk_ccci_boot_work(struct work_struct *work)
+@@ -1343,8 +1359,10 @@ static void mtk_ccci_boot_work(struct work_struct *work)
  		return;
  	}
  
@@ -154,7 +154,7 @@ index 34c9d42d6..6b34aa641 100644
  }
  
  /* Read-only sysfs telemetry attributes for Gate 5.2 verification */
-@@ -1391,6 +1409,30 @@ static ssize_t at_tx_count_show(struct device *dev, struct device_attribute *att
+@@ -1436,6 +1454,30 @@ static ssize_t at_tx_count_show(struct device *dev, struct device_attribute *att
  }
  static DEVICE_ATTR_RO(at_tx_count);
  
@@ -185,7 +185,7 @@ index 34c9d42d6..6b34aa641 100644
  static ssize_t boot_show(struct device *dev, struct device_attribute *attr, char *buf)
  {
  	struct mtk_ccci_dev *ccci = dev_get_drvdata(dev);
-@@ -1435,6 +1477,9 @@ static struct attribute *mtk_ccci_attrs[] = {
+@@ -1480,6 +1522,9 @@ static struct attribute *mtk_ccci_attrs[] = {
  	&dev_attr_fs_tx_count.attr,
  	&dev_attr_at_rx_count.attr,
  	&dev_attr_at_tx_count.attr,
@@ -195,7 +195,7 @@ index 34c9d42d6..6b34aa641 100644
  	NULL,
  };
  ATTRIBUTE_GROUPS(mtk_ccci);
-@@ -1682,6 +1727,11 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1727,6 +1772,11 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  		goto err_fs;
  	}
  
@@ -207,7 +207,7 @@ index 34c9d42d6..6b34aa641 100644
  	pm_runtime_enable(&pdev->dev);
  	mtk_ccci_park_md(ccci);
  
-@@ -1709,6 +1759,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
+@@ -1754,6 +1804,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
  		disable_irq(ccci->ccif_irq0);
  		disable_irq(ccci->ccif_irq1);
  	}
@@ -217,7 +217,7 @@ index 34c9d42d6..6b34aa641 100644
  	mtk_ccci_fs_unregister(ccci);
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 new file mode 100644
-index 000000000..c566dc676
+index 0000000..c566dc6
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -0,0 +1,1493 @@
@@ -1715,5 +1715,5 @@ index 000000000..c566dc676
 +	ccci->dpmaif = NULL;
 +}
 -- 
-2.55.0
+2.43.0
 

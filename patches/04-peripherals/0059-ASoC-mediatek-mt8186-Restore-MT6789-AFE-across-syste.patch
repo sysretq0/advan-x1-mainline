@@ -1,4 +1,4 @@
-From 9ff57b91cb60abf0c8f55b0681eb68a5811d1f59 Mon Sep 17 00:00:00 2001
+From 32c08066a61b21a45e545566cf2fe72677c4ed52 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:25 +0700
 Subject: [PATCH] ASoC: mediatek: mt8186: Restore MT6789 AFE across system
@@ -26,7 +26,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 24 insertions(+)
 
 diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 14468ba..8aacb46 100644
+index 37a9f64..fb7310e 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
 @@ -2636,6 +2636,28 @@ static bool mt6789_is_volatile_reg(struct device *dev, unsigned int reg)
@@ -58,7 +58,7 @@ index 14468ba..8aacb46 100644
  	default:
  		return mt8186_is_volatile_reg(dev, reg);
  	}
-@@ -3048,6 +3070,8 @@ static const struct of_device_id mt8186_afe_pcm_dt_match[] = {
+@@ -3065,6 +3087,8 @@ static const struct of_device_id mt8186_afe_pcm_dt_match[] = {
  MODULE_DEVICE_TABLE(of, mt8186_afe_pcm_dt_match);
  
  static const struct dev_pm_ops mt8186_afe_pm_ops = {
@@ -67,3 +67,6 @@ index 14468ba..8aacb46 100644
  	RUNTIME_PM_OPS(mt8186_afe_runtime_suspend,
  		       mt8186_afe_runtime_resume, NULL)
  };
+-- 
+2.43.0
+

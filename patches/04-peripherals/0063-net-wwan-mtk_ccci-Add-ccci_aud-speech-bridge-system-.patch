@@ -1,8 +1,8 @@
-From 20508baaa79586dec3fac5fe84e9e1860fc8af14 Mon Sep 17 00:00:00 2001
+From 29f2008af72280f6ec1ae92141be5c54cdc55db5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 03:10:47 +0700
-Subject: [PATCH 63/65] net: wwan: mtk_ccci: Add ccci_aud speech bridge, system
- RX, DPMAIF PM and shutdown
+Subject: [PATCH] net: wwan: mtk_ccci: Add ccci_aud speech bridge, system RX,
+ DPMAIF PM and shutdown
 
 Prepare the MT6789 CCCI transport for full modem bring-up (data, voice,
 SMS, and VoLTE):
@@ -18,9 +18,17 @@ SMS, and VoLTE):
   WWAN interfaces cleanly on reboot without powering off live MD MTCMOS.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/net/wwan/mtk_ccci/Makefile          |   2 +-
+ drivers/net/wwan/mtk_ccci/mtk_ccci.h        |  31 +++
+ drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c    | 249 ++++++++++++++++++++
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c   |  71 +++++-
+ drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c |  47 ++++
+ 5 files changed, 394 insertions(+), 6 deletions(-)
+ create mode 100644 drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c
 
 diff --git a/drivers/net/wwan/mtk_ccci/Makefile b/drivers/net/wwan/mtk_ccci/Makefile
-index 4b550b726..a7bff2616 100644
+index 4b550b7..a7bff26 100644
 --- a/drivers/net/wwan/mtk_ccci/Makefile
 +++ b/drivers/net/wwan/mtk_ccci/Makefile
 @@ -3,4 +3,4 @@
@@ -30,7 +38,7 @@ index 4b550b726..a7bff2616 100644
 -	      mtk_ccci_at.o mtk_ccci_dpmaif.o
 +	      mtk_ccci_aud.o mtk_ccci_at.o mtk_ccci_dpmaif.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index 9b601e9bc..bbcfc0e55 100644
+index 9b601e9..bbcfc0e 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -73,6 +73,7 @@
@@ -119,7 +127,7 @@ index 9b601e9bc..bbcfc0e55 100644
  #endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c
 new file mode 100644
-index 000000000..b3bad4e52
+index 0000000..b3bad4e
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c
 @@ -0,0 +1,249 @@
@@ -373,7 +381,7 @@ index 000000000..b3bad4e52
 +	mtk_ccci_aud_purge_rx(ccci);
 +}
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 701856089..d4fa04cb6 100644
+index 7018560..d4fa04c 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -818,6 +818,27 @@ static void mtk_ccci_handle_sram_rx(struct mtk_ccci_dev *ccci)
@@ -527,7 +535,7 @@ index 701856089..d4fa04cb6 100644
  		.name = "mtk-ccci",
  		.of_match_table = mtk_ccci_of_match,
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
-index c379cb68d..fe1d8b974 100644
+index c379cb6..fe1d8b9 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -231,6 +231,7 @@ struct mtk_ccci_dpmaif {
@@ -589,5 +597,5 @@ index c379cb68d..fe1d8b974 100644
 +	dpmaif_tx_hw_init(dp);
 +}
 -- 
-2.55.0
+2.43.0
 

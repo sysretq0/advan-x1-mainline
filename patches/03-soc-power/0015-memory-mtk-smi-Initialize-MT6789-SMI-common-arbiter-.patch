@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 24508f896489b9562ef580f57efec9ed13b9580e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 18:20:00 +0000
 Subject: [PATCH] memory: mtk-smi: Initialize MT6789 SMI common arbiter and
@@ -23,10 +23,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 10 insertions(+)
 
 diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-index 98aba4d0d..e03332596 100644
+index 71f7083..c19c608 100644
 --- a/drivers/memory/mtk-smi.c
 +++ b/drivers/memory/mtk-smi.c
-@@ -808,6 +808,15 @@ static struct platform_driver mtk_smi_larb_driver = {
+@@ -945,6 +945,15 @@ static struct platform_driver mtk_smi_larb_driver = {
  	}
  };
  
@@ -42,11 +42,14 @@ index 98aba4d0d..e03332596 100644
  static const struct mtk_smi_reg_pair mtk_smi_common_mt6795_init[SMI_COMMON_INIT_REGS_NR] = {
  	{SMI_L1_ARB, 0x1b},
  	{SMI_M4U_TH, 0xce810c85},
-@@ -850,6 +859,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
+@@ -995,6 +1004,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
  	.has_gals = true,
  	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(4) |
  		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
 +	.init     = mtk_smi_common_mt6789_init,
  };
  
- static const struct mtk_smi_common_plat mtk_smi_common_mt6893 = {
+ static const struct mtk_smi_common_plat mtk_smi_common_mt6797 = {
+-- 
+2.43.0
+

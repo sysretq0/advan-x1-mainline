@@ -1,4 +1,4 @@
-From 41c184238a2e91403d83ffc34b9e5b73407ae656 Mon Sep 17 00:00:00 2001
+From e97ba3b5fff6b3002d2f68073d41d899df96e108 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 09:30:00 +0000
 Subject: [PATCH] soc: mediatek: mutex: Defer when mutex device is not probed
@@ -33,5 +33,5 @@ index 6b50dec..d1e2691 100644
  		if (!mtx->mutex[i].claimed) {
  			mtx->mutex[i].claimed = true;
 -- 
-2.55.0
+2.43.0
 

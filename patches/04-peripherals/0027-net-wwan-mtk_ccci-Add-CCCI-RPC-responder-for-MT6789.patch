@@ -1,4 +1,4 @@
-From 6ab2ac182e91c90bea2e09db014e7676a8252ef8 Mon Sep 17 00:00:00 2001
+From a457548606e455f14e2ba99c496be71ccd948094 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 17:39:15 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add CCCI RPC responder for MT6789
@@ -30,7 +30,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 
 diff --git a/drivers/net/wwan/mtk_ccci/Makefile b/drivers/net/wwan/mtk_ccci/Makefile
-index b3947240c..f92bec6fa 100644
+index b394724..f92bec6 100644
 --- a/drivers/net/wwan/mtk_ccci/Makefile
 +++ b/drivers/net/wwan/mtk_ccci/Makefile
 @@ -2,4 +2,4 @@
@@ -40,7 +40,7 @@ index b3947240c..f92bec6fa 100644
 -mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o
 +mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o mtk_ccci_rpc.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index c0e9734de..f03eb8808 100644
+index c0e9734..f03eb88 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -9,6 +9,7 @@
@@ -97,7 +97,7 @@ index c0e9734de..f03eb8808 100644
 +
  #endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 99861d12e..0e5e9ac14 100644
+index 99861d1..0e5e9ac 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -8,18 +8,21 @@
@@ -431,7 +431,7 @@ index 99861d12e..0e5e9ac14 100644
  	 * Do not power off MT6789_POWER_DOMAIN_MD while MD is running: BL31
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 new file mode 100644
-index 000000000..6403806bb
+index 0000000..6403806
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 @@ -0,0 +1,705 @@
@@ -1141,5 +1141,5 @@ index 000000000..6403806bb
 +		       16, 1, pkt, min_t(u32, len, 64), true);
 +}
 -- 
-2.55.0
+2.43.0
 

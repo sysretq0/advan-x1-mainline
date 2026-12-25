@@ -1,7 +1,7 @@
-From ff79dbd8cc99e23abab3b8ea79302ee0d6d7fb1d Mon Sep 17 00:00:00 2001
+From 634e3a851a12b9714e8d6981615979e1a32c243f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 03:16:09 +0700
-Subject: [PATCH 64/65] net: wwan: mtk_ccci: Trim bring-up debug logging
+Subject: [PATCH] net: wwan: mtk_ccci: Trim bring-up debug logging
 
 Demote verbose per-packet, per-RPC, and bring-up handshake dev_info and
 KERN_INFO hex dumps across mtk_ccci to dev_dbg and print_hex_dump_debug,
@@ -10,9 +10,15 @@ concise lifecycle messages (probe and MD READY) alongside all warning,
 error, and MD exception crash-decoder logs.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/net/wwan/mtk_ccci/mtk_ccci_at.c     |   8 +-
+ drivers/net/wwan/mtk_ccci/mtk_ccci_core.c   | 103 ++++++++++----------
+ drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c |  54 +++-------
+ drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c    |  76 +++++++--------
+ 4 files changed, 106 insertions(+), 135 deletions(-)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
-index 328ec1a55..891477fa8 100644
+index 328ec1a..891477f 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
 @@ -152,8 +152,8 @@ static void mtk_ccci_at_log_urc(struct mtk_ccci_dev *ccci, const u8 *payload,
@@ -38,7 +44,7 @@ index 328ec1a55..891477fa8 100644
  }
  
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index d4fa04cb6..9859a4326 100644
+index d4fa04c..9859a43 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -124,8 +124,8 @@ static void mtk_ccci_peek_md1rom(struct mtk_ccci_dev *ccci)
@@ -271,7 +277,7 @@ index d4fa04cb6..9859a4326 100644
  		dev_err(ccci->dev, "MD_KERNEL_BOOT_UP SMC failed (%d)\n", ret);
  		WRITE_ONCE(ccci->state, MTK_CCCI_STATE_FAILED);
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
-index fe1d8b974..8f014e231 100644
+index fe1d8b9..8f014e2 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -550,9 +550,9 @@ static void dpmaif_deliver_skb(struct mtk_ccci_dpmaif *dp, struct sk_buff *skb)
@@ -389,7 +395,7 @@ index fe1d8b974..8f014e231 100644
  	}
  
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
-index 0a3f3b318..11d4d24a4 100644
+index 0a3f3b3..11d4d24 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 @@ -318,8 +318,8 @@ static void mtk_ccci_rpc_fill_gpio_adc(struct mtk_ccci_dev *ccci,
@@ -581,5 +587,5 @@ index 0a3f3b318..11d4d24a4 100644
  
  struct mtk_ccci_rpc_pkt {
 -- 
-2.55.0
+2.43.0
 

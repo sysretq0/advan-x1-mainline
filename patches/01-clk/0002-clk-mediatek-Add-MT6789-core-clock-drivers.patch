@@ -1,4 +1,4 @@
-From b617dea907303fd7f01d3a9a4743b19ccec1a8a0 Mon Sep 17 00:00:00 2001
+From b7f0c476ed4a5e4bbc9a36af3ce00b07db0f3ae9 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 13:40:48 +0000
 Subject: [PATCH] clk: mediatek: Add MT6789 core clock drivers
@@ -19,7 +19,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/clk/mediatek/clk-mt6789-topckgen.c
 
 diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index ba1ca9c..eec64ac 100644
+index def289c..b5448f0 100644
 --- a/drivers/clk/mediatek/Kconfig
 +++ b/drivers/clk/mediatek/Kconfig
 @@ -303,6 +303,17 @@ config COMMON_CLK_MT6779_AUDSYS
@@ -41,7 +41,7 @@ index ba1ca9c..eec64ac 100644
  	tristate "Clock driver for MediaTek MT6795"
  	depends on ARCH_MEDIATEK || COMPILE_TEST
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index 892a54e..d0af93d 100644
+index a0bba46..247fbd9 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
 @@ -23,6 +23,8 @@ obj-$(CONFIG_COMMON_CLK_MT6779_VDECSYS) += clk-mt6779-vdec.o
@@ -1334,5 +1334,5 @@ index 0000000..0686648
 +MODULE_DESCRIPTION("MediaTek MT6789 top clock generators driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.55.0
+2.43.0
 

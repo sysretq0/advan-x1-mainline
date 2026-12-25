@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From b05fda9165d014f695d41254379298fb79f77d2a Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 14:37:00 +0700
-Subject: [PATCH] arm64: dts: mediatek: mt6789: Add CONNSYS, BTIF, and Wi-Fi nodes for Advan X1
+Subject: [PATCH] arm64: dts: mediatek: mt6789: Add CONNSYS, BTIF, and Wi-Fi
+ nodes for Advan X1
 
 Instantiate MT6789_POWER_DOMAIN_CONN and add the MT6789 integrated
 CONNSYS connectivity nodes (btif@1100c000, wifi@18000000,
@@ -11,11 +12,15 @@ board's verified EMI reservation (0x7f000000, 5 MiB), Wi-Fi DMA pool
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ .../boot/dts/mediatek/mt6789-advan-x1.dts     | 20 +++++++
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi      | 54 +++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 index bca9188..b51d6bb 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 +++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
-@@ -119,6 +119,7 @@
+@@ -119,6 +119,7 @@ tee_mem: memory@70000000 {
  		};
  
  		consys_emi_mem: memory@7f000000 {
@@ -23,7 +28,7 @@ index bca9188..b51d6bb 100644
  			reg = <0x00 0x7f000000 0x00 0x00500000>;
  			no-map;
  		};
-@@ -175,6 +176,7 @@
+@@ -175,6 +176,7 @@ sspm_mem: memory@9fe70000 {
  		};
  
  		wifi_dma_mem: memory@bf000000 {
@@ -31,7 +36,7 @@ index bca9188..b51d6bb 100644
  			reg = <0x00 0xbf000000 0x00 0x00600000>;
  			no-map;
  		};
-@@ -1257,6 +1259,24 @@
+@@ -1257,6 +1259,24 @@ panel_in: endpoint {
  	};
  };
  
@@ -60,7 +65,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/medi
 index ac0e77c..fb2060d 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-@@ -425,6 +425,12 @@
+@@ -425,6 +425,12 @@ md: power-domain@0 {
  					#power-domain-cells = <0>;
  				};
  
@@ -73,7 +78,7 @@ index ac0e77c..fb2060d 100644
  				mfg0: power-domain@2 {
  					reg = <MT6789_POWER_DOMAIN_MFG0>;
  					clocks = <&topckgen CLK_TOP_MFG_PLL_SEL>,
-@@ -809,6 +815,19 @@
+@@ -809,6 +815,19 @@ lvts: thermal-sensor@1100b000 {
  			#thermal-sensor-cells = <1>;
  		};
  
@@ -93,7 +98,7 @@ index ac0e77c..fb2060d 100644
  		disp_pwm0: pwm@1100e000 {
  			compatible = "mediatek,mt6789-disp-pwm";
  			reg = <0x00 0x1100e000 0x00 0x1000>;
-@@ -1417,6 +1436,41 @@
+@@ -1417,6 +1436,41 @@ smi_sub_comm1: smi@1401c000 {
  			clock-names = "apb", "smi", "gals0", "gals1";
  			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
  		};
@@ -135,3 +140,6 @@ index ac0e77c..fb2060d 100644
  	};
  
  	tboard_thermistor1: thermal-ntc1 {
+-- 
+2.43.0
+

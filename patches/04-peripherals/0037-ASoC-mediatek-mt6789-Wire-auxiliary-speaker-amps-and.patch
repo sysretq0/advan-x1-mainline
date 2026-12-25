@@ -1,4 +1,4 @@
-From df42bb70bb9684065e4f8b348d8dfaffe860e145 Mon Sep 17 00:00:00 2001
+From 3bb1fd6267c6406c1bce80c0cb2c285b49ee60ac Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 05:27:28 +0000
 Subject: [PATCH] ASoC: mediatek: mt6789: Wire auxiliary speaker amps and
@@ -15,7 +15,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 77 insertions(+), 3 deletions(-)
 
 diff --git a/sound/soc/mediatek/mt8186/mt6789-mt6366.c b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
-index bb1a06ade..d47da0815 100644
+index bb1a06a..d47da08 100644
 --- a/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 +++ b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 @@ -10,9 +10,11 @@
@@ -152,3 +152,6 @@ index bb1a06ade..d47da0815 100644
  	platform_node = of_parse_phandle(pdev->dev.of_node,
  					 "mediatek,platform", 0);
  	if (!platform_node)
+-- 
+2.43.0
+
