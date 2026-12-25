@@ -1,0 +1,21 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] rtc: mt6397: use 1968 year epoch offset (parked)
+
+Consolidation of the old 04-peripherals RTC patch into a
+topic series. Content is the old hardware-tested patch,
+unchanged apart from renumbering.
+
+PARKED. The 1968 epoch offset matches MediaTek vendor
+behaviour and the stock firmware's RTC contents, but
+changing the epoch interpretation in a shared upstream
+driver is exactly the kind of change that needs upstream
+discussion first; it is not obviously mainline-acceptable
+as-is. A proper version needs that discussion and possibly
+a per-SoC or DT-described epoch. Unpark trigger: upstream
+discussion happens. Until then this topic is frozen except
+for mechanical rebase-conflict resolution; no opportunistic
+fixes.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
