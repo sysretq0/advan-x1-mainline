@@ -1,15 +1,14 @@
-From d4c00147cd7d3ca2dd387f913c643d43047366a5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:32 +0000
-Subject: [PATCH] dt-bindings: soc: mediatek: pwrap: Add MT6789 compatible
+Subject: [PATCH 01/02] dt-bindings: soc: mediatek: pwrap: add MT6789 compatible
 
 Document the mediatek,mt6789-pwrap compatible string in the MediaTek
 PMIC wrapper devicetree binding.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml        | 2 ++
- 1 file changed, 2 insertions(+)
+ ...devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml | 2 ++
+ 1 file changed, 2 insertions(+), 0 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
 index 6546eed..d176f48 100644
@@ -31,6 +30,3 @@ index 6546eed..d176f48 100644
                - mediatek,mt8186-pwrap
                - mediatek,mt8195-pwrap
            - const: syscon
--- 
-2.43.0
-
