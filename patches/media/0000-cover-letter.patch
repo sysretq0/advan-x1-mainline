@@ -1,0 +1,36 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] media: mediatek: add MT6789 JPEG and VDEC support (parked)
+
+MT6789 JPEG encoder binding, the generic JPEG DMA-mask
+patch, and the stateless VDEC binding and H.264 decoder.
+
+Patch 2 is generic, not MT6789-specific: it sets a
+34-bit DMA mask on every IOMMU-mapped MediaTek JPEG
+device on 64-bit DMA builds. It is its own patch for
+separate upstream submission; the mask assumption for
+other SoCs is unproven, stated in the patch.
+
+PARKED. The VDEC is a parallel decoder tree without
+register documentation or conformance testing. It is
+firmware-free; an earlier version of this cover wrongly
+called for firmware-interface documentation. A proper
+version needs register documentation, conformance
+testing and per-SoC data separation. Unpark trigger:
+media work resumes with that documentation and testing.
+Frozen except for mechanical rebase-conflict
+resolution.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. This
+topic has no phase3 rewrite content taken, so there is no
+Hermes Agent (deepseek-v4.1-flash-1214) layer in the code;
+where phase3 material was considered and not taken, that is
+documented above. The consolidation into mt6789-linux
+(re-homing into a topic series) and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
