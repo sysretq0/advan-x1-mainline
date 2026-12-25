@@ -771,6 +771,7 @@
 			compatible = "mediatek,mt6789-wdt", "mediatek,mt6589-wdt",
 				     "syscon", "simple-mfd";
 			reg = <0x00 0x10007000 0x00 0x100>;
+			timeout-sec = <31>;
 			#reset-cells = <1>;
 
 			reboot-mode {

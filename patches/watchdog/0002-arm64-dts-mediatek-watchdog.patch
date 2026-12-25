@@ -11,7 +11,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 --- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-@@ -673,6 +673,27 @@
+@@ -673,6 +673,28 @@
  			};
  		};
  
@@ -19,6 +19,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/medi
 +			compatible = "mediatek,mt6789-wdt", "mediatek,mt6589-wdt",
 +				     "syscon", "simple-mfd";
 +			reg = <0x00 0x10007000 0x00 0x100>;
++			timeout-sec = <31>;
 +			#reset-cells = <1>;
 +
 +			reboot-mode {
