@@ -1,0 +1,42 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/15] clk: mediatek: add MT6789 clock support
+
+MT6789 clock support: clock and reset IDs, controller
+bindings, one driver per patch (apmixedsys, topckgen,
+infracfg_ao, imp_iic_wrap, mm, mfgcfg), the CLK_TOP_AUD_1
+ID and top_aud_1 factor clock, multimedia bindings, then
+one multimedia driver per patch (mdp, cam, img, vcodec).
+Per-subsystem Kconfig tristates for imp_iic_wrap, mm,
+mfgcfg and the multimedia drivers; apmixedsys, topckgen
+and infracfg_ao share COMMON_CLK_MT6789.
+
+Shape-audit reconsolidation (batch 3): the former delta
+patches are squashed into the drivers they modified.
+topckgen carries scp_sel without CLK_IS_CRITICAL or
+CLK_SET_RATE_PARENT, and infracfg_ao is the phase3 file
+and content, marking only the 66M AP bus clock
+CLK_IS_CRITICAL. The CLK_IS_CRITICAL set is exactly one
+clock. Both are boot-needed deltas vs the old
+hardware-tested series (unused-clock gating), listed in
+docs/consolidation.md; neither is proven on hardware yet.
+
+Known shape gaps, not fixed here: builtin_platform_driver
+where mt8188/mt8195/mt8196 use module_platform_driver, a
+separate MT6789 clock binding instead of extending a
+shared one, and the mfgcfg clock_hw re-init without
+runtime PM. Register data is inherited and unproven.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
