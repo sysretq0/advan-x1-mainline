@@ -1,0 +1,23 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/01] dt-bindings: soc: mediatek: add MT6789 CONNSYS bindings (parked)
+
+Consolidation of the old 04-peripherals CONNSYS binding
+patch into a topic series. Only bindings are in this
+series; the connsys drivers remain out-of-tree under
+drivers/connsys in this repository and are not part of the
+patch series. DTS companions stay in 07-dts until the
+arm64-dts consolidation.
+
+PARKED. The bindings describe the vendor CONNSYS/BTIF
+arrangement that the out-of-tree vendor-shaped driver stack
+expects; there is no mainline driver consumer. A proper
+version depends on the undecided shape question: mt76-style
+mainline Wi-Fi and btmtkuart/8250 Bluetooth versus carrying
+the vendor scaffolding. Unpark trigger: that decision is
+made (the wip/consys work is on hold). Until then this
+topic is frozen except for mechanical rebase-conflict
+resolution; no opportunistic fixes.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.

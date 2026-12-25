@@ -147,7 +147,7 @@ modem/0015-net-wwan-mtk_ccci-Modernize-with-Linux-7.4-alloc-and.patch
 modem/0016-net-wwan-mtk_ccci-Add-ccci_aud-speech-bridge-system-.patch
 modem/0017-net-wwan-mtk_ccci-Trim-bring-up-debug-logging.patch
 modem/0018-soc-mediatek-Split-MT6789-CCCI-SoC-core-from-WWAN-la.patch
-04-peripherals/0067-dt-bindings-soc-mediatek-Add-MT6789-CONNSYS-BTIF-and.patch
+connsys/0001-dt-bindings-soc-mediatek-Add-MT6789-CONNSYS-BTIF-and.patch
 04-peripherals/0068-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
 04-peripherals/0069-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
 04-peripherals/0070-rtc-mt6397-Use-1968-year-epoch-offset-matching-Media.patch
