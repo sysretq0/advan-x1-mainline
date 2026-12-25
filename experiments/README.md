@@ -7,21 +7,24 @@ Artifact name encodes the combination, e.g.
 inside the bundle records it too.
 
 - `minimal_quirk`: applies `minimal-quirk.patch` after the series.
-  End state Q02+Q08+Q10+Q11+Q14+shadow-bypass datapath (shadow
-  bypass includes Q06 gamma/COLOR/CCORR/AAL): Q02 DSC, Q08 ULPS,
-  Q10 PHY, Q11 IOMMU and Q14 panel prepare/unprepare delays kept,
-  Q01/Q03/Q12/Q09/Q13 removed.
+  End state Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass datapath
+  (shadow bypass includes Q06 gamma/COLOR/CCORR/AAL): Q02 DSC,
+  Q03 postmask, Q08 ULPS, Q10 PHY, Q11 IOMMU, Q12 SMI and Q14
+  panel prepare/unprepare delays kept, only Q01/Q09/Q13 removed.
   First success was Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow
   (v2 1bc4870). Batch-removing Q01/Q02/Q03/Q08/Q12 (v2 019efff)
   failed with static TV noise then freeze, 38 vblank timeouts from
   the first fbcon commit and no TPS/panel/DSI/IOMMU error, so at
-  least one removed piece is needed. This step adds back Q02+Q08,
-  the two most plausible; success means remove Q02 or Q08 singly
-  next, failure means add back Q01/Q03/Q12 bisect.
+  least one removed piece is needed. Adding back Q02+Q08
+  (v2 2207361) also failed. This step adds back Q03+Q12 too,
+  leaving only Q01 removed from the successful set; success
+  means Q01 is a passenger and remove Q03 or Q12 singly next,
+  failure means Q01 matters or the Q14 success was intermittent.
   Counted boots: picture / TPS65132 probe / vblank rate vs baseline.
   Note: non-Q v2 extras stay (TPS sync, DSI runtime-PM, mutex/mmsys
   restore, SMI sub-common init, CMDQ wiring), so this is
-  Q02+Q08+Q10+Q11+Q14+shadow-bypass plus those, not in isolation.
+  Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those, not in
+  isolation.
 - `scp_enable`: merges `config/extra/scp-enable.configfrag`
   (CONFIG_REMOTEPROC, CONFIG_MTK_SCP_RV55). DTS node is already
   status="okay". Firmware `mediatek/mt6789/scp_rv55.bin` and
