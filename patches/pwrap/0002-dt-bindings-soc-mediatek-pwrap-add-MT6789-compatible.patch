@@ -1,0 +1,76 @@
+From 1ff90b228029d0f790e1e71131a7e730de17d597 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sun, 22 Nov 2026 04:29:32 +0000
+Subject: [PATCH 02/03] dt-bindings: soc: mediatek: pwrap: add MT6789 compatible
+
+Document the mediatek,mt6789-pwrap compatible in the
+MediaTek PMIC wrapper binding, in its final form: MT6789
+requires four clocks (spi, wrap, ulposc, ulposc_osc) and no
+syscon fallback. The clock-names enums gain ulposc and
+ulposc_osc for this form.
+
+Squashed from the former delta patch in the shape-audit
+reconsolidation; no content change.
+
+Assisted-by: Gemini:neon
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ .../bindings/soc/mediatek/mediatek,pwrap.yaml | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+index 6546eed21..cfb24ae5e 100644
+--- a/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
++++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml
+@@ -34,6 +34,7 @@ properties:
+               - mediatek,mt6572-pwrap
+               - mediatek,mt6765-pwrap
+               - mediatek,mt6779-pwrap
++              - mediatek,mt6789-pwrap
+               - mediatek,mt6795-pwrap
+               - mediatek,mt6797-pwrap
+               - mediatek,mt6873-pwrap
+@@ -77,16 +78,16 @@ properties:
+     items:
+       - description: SPI bus clock
+       - description: Main module clock
+-      - description: System module clock
+-      - description: Timer module clock
++      - description: System, timer or ULPOSC clock
++      - description: Timer or ULPOSC oscillator clock
+ 
+   clock-names:
+     minItems: 2
+     items:
+       - const: spi
+       - const: wrap
+-      - const: sys
+-      - const: tmr
++      - enum: [sys, tmr, ulposc]
++      - enum: [tmr, ulposc_osc]
+ 
+   resets:
+     minItems: 1
+@@ -121,6 +122,19 @@ dependentRequired:
+   resets: [reset-names]
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6789-pwrap
++    then:
++      properties:
++        clocks:
++          minItems: 4
++
++        clock-names:
++          minItems: 4
++
+   - if:
+       properties:
+         compatible:
