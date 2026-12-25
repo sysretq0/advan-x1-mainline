@@ -141,7 +141,7 @@ Register data is still inherited and unproven.
 | soc (half) | 1 of 3 | socinfo is exact upstream form |
 | thermal (half) | 3 of 6 | LVTS binding, generic mechanisms, MT6789 data |
 | clk | 15 | per-subsystem tristates, single CLK_IS_CRITICAL (66M AP bus), phase3 _ck parent names; boot-tested 2026-12-25 |
-| pinctrl | 3 | phase3 tables/binding, generated equivalence 222 pins 0 reg diffs; debounce table see cover |
+| pinctrl | 3 | phase3 tables/binding, generated equivalence 222 pins 0 reg diffs; debounce mt6878 (vendor table), boot-needed wake test |
 
 ### Upstream-shaped shell, re-homed or phase3 content
 
@@ -211,7 +211,7 @@ Check in order; each line names what to look at.
    capacity/voltage/current plausible in
    /sys/class/power_supply.
 6. Pinctrl phase3 tables (batch 2): GPIOs, EINT and
-   touch wake behave; debounce kept at mt6765 values.
+   touch wake behave; debounce now mt6878 vendor values.
 7. Power quirk split (batch 2): charging on PD 9V and
    non-PD, OTG boost, suspend/resume, unplug. The four
    real deltas (INIT_WORK race fix, props_no_temp array,

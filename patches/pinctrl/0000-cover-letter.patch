@@ -38,11 +38,9 @@ shorter than npins); binding drops the
 mediatek,rsel-resistance-in-si-unit property and the SI
 bias enums (board DTS uses raw RSEL macros and does not
 set the property, so the phase3 raw form matches the
-board). Debounce: the hardware-proven
-debounce_time_mt6765 is retained explicitly in patch 2;
-the phase3 debounce_time_mt6878 table is unproven,
-split out and deferred boot-needed (EINT/touch wake),
-not taken and not silently kept/substituted.
+board). Debounce: patch 2 uses debounce_time_mt6878,
+matching the vendor table; the old series retained
+mt6765 values. Boot-needed: EINT/touch wake.
 
 AI assistance: the original hardware-tested code was
 written nearly all with Gemini neon at high effort; the

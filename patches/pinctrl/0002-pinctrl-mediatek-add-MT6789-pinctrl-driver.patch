@@ -19,12 +19,11 @@ raw EINT mask and sensitivity bits for every registered line.
 
 The driver uses standard drive-strength scaling (revision 1) and
 supports the PUPD/R1R0 and RSEL bias types. The EINT block uses the
-generic register layout.  The debounce table is the hardware-proven
-mt6765 table retained from the old series, explicitly: the phase3
-mt6878 table (156/313/625/1250/20000... us vs mt6765
-125/250/500/1000/16000... us) is unproven on this SoC, split out
-and deferred as boot-needed (EINT/touch wake debounce), not taken
-and not silently substituted.
+generic register layout.  The debounce table is
+debounce_time_mt6878 (156/313/625/1250/20000... us), matching
+the vendor table for this SoC; the old series retained the
+mt6765 table (125/250/500/1000/16000... us).  Boot-needed:
+EINT/touch wake debounce.
 
 AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
@@ -1421,7 +1420,7 @@ index 000000000..5abe36940
 +	.ports     = 6,
 +	.ap_num    = 160,
 +	.db_cnt    = 32,
-+	.db_time   = debounce_time_mt6765,
++	.db_time   = debounce_time_mt6878,
 +};
 +
 +static const struct mtk_pin_soc mt6789_data = {
