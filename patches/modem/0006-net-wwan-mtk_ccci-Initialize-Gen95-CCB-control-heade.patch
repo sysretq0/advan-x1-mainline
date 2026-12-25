@@ -1,7 +1,7 @@
 From 46dcf1b07bea7d227a20f767556d0b77c208d4aa Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 19:17:19 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: Initialize Gen95 CCB control headers in
+Subject: [PATCH 06/18] net: wwan: mtk_ccci: Initialize Gen95 CCB control headers in
  SMEM
 
 Populate the 20-entry Gen95 CCB control header table (18 DHL +

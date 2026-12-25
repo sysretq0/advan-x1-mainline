@@ -1,7 +1,7 @@
 From daf7bb183108111fbebafe440c7f0e1a46b7d6c5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 06:58:17 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: Add system suspend/resume wakeup support
+Subject: [PATCH 10/18] net: wwan: mtk_ccci: Add system suspend/resume wakeup support
 
 Enable device wakeup on the MT6789 CCCI modem platform device and wire
 system sleep PM callbacks so that when the modem is running, CCIF0
