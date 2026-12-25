@@ -1419,7 +1419,7 @@ ssize_t wmt_dbg_read(struct file *filp, char *buf, size_t count, loff_t *f_pos)
 			/* a bomb is placed here on unexpected condition */
 			WMT_INFO_FUNC("%d bytes available\n", gCoexBuf.availSize);
 			max_num =
-			    ((osal_sizeof(msg_info) >
+			    ((osal_sizeof(msg_info) <
 			      count ? osal_sizeof(msg_info) : count) - 1) / 5;
 
 			if (max_num > gCoexBuf.availSize) {
