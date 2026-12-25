@@ -1,16 +1,13 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/02] leds: sgm3140: add Awinic AW3641E support
+Subject: [PATCH 00/03] leds: sgm3140: add Awinic AW3641E support
 
-Consolidation of the old combined leds patch into a topic
-series, following the advan-x1-linux phase3-quirks shape
-(binding, driver). The old patch is split by file; content
-is the old hardware-tested series unchanged. The board DTS
-node stays in the 07-dts group until the arm64-dts
-consolidation.
-
-Proof: applying patches/series onto the pinned baseline produces zero
-differing touched files vs the pre-consolidation applied tree,
-board DTB byte-identical. No boot test needed for this reshape.
+Consolidation of the old combined leds patch (split by
+file, content unchanged) plus phase3 content taken under
+the 2026-12-25 policy: patch 3 adds the phase3 binding
+description of the AW3641E interface. Intentional delta
+vs the pre-consolidation tree: leds-sgm3140.yaml
+description only, behavior-free, DTB unchanged. The board
+DTS node stays in the 07-dts group until arm64-dts.
 
 Patch authorship is kept as-is pending the author-identity
 decision.
