@@ -1,4 +1,4 @@
-From 9fc2fbbb5476bc2c40895659164ddbc828845426 Mon Sep 17 00:00:00 2001
+From 0bafa449976440f0feb1b0e7ccb062c1bc88dcd6 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 03:47:43 +0000
 Subject: [PATCH] net: wwan: Add MediaTek MT6789 CCCI/CCIF0 modem core driver
@@ -29,10 +29,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c
 
 diff --git a/drivers/net/wwan/Kconfig b/drivers/net/wwan/Kconfig
-index 958dbc7..b80ff43 100644
+index 1b133c5..4f44c17 100644
 --- a/drivers/net/wwan/Kconfig
 +++ b/drivers/net/wwan/Kconfig
-@@ -121,6 +121,20 @@ config MTK_T7XX
+@@ -122,6 +122,20 @@ config MTK_T7XX
  
  	  If unsure, say N.
  
@@ -75,7 +75,7 @@ index 0000000..b394724
 +mtk_ccci-y := mtk_ccci_core.o mtk_ccci_ringbuf.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 new file mode 100644
-index 0000000..1df583f
+index 0000000..c0e9734
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -0,0 +1,329 @@
@@ -410,7 +410,7 @@ index 0000000..1df583f
 +#endif /* __MTK_CCCI_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 new file mode 100644
-index 0000000..a9acd56
+index 0000000..99861d1
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -0,0 +1,1309 @@
@@ -1725,7 +1725,7 @@ index 0000000..a9acd56
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c
 new file mode 100644
-index 0000000..f4a49fa
+index 0000000..70ce8ea
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c
 @@ -0,0 +1,213 @@
@@ -1943,5 +1943,5 @@ index 0000000..f4a49fa
 +	return len;
 +}
 -- 
-2.55.0
+2.43.0
 

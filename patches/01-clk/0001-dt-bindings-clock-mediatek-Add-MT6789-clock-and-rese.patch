@@ -1,4 +1,4 @@
-From c1560f844947255c35eda70bc2cc5e01fa382409 Mon Sep 17 00:00:00 2001
+From 8f08fed010c68bb606de2ff70cf685370a7d8bf5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:27 +0000
 Subject: [PATCH] dt-bindings: clock: mediatek: Add MT6789 clock and reset
@@ -604,5 +604,5 @@ index 0000000..43a8994
 +
 +#endif  /* _DT_BINDINGS_RESET_CONTROLLER_MT6789 */
 -- 
-2.55.0
+2.43.0
 

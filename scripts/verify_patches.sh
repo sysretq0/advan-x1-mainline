@@ -4,7 +4,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 K=${K:-$REPO/../linux}
-BASE=${BASE:-09a36f3815fa2b8b490d085bd52abe1817fe9b25}
+BASE=${BASE:-a79543c10b2022bbe6bc557a4c2f945f3b959e9e}
 TMP=${TMP:-/tmp/advan-plan/verify-tree}
 
 rm -rf "$TMP"

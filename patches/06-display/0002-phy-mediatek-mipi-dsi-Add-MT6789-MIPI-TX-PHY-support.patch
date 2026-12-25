@@ -1,7 +1,7 @@
-From 73067a173c64a86e38603a085b89ca5dac3f55da Mon Sep 17 00:00:00 2001
+From 77f803b4d032f3281e18cc4fd19d8bce245657d5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:53 +0000
-Subject: [PATCH 2/7] phy: mediatek: mipi-dsi: Add MT6789 MIPI-TX PHY support
+Subject: [PATCH] phy: mediatek: mipi-dsi: Add MT6789 MIPI-TX PHY support
 
 Add MediaTek MT6789 MIPI-TX D-PHY support to phy-mtk-mipi-dsi,
 including bootloader PLL/PRE_OE handover preservation and cold-start
@@ -15,7 +15,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  3 files changed, 175 insertions(+)
 
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
-index a54d44ef7..07799de86 100644
+index a54d44e..07799de 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c
 @@ -21,6 +21,8 @@
@@ -216,7 +216,7 @@ index a54d44ef7..07799de86 100644
 +	.mipi_tx_disable_signal = mtk_mipi_tx_power_off_signal_mt6789,
 +};
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi.c b/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
-index 29168a40b..7cf67ead3 100644
+index 29168a4..7cf67ea 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi.c
 @@ -181,6 +181,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
@@ -228,7 +228,7 @@ index 29168a40b..7cf67ead3 100644
  	{ .compatible = "mediatek,mt8183-mipi-tx", .data = &mt8183_mipitx_data },
  	{ .compatible = "mediatek,mt8196-mipi-tx", .data = &mt8196_mipitx_data },
 diff --git a/drivers/phy/mediatek/phy-mtk-mipi-dsi.h b/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
-index e6f967078..e03a08515 100644
+index e6f9670..e03a085 100644
 --- a/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
 +++ b/drivers/phy/mediatek/phy-mtk-mipi-dsi.h
 @@ -40,6 +40,7 @@ unsigned long mtk_mipi_tx_pll_recalc_rate(struct clk_hw *hw,
@@ -240,5 +240,5 @@ index e6f967078..e03a08515 100644
  extern const struct mtk_mipitx_data mt8183_mipitx_data;
  extern const struct mtk_mipitx_data mt8196_mipitx_data;
 -- 
-2.55.0
+2.43.0
 

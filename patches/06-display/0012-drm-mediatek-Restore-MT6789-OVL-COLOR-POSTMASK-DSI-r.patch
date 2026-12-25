@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 86837ceed04212c968dbfa7e5ef6a388d19da098 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 04:25:41 +0700
 Subject: [PATCH] drm/mediatek: Restore MT6789 OVL, COLOR, POSTMASK, and DSI
@@ -36,7 +36,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  4 files changed, 73 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index e37e072e4..c208b1e27 100644
+index 8182983..674713d 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 @@ -90,7 +90,15 @@
@@ -89,7 +89,7 @@ index e37e072e4..c208b1e27 100644
  	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs,
  		      DISP_REG_POSTMASK_SIZE);
  	mtk_ddp_write(cmdq_pkt, POSTMASK_RELAY_MODE, &priv->cmdq_reg,
-@@ -981,12 +1009,17 @@ static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
+@@ -980,12 +1008,17 @@ static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
  	.need_obuf_sw = true,
  };
  
@@ -109,7 +109,7 @@ index e37e072e4..c208b1e27 100644
  };
  MODULE_DEVICE_TABLE(of, mtk_ddp_comp_driver_dt_match);
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-index 872855531..a13e49b39 100644
+index 8728555..a13e49b 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
 @@ -22,9 +22,13 @@
@@ -143,7 +143,7 @@ index 872855531..a13e49b39 100644
  
  static int mtk_disp_color_bind(struct device *dev, struct device *master,
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index b3eb67dbc..ff0ce7f0a 100644
+index ea71ff7..2d597f4 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -31,8 +31,11 @@
@@ -200,7 +200,7 @@ index b3eb67dbc..ff0ce7f0a 100644
  	if (ovl->data->bypass_shadow)
  		en |= DISP_OVL_BYPASS_SHADOW;
  	writel_relaxed(en, ovl->regs + DISP_REG_OVL_EN);
-@@ -783,6 +805,7 @@ static const struct mtk_disp_ovl_data mt6789_ovl_driver_data = {
+@@ -785,6 +807,7 @@ static const struct mtk_disp_ovl_data mt6789_ovl_driver_data = {
  	.fmt_rgb565_is_0 = true,
  	.smi_id_en = true,
  	.bypass_shadow = true,
@@ -209,7 +209,7 @@ index b3eb67dbc..ff0ce7f0a 100644
  		       BIT(DRM_MODE_BLEND_COVERAGE) |
  		       BIT(DRM_MODE_BLEND_PIXEL_NONE),
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index 83e17c82d..ebd863709 100644
+index e5026eb..a550cc1 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -57,6 +57,7 @@
@@ -220,7 +220,7 @@ index 83e17c82d..ebd863709 100644
  
  #define DSI_MODE_CTRL		0x14
  #define MODE				(3)
-@@ -360,6 +361,9 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
+@@ -364,6 +365,9 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
  static void mtk_dsi_enable(struct mtk_dsi *dsi)
  {
  	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_EN, DSI_EN);
@@ -231,5 +231,5 @@ index 83e17c82d..ebd863709 100644
  
  static void mtk_dsi_disable(struct mtk_dsi *dsi)
 -- 
-2.55.0
+2.43.0
 

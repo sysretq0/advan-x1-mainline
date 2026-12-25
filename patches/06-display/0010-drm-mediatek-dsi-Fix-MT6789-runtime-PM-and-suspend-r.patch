@@ -1,4 +1,4 @@
-From 35382f8a608da8d0eabd8e52f458c78b0c1cc750 Mon Sep 17 00:00:00 2001
+From 3df4dd481d1617fed84e6424ec7272a108b9d840 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 08:51:58 +0000
 Subject: [PATCH] drm/mediatek: dsi: Fix MT6789 runtime PM and suspend/resume
@@ -28,7 +28,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 78 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index 527092ed1..83e17c82d 100644
+index f2ee3fd..e5026eb 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -12,6 +12,7 @@
@@ -53,7 +53,7 @@ index 527092ed1..83e17c82d 100644
  #define DSI_CON_CTRL		0x10
  #define DSI_RESET			BIT(0)
  #define DSI_EN				BIT(1)
-@@ -765,9 +771,27 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
+@@ -768,9 +774,27 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
  
  static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
  {
@@ -82,7 +82,7 @@ index 527092ed1..83e17c82d 100644
  
  	if (!mtk_dsi_wait_for_irq_done(dsi, irq_flag, t)) {
  		drm_err(drm, "failed to switch cmd mode\n");
-@@ -790,11 +814,15 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
+@@ -793,11 +817,15 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
  			u32 val;
  			int ret;
  
@@ -98,7 +98,7 @@ index 527092ed1..83e17c82d 100644
  			mtk_dsi_mask(dsi, DSI_START, SLEEPOUT_START, 0);
  			mtk_dsi_mask(dsi, DSI_START, SLEEPOUT_START, SLEEPOUT_START);
  
-@@ -832,13 +860,19 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -835,13 +863,19 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	if (++dsi->refcount != 1)
  		return 0;
  
@@ -119,7 +119,7 @@ index 527092ed1..83e17c82d 100644
  		}
  		bit_per_pixel = ret;
  	}
-@@ -851,13 +885,19 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -854,13 +888,19 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
  	if (ret < 0) {
  		dev_err(dev, "Failed to set data rate: %d\n", ret);
@@ -141,7 +141,7 @@ index 527092ed1..83e17c82d 100644
  	}
  
  	ret = clk_prepare_enable(dsi->digital_clk);
-@@ -892,12 +932,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -903,12 +943,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	writel(0, dsi->regs + DSI_INTEN);
  	writel(0, dsi->regs + DSI_INTSTA);
  
@@ -154,7 +154,7 @@ index 527092ed1..83e17c82d 100644
  	mtk_dsi_phy_timconfig(dsi);
  
  	mtk_dsi_ps_control(dsi, true);
-@@ -906,11 +940,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
+@@ -917,11 +951,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
  	mtk_dsi_set_interrupt_enable(dsi);
  
  	return 0;
@@ -170,7 +170,7 @@ index 527092ed1..83e17c82d 100644
  err_refcount:
  	dsi->refcount--;
  	return ret;
-@@ -933,10 +968,30 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
+@@ -944,10 +979,30 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
  	 */
  	mtk_dsi_stop(dsi);
  
@@ -204,7 +204,7 @@ index 527092ed1..83e17c82d 100644
  	/* set the lane number as 0 to pull down mipi */
  	writel(0, dsi->regs + DSI_TXRX_CTRL);
  
-@@ -946,6 +1001,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
+@@ -957,6 +1012,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
  	clk_disable_unprepare(dsi->digital_clk);
  
  	phy_power_off(dsi->phy);
@@ -212,7 +212,7 @@ index 527092ed1..83e17c82d 100644
  
  	dsi->lanes_ready = false;
  }
-@@ -1508,6 +1564,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
+@@ -1520,6 +1576,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
  		return dev_err_probe(&pdev->dev, ret, "Failed to request DSI irq\n");
  	}
  
@@ -226,5 +226,5 @@ index 527092ed1..83e17c82d 100644
  	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
  
 -- 
-2.55.0
+2.43.0
 

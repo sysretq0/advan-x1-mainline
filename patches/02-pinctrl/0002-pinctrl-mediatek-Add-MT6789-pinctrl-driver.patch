@@ -1,4 +1,4 @@
-From 69eebf4abe66ad2909182b694e84f1f48ba949da Mon Sep 17 00:00:00 2001
+From ef708f455f9e97367d4a9ddb6d86ca4f32526315 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:54:32 +0000
 Subject: [PATCH] pinctrl: mediatek: Add MT6789 pinctrl driver
@@ -17,10 +17,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt6789.h
 
 diff --git a/drivers/pinctrl/mediatek/Kconfig b/drivers/pinctrl/mediatek/Kconfig
-index 912d782..9f447ec 100644
+index cfc7cde..828727a 100644
 --- a/drivers/pinctrl/mediatek/Kconfig
 +++ b/drivers/pinctrl/mediatek/Kconfig
-@@ -252,6 +252,18 @@ config PINCTRL_MT8183
+@@ -274,6 +274,18 @@ config PINCTRL_MT8183
  	default ARM64 && ARCH_MEDIATEK
  	select PINCTRL_MTK_PARIS
  
@@ -40,10 +40,10 @@ index 912d782..9f447ec 100644
  	tristate "MediaTek MT8186 pin control"
  	depends on OF
 diff --git a/drivers/pinctrl/mediatek/Makefile b/drivers/pinctrl/mediatek/Makefile
-index 9982866..ae1c29e 100644
+index cd36a59..40d7233 100644
 --- a/drivers/pinctrl/mediatek/Makefile
 +++ b/drivers/pinctrl/mediatek/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_PINCTRL_MT7988)		+= pinctrl-mt7988.o
+@@ -37,6 +37,7 @@ obj-$(CONFIG_PINCTRL_MT8163)		+= pinctrl-mt8163.o
  obj-$(CONFIG_PINCTRL_MT8167)		+= pinctrl-mt8167.o
  obj-$(CONFIG_PINCTRL_MT8173)		+= pinctrl-mt8173.o
  obj-$(CONFIG_PINCTRL_MT8183)		+= pinctrl-mt8183.o
@@ -3093,5 +3093,5 @@ index 0000000..d1796ae
 +
 +#endif /* __PINCTRL_MTK_MT6789_H */
 -- 
-2.55.0
+2.43.0
 

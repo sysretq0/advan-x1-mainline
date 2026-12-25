@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d4f19ecbdd35968e4a31d878d09bcc7f43dc96f8 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 19:31:39 +0700
 Subject: [PATCH] drm/mediatek: Restore MT6789 RDMA, OVL, and DSI cold-start
@@ -25,7 +25,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  3 files changed, 37 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index ff0ce7f..a829c62 100644
+index 2d597f4..cfd8f26 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -45,6 +45,9 @@
@@ -128,7 +128,7 @@ index 09343a4..8f29227 100644
  
  static const struct mtk_disp_rdma_data mt8173_rdma_driver_data = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index ebd8637..88442dd 100644
+index a550cc1..fa9fee2 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -163,6 +163,8 @@
@@ -140,7 +140,7 @@ index ebd8637..88442dd 100644
  
  /* DSI_SHADOW_DEBUG */
  #define FORCE_COMMIT			BIT(0)
-@@ -361,9 +363,11 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
+@@ -365,9 +367,11 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
  static void mtk_dsi_enable(struct mtk_dsi *dsi)
  {
  	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_EN, DSI_EN);
@@ -153,3 +153,6 @@ index ebd8637..88442dd 100644
  }
  
  static void mtk_dsi_disable(struct mtk_dsi *dsi)
+-- 
+2.43.0
+

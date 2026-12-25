@@ -1,4 +1,4 @@
-From a876c36ba7b48037adc653118f615fbdeadc0039 Mon Sep 17 00:00:00 2001
+From 10140972f150a5d1d76b6950ab19bd344cb6d136 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 00:20:00 +0000
 Subject: [PATCH] dt-bindings: net: Add MediaTek MT6789 CCCI, CCIF, and DPMAIF
@@ -17,9 +17,9 @@ subsystems:
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/net/mediatek,mt6789-ccci.yaml    | 136 ++++++++++++++++++
- .../bindings/net/mediatek,mt6789-dpmaif.yaml  |  86 +++++++++++
- .../soc/mediatek/mediatek,mt6789-ccif.yaml    |  99 +++++++++++
- 3 files changed, 306 insertions(+)
+ .../bindings/net/mediatek,mt6789-dpmaif.yaml  |  90 ++++++++++++
+ .../soc/mediatek/mediatek,mt6789-ccif.yaml    |  97 +++++++++++++
+ 3 files changed, 323 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/mediatek,mt6789-ccci.yaml
  create mode 100644 Documentation/devicetree/bindings/net/mediatek,mt6789-dpmaif.yaml
  create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6789-ccif.yaml
@@ -168,7 +168,7 @@ index 0000000..ec09f11
 +    };
 diff --git a/Documentation/devicetree/bindings/net/mediatek,mt6789-dpmaif.yaml b/Documentation/devicetree/bindings/net/mediatek,mt6789-dpmaif.yaml
 new file mode 100644
-index 0000000..5d0ca71
+index 0000000..a5f0630
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/net/mediatek,mt6789-dpmaif.yaml
 @@ -0,0 +1,90 @@
@@ -264,7 +264,7 @@ index 0000000..5d0ca71
 +    };
 diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6789-ccif.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6789-ccif.yaml
 new file mode 100644
-index 0000000..364084c
+index 0000000..91d3649
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6789-ccif.yaml
 @@ -0,0 +1,97 @@
@@ -366,5 +366,5 @@ index 0000000..364084c
 +        };
 +    };
 -- 
-2.55.0
+2.43.0
 

@@ -1,4 +1,4 @@
-From bddba1bf9aec85a277b484245c72adc32209f66f Mon Sep 17 00:00:00 2001
+From ea1a825294997790cb0aaeb31cde9cc1e3574ab0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:21:23 +0700
 Subject: [PATCH] iio: adc: mt6359-auxadc: Fix MT6358 VCDT request bit shift
@@ -30,5 +30,5 @@ index 88b0e26..05f2d34 100644
  	MTK_PMIC_ADC_CHAN(CHIP_TEMP, PMIC_AUXADC_RQST0, 4, PMIC_AUXADC_IMP0, 8, 8, 1, 1),
  	MTK_PMIC_ADC_CHAN(ACCDET, PMIC_AUXADC_RQST0, 5, PMIC_AUXADC_IMP0, 8, 8, 1, 1),
 -- 
-2.55.0
+2.43.0
 

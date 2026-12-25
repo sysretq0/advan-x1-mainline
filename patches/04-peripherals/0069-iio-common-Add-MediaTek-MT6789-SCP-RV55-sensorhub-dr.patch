@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d036f016de5055a629f94ec2f6796c8a459ce272 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
 Subject: [PATCH] iio: common: Add MediaTek MT6789 SCP RV55 sensorhub driver
@@ -15,10 +15,21 @@ suspend/resume notification masking.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ drivers/iio/common/Kconfig                    |    1 +
+ drivers/iio/common/Makefile                   |    1 +
+ drivers/iio/common/mtk_scp_sensors/Kconfig    |   14 +
+ drivers/iio/common/mtk_scp_sensors/Makefile   |    2 +
+ .../mtk_scp_sensors/mtk_scp_sensorhub.c       | 1197 +++++++++++++++++
+ 5 files changed, 1215 insertions(+)
+ create mode 100644 drivers/iio/common/mtk_scp_sensors/Kconfig
+ create mode 100644 drivers/iio/common/mtk_scp_sensors/Makefile
+ create mode 100644 drivers/iio/common/mtk_scp_sensors/mtk_scp_sensorhub.c
+
 diff --git a/drivers/iio/common/Kconfig b/drivers/iio/common/Kconfig
+index 1ccb5cc..961efaa 100644
 --- a/drivers/iio/common/Kconfig
 +++ b/drivers/iio/common/Kconfig
-@@ -7,6 +7,7 @@
+@@ -7,6 +7,7 @@ source "drivers/iio/common/cros_ec_sensors/Kconfig"
  source "drivers/iio/common/hid-sensors/Kconfig"
  source "drivers/iio/common/inv_sensors/Kconfig"
  source "drivers/iio/common/ms_sensors/Kconfig"
@@ -27,9 +38,10 @@ diff --git a/drivers/iio/common/Kconfig b/drivers/iio/common/Kconfig
  source "drivers/iio/common/ssp_sensors/Kconfig"
  source "drivers/iio/common/st_sensors/Kconfig"
 diff --git a/drivers/iio/common/Makefile b/drivers/iio/common/Makefile
+index d3e9522..d74980b 100644
 --- a/drivers/iio/common/Makefile
 +++ b/drivers/iio/common/Makefile
-@@ -12,6 +12,7 @@
+@@ -12,6 +12,7 @@ obj-y += cros_ec_sensors/
  obj-y += hid-sensors/
  obj-y += inv_sensors/
  obj-y += ms_sensors/
@@ -39,6 +51,7 @@ diff --git a/drivers/iio/common/Makefile b/drivers/iio/common/Makefile
  obj-y += st_sensors/
 diff --git a/drivers/iio/common/mtk_scp_sensors/Kconfig b/drivers/iio/common/mtk_scp_sensors/Kconfig
 new file mode 100644
+index 0000000..9bcd9a1
 --- /dev/null
 +++ b/drivers/iio/common/mtk_scp_sensors/Kconfig
 @@ -0,0 +1,14 @@
@@ -58,6 +71,7 @@ new file mode 100644
 +	  will be called mtk_scp_sensorhub.
 diff --git a/drivers/iio/common/mtk_scp_sensors/Makefile b/drivers/iio/common/mtk_scp_sensors/Makefile
 new file mode 100644
+index 0000000..9e63fe3
 --- /dev/null
 +++ b/drivers/iio/common/mtk_scp_sensors/Makefile
 @@ -0,0 +1,2 @@
@@ -65,6 +79,7 @@ new file mode 100644
 +obj-$(CONFIG_IIO_MTK_SCP_SENSORHUB) += mtk_scp_sensorhub.o
 diff --git a/drivers/iio/common/mtk_scp_sensors/mtk_scp_sensorhub.c b/drivers/iio/common/mtk_scp_sensors/mtk_scp_sensorhub.c
 new file mode 100644
+index 0000000..0393e3f
 --- /dev/null
 +++ b/drivers/iio/common/mtk_scp_sensors/mtk_scp_sensorhub.c
 @@ -0,0 +1,1197 @@
@@ -1266,4 +1281,5 @@ new file mode 100644
 +MODULE_DESCRIPTION("MediaTek MT6789 SCP RV55 Sensor Hub IIO driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.47.2
+2.43.0
+

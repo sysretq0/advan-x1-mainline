@@ -1,7 +1,7 @@
-From 11a5e0d8d1846515613aa51de75a4f010ef86e12 Mon Sep 17 00:00:00 2001
+From 4186a4d190dea63ed8eafe7cd9140aba5b8acd22 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:35 +0000
-Subject: [PATCH 09/11] soc: mediatek: mutex: Add MT6789 display mutex support
+Subject: [PATCH] soc: mediatek: mutex: Add MT6789 display mutex support
 
 Add MT6789 display mutex MOD0/SOF mapping and driver data to
 mtk-mutex.
@@ -12,7 +12,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 23 insertions(+)
 
 diff --git a/drivers/soc/mediatek/mtk-mutex.c b/drivers/soc/mediatek/mtk-mutex.c
-index 6d4e475cb..6b50decf2 100644
+index 6d4e475..6b50dec 100644
 --- a/drivers/soc/mediatek/mtk-mutex.c
 +++ b/drivers/soc/mediatek/mtk-mutex.c
 @@ -59,6 +59,7 @@
@@ -67,5 +67,5 @@ index 6d4e475cb..6b50decf2 100644
  	{ .compatible = "mediatek,mt8167-disp-mutex", .data = &mt8167_mutex_driver_data },
  	{ .compatible = "mediatek,mt8173-disp-mutex", .data = &mt8173_mutex_driver_data },
 -- 
-2.55.0
+2.43.0
 

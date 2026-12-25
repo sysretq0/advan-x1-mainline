@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 42d9e89e2f3c5bf2b56777891160740b5c3361aa Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 01:05:00 +0700
-Subject: [PATCH] rtc: mt6397: Use 1968 year epoch offset matching MediaTek firmware
+Subject: [PATCH] rtc: mt6397: Use 1968 year epoch offset matching MediaTek
+ firmware
 
 MediaTek Preloader, LK, and downstream Android drivers store the 7-bit
 hardware year register (RTC_TC_YEA / RTC_AL_YEA) relative to 1968
@@ -24,7 +25,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index 242f65f20..4e9f5d1a3 100644
+index ab402f9..ac57fe1 100644
 --- a/drivers/rtc/rtc-mt6397.c
 +++ b/drivers/rtc/rtc-mt6397.c
 @@ -17,6 +17,9 @@
@@ -65,13 +66,11 @@ index 242f65f20..4e9f5d1a3 100644
  
  	tm->tm_mon--;
  
-@@ -201,8 +205,9 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 				(tm->tm_mday & RTC_AL_DOM_MASK));
+@@ -202,7 +206,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
  				(tm->tm_mon & RTC_AL_MTH_MASK));
--	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+ 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
 -				(tm->tm_year & RTC_AL_YEA_MASK));
-+	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
 +				 ((tm->tm_year - MTK_RTC_MIN_YEAR_OFFSET) &
 +				  RTC_AL_YEA_MASK));
  
@@ -91,4 +90,5 @@ index 242f65f20..4e9f5d1a3 100644
  	ret = devm_rtc_register_device(rtc->rtc_dev);
  	if (ret)
 -- 
-2.47.2
+2.43.0
+

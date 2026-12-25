@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From aa4f846ad8f42a347318ac6eb661032f030737f8 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:12:00 +0700
-Subject: [PATCH] arm64: dts: mediatek: mt6789: Add VDEC/VENC SMI LARBs and JPEG encoder
+Subject: [PATCH] arm64: dts: mediatek: mt6789: Add VDEC/VENC SMI LARBs and
+ JPEG encoder
 
 Wire MT6789 SMI LARB4 (VDEC, 0x1602e000) and LARB7 (VENC/JPGENC,
 0x17010000) into disp_iommu (Region 1, 4 GiB..8 GiB IOVA) and add the
@@ -14,13 +15,14 @@ video codec support.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- arch/arm64/boot/dts/mediatek/mt6789.dtsi | 37 +++++++++++++++++++++++++++++++-
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi | 37 +++++++++++++++++++++++-
  1 file changed, 36 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+index 036eb83..ea8100b 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-@@ -1510,7 +1510,7 @@
+@@ -1510,7 +1510,7 @@ disp_iommu: iommu@14016000 {
  			clocks = <&mmsys CLK_MM_SMI_IOMMU>;
  			clock-names = "bclk";
  			power-domains = <&spm MT6789_POWER_DOMAIN_DISP>;
@@ -29,7 +31,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/medi
  			#iommu-cells = <1>;
  		};
  
-@@ -1542,6 +1542,17 @@
+@@ -1542,6 +1542,17 @@ imgsys1: clock-controller@15020000 {
  			#clock-cells = <1>;
  		};
  
@@ -47,7 +49,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/medi
  		vdecsys: clock-controller@1602f000 {
  			compatible = "mediatek,mt6789-vdecsys", "syscon";
  			reg = <0x00 0x1602f000 0x00 0x1000>;
-@@ -1554,6 +1565,30 @@
+@@ -1554,6 +1565,30 @@ vencsys: clock-controller@17000000 {
  			#clock-cells = <1>;
  		};
  
@@ -79,4 +81,5 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/medi
  			compatible = "mediatek,wifi";
  			reg = <0x00 0x18000000 0x00 0x00100000>;
 -- 
-2.47.2
+2.43.0
+

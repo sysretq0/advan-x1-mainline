@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 1e1109d937facbe35f58c16523131d00099ae91c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:00:00 +0700
-Subject: [PATCH] leds: sgm3140: Add Awinic AW3641E support and optional vin-supply
+Subject: [PATCH] leds: sgm3140: Add Awinic AW3641E support and optional
+ vin-supply
 
 The Awinic AW3641E is a two-GPIO (ENM/ENF) LED torch and camera flash
 driver with the same control interface as the SG Micro SGM3140:
@@ -17,14 +18,15 @@ awinic,aw3641e compatible string to the binding and driver.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../devicetree/bindings/leds/leds-sgm3140.yaml     |  1 +
- drivers/leds/flash/leds-sgm3140.c                  | 31 +++++++++++++++-------
- 2 files changed, 23 insertions(+), 9 deletions(-)
+ .../bindings/leds/leds-sgm3140.yaml           |  1 +
+ drivers/leds/flash/leds-sgm3140.c             | 59 +++++++++++--------
+ 2 files changed, 37 insertions(+), 23 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
+index 37d2a93..52aff59 100644
 --- a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
 +++ b/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml
-@@ -16,6 +16,7 @@ description: |
+@@ -19,6 +19,7 @@ description: |
  properties:
    compatible:
      enum:
@@ -33,6 +35,7 @@ diff --git a/Documentation/devicetree/bindings/leds/leds-sgm3140.yaml b/Document
        - richtek,rt5033-led
        - sgmicro,sgm3140
 diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/leds-sgm3140.c
+index 107d02c..fe0f5d5 100644
 --- a/drivers/leds/flash/leds-sgm3140.c
 +++ b/drivers/leds/flash/leds-sgm3140.c
 @@ -44,11 +44,13 @@ static int sgm3140_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
@@ -147,4 +150,5 @@ diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/leds-sgm3140
  	{ .compatible = "richtek,rt5033-led" },
  	{ .compatible = "sgmicro,sgm3140" },
 -- 
-2.47.2
+2.43.0
+

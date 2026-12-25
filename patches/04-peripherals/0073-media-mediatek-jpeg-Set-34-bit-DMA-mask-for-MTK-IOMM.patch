@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 097d72a3d893ff26bf601089576dc93438a8f3c3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:12:00 +0700
-Subject: [PATCH] media: mediatek: jpeg: Set 34-bit DMA mask when IOMMU-mapped on 64-bit DMA
+Subject: [PATCH] media: mediatek: jpeg: Set 34-bit DMA mask when IOMMU-mapped
+ on 64-bit DMA
 
 On MediaTek 34-bit M4U platforms (such as MT6789 and MT8186), LARB7
 (VENC/JPGENC) is assigned to IOMMU Region 1 (4 GiB..8 GiB IOVA), where
@@ -16,9 +17,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 11 insertions(+)
 
 diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+index e01dd4d..522b4cb 100644
 --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
 +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-@@ -12,6 +12,7 @@
+@@ -9,6 +9,7 @@
  #include <linux/clk.h>
  #include <linux/err.h>
  #include <linux/interrupt.h>
@@ -44,4 +46,5 @@ diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/medi
  	if (ret) {
  		v4l2_err(&jpeg->v4l2_dev, "Master of platform populate failed.");
 -- 
-2.47.2
+2.43.0
+

@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e13a26f6cf4852bdc890e635021754b594451e8f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 04:00:00 +0700
-Subject: [PATCH] arm64: dts: mediatek: mt6789-advan-x1: Add AW3641E LED flash/torch
+Subject: [PATCH] arm64: dts: mediatek: mt6789-advan-x1: Add AW3641E LED
+ flash/torch
 
 Wire the rear camera Awinic AW3641E LED torch and flash controller on
 Advan X1 (GPIO 99 ENM/enable, GPIO 36 ENF/flash, verified against the
@@ -10,10 +11,11 @@ Linux LED flash class (/sys/class/leds/white:flash).
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../boot/dts/mediatek/mt6789-advan-x1.dts     | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+index 2c35d85..b940963 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 +++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 @@ -12,6 +12,7 @@
@@ -24,7 +26,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
  #include <dt-bindings/regulator/mediatek,mt6397-regulator.h>
  #include <dt-bindings/usb/pd.h>
  
-@@ -43,6 +44,20 @@
+@@ -43,6 +44,20 @@ backlight_lcd: backlight {
  		status = "okay";
  	};
  
@@ -45,7 +47,7 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
  	vibrator {
  		compatible = "regulator-haptic";
  		haptic-supply = <&mt6366_vibr_reg>;
-@@ -1019,6 +1034,14 @@
+@@ -1026,6 +1041,14 @@ pins-irq {
  		};
  	};
  
@@ -61,4 +63,5 @@ diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/
  		pins-i2c0 {
  			pinmux = <PINMUX_GPIO132__FUNC_SCP_SCL0>,
 -- 
-2.47.2
+2.43.0
+

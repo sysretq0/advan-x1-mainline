@@ -1,4 +1,4 @@
-From 8a16ee493c1399f6d948a288f42bb7d33a91e2d0 Mon Sep 17 00:00:00 2001
+From 87613e157da22937df69a8b2bdb119d8e2c30286 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 23:31:42 +0700
 Subject: [PATCH] ASoC: codecs: mt6358: Implement mt_lo_event for lineout
@@ -24,7 +24,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 146 insertions(+), 4 deletions(-)
 
 diff --git a/sound/soc/codecs/mt6358.c b/sound/soc/codecs/mt6358.c
-index 42b131d..a20899f 100644
+index 69f6040..266201f 100644
 --- a/sound/soc/codecs/mt6358.c
 +++ b/sound/soc/codecs/mt6358.c
 @@ -542,8 +542,8 @@ static int lo_in_mux_map_value[] = {
@@ -206,5 +206,5 @@ index 42b131d..a20899f 100644
  	{"LOL Buffer", NULL, "LOL Mux"},
  	{"LOL Buffer", NULL, "LO Stability Enh"},
 -- 
-2.55.0
+2.43.0
 

@@ -1,7 +1,7 @@
-From f1b5d848a23f1487bb8566dc2246b70d0401ec20 Mon Sep 17 00:00:00 2001
+From 751691820da0dc3d41ce3206d5b705eaeaeea0a2 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:34 +0000
-Subject: [PATCH 07/11] soc: mediatek: mmsys: Add MT6789 MMSYS support
+Subject: [PATCH] soc: mediatek: mmsys: Add MT6789 MMSYS support
 
 Add MT6789 MMSYS routing table and platform data to mtk-mmsys for the
 OVL0 -> RDMA0 -> COLOR0 -> CCORR0 -> AAL0 -> GAMMA0 -> POSTMASK0 ->
@@ -16,7 +16,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
 
 diff --git a/drivers/soc/mediatek/mt6789-mmsys.h b/drivers/soc/mediatek/mt6789-mmsys.h
 new file mode 100644
-index 000000000..5815739df
+index 0000000..f6dae11
 --- /dev/null
 +++ b/drivers/soc/mediatek/mt6789-mmsys.h
 @@ -0,0 +1,70 @@
@@ -91,7 +91,7 @@ index 000000000..5815739df
 +
 +#endif /* __SOC_MEDIATEK_MT6789_MMSYS_H */
 diff --git a/drivers/soc/mediatek/mtk-mmsys.c b/drivers/soc/mediatek/mtk-mmsys.c
-index bfcd93830..df36f2430 100644
+index bfcd938..df36f24 100644
 --- a/drivers/soc/mediatek/mtk-mmsys.c
 +++ b/drivers/soc/mediatek/mtk-mmsys.c
 @@ -14,6 +14,7 @@
@@ -126,5 +126,5 @@ index bfcd93830..df36f2430 100644
  	{ .compatible = "mediatek,mt6797-mmsys", .data = &mt6797_mmsys_driver_data },
  	{ .compatible = "mediatek,mt8167-mmsys", .data = &mt8167_mmsys_driver_data },
 -- 
-2.55.0
+2.43.0
 
