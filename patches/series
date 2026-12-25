@@ -41,6 +41,7 @@ thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
 gpu/0001-dt-bindings-gpu-arm-mali-bifrost-add-mt6789-compatib.patch
 gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
+input/0002-dt-bindings-input-mediatek-add-mt6366-keys-and-mt678.patch
 leds/0001-dt-bindings-leds-sgm3140-add-awinic-aw3641e.patch
 leds/0002-leds-sgm3140-add-awinic-aw3641e-compatible-and-optio.patch
 adc/0001-iio-adc-mt6359-auxadc-fix-mt6358-vcdt-request-bit-sh.patch
