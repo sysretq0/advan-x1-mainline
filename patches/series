@@ -29,13 +29,15 @@ pmdomain/0004-soc-mediatek-regulator-coupler-add-mt6789-support.patch
 pmdomain/0005-pmdomain-mediatek-keep-mt6789-md-power-domain-active.patch
 pmdomain/0006-pmdomain-mediatek-configure-mt6789-conn-power-domain.patch
 pmdomain/0007-pmdomain-mediatek-keep-mt6789-multimedia-domains-def.patch
+soc/0001-soc-mediatek-socinfo-add-mt6789-soc-support.patch
+soc/0002-dt-bindings-soc-mediatek-add-mt6366-dcxo-clock-buffe.patch
+soc/0003-soc-mediatek-add-mt6366-dcxo-clock-buffer-driver.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
 03-soc-power/0009-soc-mediatek-mutex-Add-MT6789-display-mutex-support.patch
 03-soc-power/0010-dt-bindings-memory-mediatek-Add-MT6789-SMI-compatibl.patch
 03-soc-power/0011-memory-mtk-smi-Add-MT6789-SMI-support.patch
-03-soc-power/0012-soc-mediatek-socinfo-Add-MT6789-SoC-support.patch
 03-soc-power/0013-soc-mediatek-mutex-Defer-when-mutex-device-is-not-pr.patch
 03-soc-power/0014-iommu-mediatek-Add-MT6789-IOMMU-support.patch
 03-soc-power/0015-memory-mtk-smi-Initialize-MT6789-SMI-common-arbiter-.patch
@@ -81,8 +83,6 @@ pmdomain/0007-pmdomain-mediatek-keep-mt6789-multimedia-domains-def.patch
 04-peripherals/0038-i2c-mt65xx-Avoid-looking-up-child-vbus-supply-as-bus.patch
 04-peripherals/0039-net-wwan-mtk_ccci-Add-system-suspend-resume-wakeup-s.patch
 04-peripherals/0040-net-wwan-mtk_ccci-Read-CCIF-SRAM-size-and-reset-vers.patch
-04-peripherals/0041-dt-bindings-soc-mediatek-Add-MT6366-DCXO-clock-buffe.patch
-04-peripherals/0042-soc-mediatek-Add-MT6366-DCXO-clock-buffer-driver.patch
 04-peripherals/0043-dt-bindings-nvmem-thermal-Add-MT6358-PMIC-eFuse-and-.patch
 04-peripherals/0044-nvmem-Add-MediaTek-MT6358-MT6366-PMIC-eFuse-driver.patch
 04-peripherals/0045-thermal-drivers-mediatek-Add-MT6366-PMIC-thermal-sen.patch

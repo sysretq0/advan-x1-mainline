@@ -1,26 +1,24 @@
-From 1d6981fb0746d8b7e81a844a9f9f5806ea25e8cc Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 13:02:41 +0000
-Subject: [PATCH] dt-bindings: soc: mediatek: Add MT6366 DCXO clock buffer
- binding
+Subject: [PATCH 02/03] dt-bindings: soc: mediatek: add MT6366 DCXO clock buffer
 
 Add devicetree binding schema for the MediaTek MT6366 PMIC DCXO clock
 buffer sub-device and reference it from mediatek,mt6397.yaml.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../bindings/mfd/mediatek,mt6397.yaml         |  7 +++
- .../soc/mediatek/mediatek,mt6366-clkbuf.yaml  | 49 +++++++++++++++++++
- 2 files changed, 56 insertions(+)
+ ...ntation/devicetree/bindings/mfd/mediatek,mt6397.yaml | 7 +++++++
+ ...ee/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml | 49 ++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 0 deletions(-)
  create mode 100644 Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6366-clkbuf.yaml
 
 diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 index 673df49..1790788 100644
 --- a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
 +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
-@@ -161,6 +161,13 @@ properties:
-     description:
-       Headset jack and button accessory detection (ACCDET).
+@@ -154,6 +154,13 @@ properties:
+     required:
+       - compatible
  
 +  clock-buffer:
 +    type: object
@@ -87,6 +85,3 @@ index 0000000..817a13a
 +        compatible = "mediatek,mt6366-clkbuf";
 +        mediatek,xo-buf-enable = <2>;
 +    };
--- 
-2.43.0
-
