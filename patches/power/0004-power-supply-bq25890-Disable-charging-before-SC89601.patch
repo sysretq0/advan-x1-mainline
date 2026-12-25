@@ -1,7 +1,7 @@
 From c5d6618c8f07f1f98cb21535d49fd3d6207c8061 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:38:48 +0700
-Subject: [PATCH] power: supply: bq25890: Disable charging before SC89601A OTG
+Subject: [PATCH 04/05] power: supply: bq25890: Disable charging before SC89601A OTG
  boost
 
 On Southchip SC89601A, enabling OTG_CONFIG (REG03[5]) while CHG_CONFIG

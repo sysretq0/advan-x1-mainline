@@ -1,7 +1,7 @@
 From d3d287c14853c7ca07f0432d46d3dd5abdfb9f1f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 12:50:00 +0700
-Subject: [PATCH] power: supply: bq25890: Configure SC89601A absolute VINDPM
+Subject: [PATCH 05/05] power: supply: bq25890: Configure SC89601A absolute VINDPM
  and track PD VBUS
 
 Because SC89601A skips REG_RST to preserve USB D+/D- gadget coexistence,

@@ -1,7 +1,7 @@
 From aa253c293946f8b7def8b9d9fc21e71fe2253795 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 22:50:00 +0700
-Subject: [PATCH] power: supply: bq25890: Sync SC89601A IINLIM from TCPM and
+Subject: [PATCH 03/05] power: supply: bq25890: Sync SC89601A IINLIM from TCPM and
  omit unconnected TS
 
 On SC89601A boards where D+/D- BC1.2/HVDCP detection is disabled for USB

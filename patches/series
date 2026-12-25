@@ -103,8 +103,11 @@ display/0041-drm-mediatek-Restore-MT6789-RDMA-OVL-and-DSI-cold-st.patch
 display/0042-drm-mediatek-dsi-Wait-for-CMD_DONE-when-polling-comm.patch
 display/0043-regulator-tps65132-Sync-enable-GPIO-state-and-poll-f.patch
 mmc/0001-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
-04-peripherals/0014-dt-bindings-power-supply-bq25890-Add-Southchip-SC896.patch
-04-peripherals/0015-power-supply-bq25890-Add-Southchip-SC89601A-support.patch
+power/0001-dt-bindings-power-supply-bq25890-Add-Southchip-SC896.patch
+power/0002-power-supply-bq25890-Add-Southchip-SC89601A-support.patch
+power/0003-power-supply-bq25890-Sync-SC89601A-IINLIM-from-TCPM-.patch
+power/0004-power-supply-bq25890-Disable-charging-before-SC89601.patch
+power/0005-power-supply-bq25890-Configure-SC89601A-absolute-VIN.patch
 04-peripherals/0018-dt-bindings-input-touchscreen-Add-Chipone-ICNL9922C-.patch
 04-peripherals/0019-Input-add-Chipone-ICNL9922C-SPI-TDDI-touchscreen-dri.patch
 04-peripherals/0020-ASoC-dt-bindings-mediatek-Add-MT6789-AFE-and-MT6366-.patch
@@ -130,12 +133,10 @@ mmc/0001-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
 04-peripherals/0046-ASoC-codecs-mt6358-accdet-Add-PMIC-eFuse-offset-mois.patch
 04-peripherals/0047-Input-chipone-icnl9922c-Avoid-ABBA-deadlock-in-panel.patch
 04-peripherals/0048-net-wwan-mtk_ccci-Support-all-21-DPMAIF-net_if-IDs-a.patch
-04-peripherals/0049-power-supply-bq25890-Sync-SC89601A-IINLIM-from-TCPM-.patch
 04-peripherals/0050-Input-chipone-icnl9922c-Clear-pending-IRQ-on-panel-r.patch
 04-peripherals/0051-net-wwan-mtk_ccci-Quietly-drain-CCCI_CH_IMSM_RX-chan.patch
 04-peripherals/0052-ASoC-codecs-mt6358-Implement-mt_lo_event-for-lineout.patch
 04-peripherals/0055-net-wwan-mtk_ccci-Quietly-drain-CCCI-IPC-and-IPC_UAR.patch
-04-peripherals/0056-power-supply-bq25890-Disable-charging-before-SC89601.patch
 04-peripherals/0057-usb-musb-mediatek-Balance-OTG-PHY-power-and-order-ph.patch
 04-peripherals/0058-usb-musb-gadget-Preserve-active-host-session-when-bi.patch
 04-peripherals/0059-ASoC-mediatek-mt8186-Restore-MT6789-AFE-across-syste.patch
@@ -145,7 +146,6 @@ mmc/0001-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
 04-peripherals/0063-net-wwan-mtk_ccci-Add-ccci_aud-speech-bridge-system-.patch
 04-peripherals/0064-net-wwan-mtk_ccci-Trim-bring-up-debug-logging.patch
 04-peripherals/0065-ASoC-mediatek-mt8186-Add-MT6789-PCM2-MD1-voice-call-.patch
-04-peripherals/0066-power-supply-bq25890-Configure-SC89601A-absolute-VIN.patch
 04-peripherals/0067-dt-bindings-soc-mediatek-Add-MT6789-CONNSYS-BTIF-and.patch
 04-peripherals/0068-dt-bindings-iio-Add-MediaTek-MT6789-SCP-sensorhub.patch
 04-peripherals/0069-iio-common-Add-MediaTek-MT6789-SCP-RV55-sensorhub-dr.patch
