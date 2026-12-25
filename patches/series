@@ -40,6 +40,7 @@ thermal/0004-dt-bindings-thermal-mediatek-add-mt6366-pmic-thermal.patch
 thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
 gpu/0001-dt-bindings-gpu-arm-mali-bifrost-add-mt6789-compatib.patch
 gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
+input/0001-input-mtk-pmic-keys-fix-mt6358-long-press-reset-bit.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -60,7 +61,6 @@ gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 04-peripherals/0005-dt-bindings-nvmem-mediatek-efuse-Add-MT6789-compatib.patch
 04-peripherals/0010-dt-bindings-pwm-mediatek-disp-Add-MT6789-compatible.patch
 04-peripherals/0011-pwm-mediatek-disp-Add-MT6789-DISP-PWM-support.patch
-04-peripherals/0012-Input-mtk-pmic-keys-Fix-MT6358-long-press-reset-bit-.patch
 04-peripherals/0013-dt-bindings-mmc-mtk-sd-Add-MT6789-compatible.patch
 04-peripherals/0014-dt-bindings-power-supply-bq25890-Add-Southchip-SC896.patch
 04-peripherals/0015-power-supply-bq25890-Add-Southchip-SC89601A-support.patch
