@@ -1,0 +1,26 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] iio: adc: mediatek: MT6789/MT6366 auxadc
+
+Patch 1 is the generic mt6359-auxadc VCDT request
+bit-shift fix for the MT6358 channel descriptor, kept
+first as a prep fix. Patches 2 and 3 are the bindings,
+split per device: mediatek,mt6789-auxadc with the
+mt6765 fallback, and mediatek,mt6366-auxadc with the
+mt6358 fallback. Drivers match the fallbacks with the
+same data, so both identities are asserted, not proven.
+The DTS compatibles are in the arm64-dts topic.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.
