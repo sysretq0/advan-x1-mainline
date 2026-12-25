@@ -812,7 +812,7 @@ index 0000000..cae4e0c
 +		};
 +
 +		auxadc: auxadc@11001000 {
-+			compatible = "mediatek,mt6765-auxadc";
++			compatible = "mediatek,mt6789-auxadc", "mediatek,mt6765-auxadc";
 +			reg = <0x00 0x11001000 0x00 0x1000>;
 +			clocks = <&infracfg_ao CLK_IFRAO_AUXADC>;
 +			clock-names = "main";
