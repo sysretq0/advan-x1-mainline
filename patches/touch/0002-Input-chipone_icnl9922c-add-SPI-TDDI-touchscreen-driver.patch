@@ -40,8 +40,8 @@ Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  drivers/input/touchscreen/Kconfig             |  12 +
  drivers/input/touchscreen/Makefile            |   1 +
- drivers/input/touchscreen/chipone_icnl9922c.c | 788 ++++++++++++++++++
- 3 files changed, 801 insertions(+)
+ drivers/input/touchscreen/chipone_icnl9922c.c | 789 ++++++++++++++++++
+ 3 files changed, 802 insertions(+)
  create mode 100644 drivers/input/touchscreen/chipone_icnl9922c.c
 
 diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
@@ -84,7 +84,7 @@ new file mode 100644
 index 000000000..370e7c5da
 --- /dev/null
 +++ b/drivers/input/touchscreen/chipone_icnl9922c.c
-@@ -0,0 +1,788 @@
+@@ -0,0 +1,789 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Chipone ICNL9922C SPI TDDI touchscreen driver.
