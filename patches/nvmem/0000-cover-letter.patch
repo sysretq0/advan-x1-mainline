@@ -1,17 +1,17 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] nvmem: mediatek: add MT6789 and MT6358/MT6366 eFuse
+Subject: [PATCH 00/04] nvmem: mediatek: MT6789 and MT6358/MT6366 eFuse
 
-Consolidation of the old nvmem patches into a topic series,
-following the advan-x1-linux phase3-quirks shape (SoC efuse
-binding, PMIC eFuse binding, PMIC eFuse driver; both efuse
-blocks). Content is the old hardware-tested series
-unchanged. The accdet binding hunk of the old combined patch
-stays in 04-peripherals for the audio topic; the PMIC
-thermal binding already moved to the thermal topic.
+Consolidation of the old nvmem patches (both efuse blocks,
+content unchanged) plus phase3 content taken under the
+2026-12-25 policy in patch 4: put_unaligned_le16 read
+path, mt6366-efuse fallback binding form, mt6397 efuse
+child $ref form. Intentional deltas vs the
+pre-consolidation tree: drivers/nvmem/mt6358-efuse.c,
+mediatek,mt6358-efuse.yaml, mediatek,mt6397.yaml, all
+behavior-free on arm64, DTB unchanged. Kept from old
+where phase3 is less complete: mt6359p-efuse compatible,
+register-map comment, accdet/clock-buffer child schemas.
+Binding maintainer line is as phase3 carries it, pending
+the author-identity decision.
 
-Proof: applying patches/series onto the pinned baseline produces zero
-differing touched files vs the pre-consolidation applied tree,
-board DTB byte-identical. No boot test needed for this reshape.
-
-Patch authorship is kept as-is pending the author-identity
-decision.
+Patch authorship is kept as-is pending that decision.
