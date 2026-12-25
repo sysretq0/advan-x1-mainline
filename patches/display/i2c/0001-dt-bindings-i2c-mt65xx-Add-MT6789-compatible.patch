@@ -1,6 +1,7 @@
+From 9c2389dc0db62bced51722934bbdc0beb6ebe9f5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:16:54 +0000
-Subject: [PATCH 02/03] dt-bindings: i2c: mt65xx: Add MT6789 compatible
+Subject: [PATCH 01/02] dt-bindings: i2c: mt65xx: Add MT6789 compatible
 
 Document the mediatek,mt6789-i2c compatible string in i2c-mt65xx.yaml.
 
@@ -11,7 +12,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 1 insertion(+)
 
 diff --git a/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml b/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
-index ecd5783..897a82d 100644
+index ecd5783f0..897a82d06 100644
 --- a/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
 +++ b/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
 @@ -22,6 +22,7 @@ properties:
@@ -22,6 +23,3 @@ index ecd5783..897a82d 100644
        - const: mediatek,mt7622-i2c
        - const: mediatek,mt7981-i2c
        - const: mediatek,mt7986-i2c
--- 
-2.43.0
-

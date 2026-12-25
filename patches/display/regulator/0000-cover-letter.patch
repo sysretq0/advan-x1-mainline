@@ -1,11 +1,9 @@
 From: sysretq0 <sysretq0@proton.me>
 Subject: [PATCH 00/01] regulator: tps65132: Advan X1 wakeup
 
-Per-subsystem split of the former 43-patch display
-topic, boundary-only: patch content and application
-order in patches/series are unchanged, only the
-directory and [PATCH n/m] numbering changed, so the
-applied tree and board DTB are identical. Content,
+Per-subsystem split of the 43-patch display topic.
+The proven minimal quirk set (Q01+Q10+Q11+Q14) is
+folded into the series. Content,
 provenance, quirk decision and boot-needed items are
 as recorded in the display cover letter
 (patches/display/0000-cover-letter.patch).

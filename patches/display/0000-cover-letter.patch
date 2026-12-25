@@ -14,27 +14,24 @@ is not repeated; it already landed in the clk topic. DTS
 companions are the last patches of the drm and
 mailbox subtopics. The 43 patches are split per
 subsystem under patches/display/: soc (6), drm (17
-plus DTS companion), phy (3), panel (2), i2c (3),
-pwm (2), smi-iommu (7), mailbox (2 plus GCE DTS
+plus DTS companion), phy (3), panel (2), i2c (2),
+pwm (2), smi-iommu (6), mailbox (2 plus GCE DTS
 node), regulator (1), each with its own cover
-letter. The split is boundary-only; application
-order, patch content, applied tree and DTB are
-unchanged.
+letter.
 
 Content is the old hardware-tested series, not phase3
 content, where the two differ in behaviour: phase3 display
 is not reliably working on the board (vblank stall and
 TPS65132 probe failure are intermittent and independent),
 while the old series is hardware-tested. Kept from old:
-cold-start register restores, ULPS lane isolation, DSI
-runtime-PM/suspend sequence, CMD_DONE polling, the
-union-resolved DSI poweron from the rebase, SMI
-sub-commons and arbiter init, mutex/mmsys DSI0 restore,
+DSI runtime-PM/suspend sequence, CMD_DONE polling, SMI
+sub-commons, mutex/mmsys DSI0 restore,
 and the TPS65132 I2C wakeup mechanism (probe wake wait,
 enable-GPIO sync, bounded retry). The unproven TPS65132
-candidates T1/T2/T3 are not absorbed. MM_RST_SEL is
-BIT(9), the proven stock value; phase3 carries BIT(10),
-which is wrong and was not taken. Old bindings are kept
+candidates T1/T2/T3 are not absorbed. The MM_RST_SEL
+BIT(9) write (proven stock value; phase3 BIT(10) is
+wrong) is in the vendor D-PHY timing path, which the
+minimal set disables, so it is not active. Old bindings are kept
 where they match the proven DTS (SMI sub-common schema,
 mediatek,mt6789-iommu-mm, panel additionalProperties);
 phase3 binding variants there are not more proper. The
@@ -44,25 +41,24 @@ batch 2, equivalence-proven file split, sanity boot
 needed); the phase3 file of that name carries different,
 unproven Q08/Q10 code, which was not taken.
 
-Quirk decision, explicit: all Q01-Q14 equivalents remain
-in the series, because in the old content they are folded
-into the pipeline, DSI, PHY, IOMMU, SMI, I2C and panel
-patches and are not separable groups. The 2026-12-22
-direction to absorb only Q09-Q11 and ditch the other
-quirks was a minimal-working-set experiment on the
-phase3 tree, where no combination reliably works; it is
-not applied here, because ditching proven old content to
-match it would be the riskier silent move. Reducing to a
-minimal set remains open work and is boot-needed: it
-needs counted boots per group against the intermittent
-vblank failure, which 2-3 boots cannot discriminate.
-Q09/Q10/Q11 are required (panel command path, no
-scheduling-while-atomic, IOMMU restore) and are present.
-The tests/quirk-reverts scaffolding is not carried: this
-repository has no quirk CI, the reverts do not apply to
-the consolidated tree (Q09 and Q-ALL already failed on
-the synced phase3 tree), and regenerating them only
-makes sense if the minimal-set experiment resumes here.
+Quirk decision, explicit: the proven minimal set
+Q01+Q10+Q11+Q14 is folded into the series (2026-12-26).
+Q01 is the DDP bgclr input programming, Q10 the PHY
+locked-PLL busywait, Q11 the IOMMU runtime-resume
+restore fix, and Q14 the panel prepare/unprepare
+sequencing delays. Q02/Q03/Q06/Q08/Q09/Q12/Q13 and the
+shadow-bypass datapath were removed or disabled by the
+minimal-quirk experiment series (v2 1bc4870 through
+acb0bb3): batch-removing Q01/Q02/Q03/Q08/Q12 failed with
+vblank timeouts, restoring Q01 worked, removing
+Q02/Q03/Q08/Q12 together worked, and removing
+shadow-bypass alone, keeping Q14, worked. The folded
+series end state is byte-identical to the previous
+series plus the minimal-quirk experiment patch, and the
+board DTB is unchanged. Disabled quirk infrastructure
+(flag-gated data set false) remains in the patches;
+removing that dead code is separate cleanup. Counted
+boots for intermittent-failure rate are still open.
 
 Delta taken from phase3, behavior-free: GCE binding,
 mt6789-gce.h and mailbox platform data (patches 15 and
@@ -76,13 +72,12 @@ the author-identity decision; all other patches keep
 their old authorship as-is.
 
 Proof: applying patches/series onto the pinned baseline
-a79543c10b20 differs from the pre-consolidation applied
-tree in exactly the three GCE files (gce-mailbox.yaml,
-mtk-cmdq-mailbox.c, new mt6789-gce.h); every other
-touched file is identical and the board DTB is unchanged.
-No boot test needed for this reshape; boot-needed items
-are the GCE node, any minimal-quirk-set reduction, and
-the phase3 PHY file/content if ever taken.
+a79543c10b20 gives a tree byte-identical to the
+previous series plus the minimal-quirk experiment patch
+(tree a2f077fb0b9d), and the board DTB is unchanged
+(56941 bytes). Boot-needed items are counted boots for
+intermittent-failure rate and the phase3 PHY
+file/content if ever taken.
 
 AI assistance: the original hardware-tested code in this
 series was written nearly all with Gemini neon at high

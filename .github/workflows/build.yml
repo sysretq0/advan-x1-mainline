@@ -55,11 +55,6 @@ on:
         description: 'Optional space-separated extra config fragments (e.g. config/extra/devmem-debug.configfrag)'
         required: false
         default: ''
-      minimal_quirk:
-        description: 'Experiment: minimal display quirks (keep Q09-Q11 only)'
-        required: false
-        type: boolean
-        default: false
       scp_enable:
         description: 'Experiment: enable SCP RV55 remoteproc'
         required: false
@@ -91,9 +86,6 @@ on:
       extra_configfrags:
         type: string
         default: ''
-      minimal_quirk:
-        type: boolean
-        default: false
       scp_enable:
         type: boolean
         default: false
@@ -264,13 +256,9 @@ jobs:
           done < "$GITHUB_WORKSPACE/patches/series"
 
       - name: Apply experiment patches
-        if: ${{ inputs.minimal_quirk || inputs.pmdomain_keep_active_off }}
+        if: ${{ inputs.pmdomain_keep_active_off }}
         run: |
           cd "$GITHUB_WORKSPACE/linux"
-          if [ "${{ inputs.minimal_quirk }}" = "true" ]; then
-            echo "Applying experiments/minimal-quirk.patch..."
-            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/experiments/minimal-quirk.patch"
-          fi
           if [ "${{ inputs.pmdomain_keep_active_off }}" = "true" ]; then
             echo "Applying experiments/pmdomain-keep-active-off.patch..."
             git apply --whitespace=nowarn "$GITHUB_WORKSPACE/experiments/pmdomain-keep-active-off.patch"
@@ -392,7 +380,6 @@ jobs:
       - name: Record experiment combination
         run: |
           cat > "$GITHUB_WORKSPACE/build/experiment-info.txt" <<EOF
-          minimal_quirk=${{ inputs.minimal_quirk || false }}
           scp_enable=${{ inputs.scp_enable || false }}
           pmdomain_keep_active_off=${{ inputs.pmdomain_keep_active_off || false }}
           series_commit=${{ github.sha }}

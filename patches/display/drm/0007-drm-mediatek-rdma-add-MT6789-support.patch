@@ -1,3 +1,4 @@
+From a55e93455aa900f1a7a0a27d28c6108ec312fbe1 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:05 +0000
 Subject: [PATCH 07/18] drm/mediatek: rdma: add MT6789 support
@@ -8,12 +9,13 @@ component platform driver in mtk_ddp_comp for MT6789 DITHER0, DSC0,
 and POSTMASK0 so each block owns its MMIO, clock, CMDQ client register,
 and power-domain lifecycle cleanly.
 
-MT6789 OVL0 and RDMA0 require shadow-register bypass
-(DISP_OVL_BYPASS_SHADOW in DISP_REG_OVL_EN and
-RDMA_BYPASS_SHADOW | RDMA_READ_WORK_REG in DISP_REG_RDMA_SHADOW_UPDATE),
-a 48992-byte RDMA0 FIFO (3062 16-byte entries) with zero video-mode
-output valid threshold (0x8bf60000), and a clean RDMA0 soft-reset when
-handing over from an active bootloader pipeline.
+The MT6789 match data uses the upstream shadow-register commit
+behaviour (bypass_shadow is false). Passthrough boots on
+Advan X1 showed shadow-register bypass, DSC force-commit/obuf,
+postmask external configuration, ULPS sleepout sequencing, SMI
+common init and the vendor D-PHY timing/idle polling are not needed
+for display bring-up; the minimal working set is Q01 bgclr, Q10 PHY
+PLL prepare, Q11 IOMMU register restore and Q14 panel sequencing.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
@@ -23,7 +25,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
-index 67bd9e1..09343a4 100644
+index 67bd9e1ca..9fd5e217d 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
 @@ -29,6 +29,7 @@
@@ -92,8 +94,8 @@ index 67bd9e1..09343a4 100644
 +		     SZ_512 + SZ_256 + SZ_64 + SZ_32,
 +	.formats = mt8173_formats,
 +	.num_formats = ARRAY_SIZE(mt8173_formats),
-+	.bypass_shadow = true,
-+	.zero_fifo_threshold = true,
++	.bypass_shadow = false,
++	.zero_fifo_threshold = false,
 +};
 +
  static const struct mtk_disp_rdma_data mt8173_rdma_driver_data = {
@@ -108,6 +110,3 @@ index 67bd9e1..09343a4 100644
  	{ .compatible = "mediatek,mt8173-disp-rdma",
  	  .data = &mt8173_rdma_driver_data},
  	{ .compatible = "mediatek,mt8183-disp-rdma",
--- 
-2.43.0
-

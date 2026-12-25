@@ -1,35 +1,17 @@
+From 57bf14c12432417b22ca9bb7a66cd85af7226d51 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:31 +0000
-Subject: [PATCH 14/18] drm/mediatek: Bypass MT6789 DDP shadow registers on
- cold power-on
+Subject: [PATCH 14/18] drm/mediatek: Add MT6789 DDP shadow-bypass data, disabled
 
-On MediaTek MT6789, OVL0, COLOR0, CCORR0, AAL0, and DITHER0 default to
-shadow-register mode after MT6789_POWER_DOMAIN_DISP powers off during
-s2idle system suspend (unlike runtime DPMS, where DISP remains powered
-because non-pm_runtime DDP sub-blocks stay active).
+Add bypass_shadow match-data fields and the gated BYPASS_SHADOW
+write paths for MT6789 OVL, COLOR, CCORR, AAL and DITHER, following
+the downstream register definitions.
 
-Without setting each block BYPASS_SHADOW control bit ahead of its size
-and configuration writes (matching downstream platform/mtk_drm_6789.c
-need_bypass_shadow = true), working frame dimensions remain 0x0 after
-DISP power-domain resume. The DDP pipeline stalls on the first frame,
-producing CRTC0 vblank timeouts, larb0 sleep_ctrl timeout (0x1), and
-permanent ovl0 runtime resume failure (-EINVAL) on subsequent enables.
-
-- mtk_disp_ovl: set DISP_OVL_BYPASS_SHADOW (BIT(22) in DISP_REG_OVL_EN)
-  before writing ROI size/bgclr in mtk_ovl_config().
-- mtk_disp_color: add mt6789_color_driver_data with bypass_shadow and
-  set COLOR_BYPASS_SHADOW (BIT(0) in 0x0cb0) in mtk_color_config().
-- mtk_disp_ccorr: add mt6789_ccorr_driver_data with bypass_shadow, set
-  CCORR_BYPASS_SHADOW (BIT(2) in 0x00a0), and default DISP_CCORR_CFG to
-  CCORR_RELAY_MODE until a CTM matrix is loaded (preventing zero-matrix
-  blackout after cold DISP reset).
-- mtk_disp_aal: add mt6789_aal_driver_data with bypass_shadow, set
-  AAL_BYPASS_SHADOW (BIT(0) in 0x00f0), and select AAL_RELAY_MODE in
-  mtk_aal_config().
-- mtk_disp_gamma: select GAMMA_RELAY_MODE in mtk_gamma_config() when
-  dither-in-gamma is absent (cleared by mtk_gamma_set() if a LUT loads).
-- mtk_ddp_comp: add mt6789_dither_driver_data with bypass_shadow and set
-  DITHER_BYPASS_SHADOW (BIT(0) in 0x0100) in mtk_dither_config().
+All MT6789 bypass_shadow flags are false: counted passthrough
+boots on Advan X1 showed shadow-register bypass is not needed for
+display bring-up, so the upstream shadow-register commit behaviour
+is used. The gated paths are retained only as match-data
+infrastructure and do not run for MT6789.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
@@ -39,12 +21,11 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  drivers/gpu/drm/mediatek/mtk_disp_aal.c   | 18 +++++++++++++-
  drivers/gpu/drm/mediatek/mtk_disp_ccorr.c | 30 ++++++++++++++++++++---
  drivers/gpu/drm/mediatek/mtk_disp_color.c | 15 +++++++++++-
- drivers/gpu/drm/mediatek/mtk_disp_gamma.c |  3 +++
  drivers/gpu/drm/mediatek/mtk_disp_ovl.c   |  5 ++++
- 6 files changed, 80 insertions(+), 7 deletions(-)
+ 5 files changed, 77 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index e91c472..8182983 100644
+index 76a94003f..32174afca 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 @@ -31,6 +31,8 @@
@@ -77,16 +58,16 @@ index e91c472..8182983 100644
  	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs, DISP_REG_DITHER_SIZE);
  	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &priv->cmdq_reg, priv->regs,
  		      DISP_REG_DITHER_CFG);
-@@ -963,12 +972,17 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
+@@ -958,12 +967,17 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
  	component_del(&pdev->dev, &mtk_ddp_comp_component_ops);
  }
  
 +static const struct mtk_ddp_comp_data mt6789_dither_driver_data = {
-+	.bypass_shadow = true,
++	.bypass_shadow = false,
 +};
 +
  static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
- 	.need_obuf_sw = true,
+ 	.need_obuf_sw = false,
  };
  
  static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
@@ -97,7 +78,7 @@ index e91c472..8182983 100644
  	  .data = &mt6789_dsc_driver_data },
  	{ .compatible = "mediatek,mt6789-disp-postmask" },
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_aal.c b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
-index 6790d74..e983835 100644
+index 6790d747a..c6f91f7fa 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_aal.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
 @@ -24,6 +24,8 @@
@@ -138,7 +119,7 @@ index 6790d74..e983835 100644
  }
  
 +static const struct mtk_disp_aal_data mt6789_aal_driver_data = {
-+	.bypass_shadow = true,
++	.bypass_shadow = false,
 +};
 +
  static const struct mtk_disp_aal_data mt8173_aal_driver_data = {
@@ -152,7 +133,7 @@ index 6790d74..e983835 100644
  	{ .compatible = "mediatek,mt8183-disp-aal" },
  	{ /* sentinel */ }
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-index 631c8bb..03c5cea 100644
+index 631c8bbcc..2c98853c3 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
 @@ -28,9 +28,12 @@
@@ -218,7 +199,7 @@ index 631c8bb..03c5cea 100644
  
 +static const struct mtk_disp_ccorr_data mt6789_ccorr_driver_data = {
 +	.matrix_bits = 11,
-+	.bypass_shadow = true,
++	.bypass_shadow = false,
 +};
 +
  static const struct mtk_disp_ccorr_data mt8183_ccorr_driver_data = {
@@ -234,7 +215,7 @@ index 631c8bb..03c5cea 100644
  	  .data = &mt8183_ccorr_driver_data},
  	{ .compatible = "mediatek,mt8192-disp-ccorr",
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-index 5d3ca9f..8728555 100644
+index 5d3ca9fc7..972b62020 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
 @@ -22,12 +22,15 @@
@@ -271,7 +252,7 @@ index 5d3ca9f..8728555 100644
  
 +static const struct mtk_disp_color_data mt6789_color_driver_data = {
 +	.color_offset = DISP_COLOR_START_MT8173,
-+	.bypass_shadow = true,
++	.bypass_shadow = false,
 +};
 +
  static const struct mtk_disp_color_data mt8173_color_driver_data = {
@@ -286,22 +267,8 @@ index 5d3ca9f..8728555 100644
  	{ .compatible = "mediatek,mt8167-disp-color",
  	  .data = &mt8167_color_driver_data},
  	{ .compatible = "mediatek,mt8173-disp-color",
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-index 739f263..14ea2ff 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-@@ -220,6 +220,9 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
- 	if (gamma->data && gamma->data->has_dither)
- 		mtk_dither_set_common(gamma->regs, &gamma->cmdq_reg, bpc,
- 				      DISP_GAMMA_CFG, GAMMA_DITHERING, cmdq_pkt);
-+	else
-+		mtk_ddp_write(cmdq_pkt, GAMMA_RELAY_MODE, &gamma->cmdq_reg,
-+			      gamma->regs, DISP_GAMMA_CFG);
- }
- 
- void mtk_gamma_start(struct device *dev)
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index b068a3f..ea71ff7 100644
+index 54074c2f3..1b29e22e4 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -322,6 +322,11 @@ void mtk_ovl_config(struct device *dev, unsigned int w,
@@ -316,6 +283,3 @@ index b068a3f..ea71ff7 100644
  	if (w != 0 && h != 0)
  		mtk_ddp_write_relaxed(cmdq_pkt, h << 16 | w, &ovl->cmdq_reg, ovl->regs,
  				      DISP_REG_OVL_ROI_SIZE);
--- 
-2.43.0
-

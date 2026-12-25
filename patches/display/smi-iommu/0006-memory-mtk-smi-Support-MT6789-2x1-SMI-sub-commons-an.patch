@@ -1,7 +1,8 @@
+From f692a5e1d3b9abef6b20a124ae634af957e2e2fb Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:27 +0000
-Subject: [PATCH 07/07] memory: mtk-smi: Support MT6789 2x1 SMI sub-commons and
- full larb cmd_thrt_con
+Subject: [PATCH 06/06] memory: mtk-smi: Support MT6789 2x1 SMI sub-commons and full
+ larb cmd_thrt_con
 
 On MediaTek MT6789, smi_common (14002000.smi) routes display traffic
 through two 2x1 SMI sub-commons (1401b000.smi and 1401c000.smi) inside
@@ -29,7 +30,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 68 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-index c19c608..1271f3e 100644
+index 71f70837f..e936e78a4 100644
 --- a/drivers/memory/mtk-smi.c
 +++ b/drivers/memory/mtk-smi.c
 @@ -35,6 +35,7 @@
@@ -112,8 +113,8 @@ index c19c608..1271f3e 100644
  	if (ret < 0)
  		return ret;
  
-@@ -954,6 +962,13 @@ static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_
- 	{SMI_DUMMY, 0x1},
+@@ -945,6 +953,13 @@ static struct platform_driver mtk_smi_larb_driver = {
+ 	}
  };
  
 +static const struct mtk_smi_reg_pair mtk_smi_sub_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
@@ -126,8 +127,8 @@ index c19c608..1271f3e 100644
  static const struct mtk_smi_reg_pair mtk_smi_common_mt6795_init[SMI_COMMON_INIT_REGS_NR] = {
  	{SMI_L1_ARB, 0x1b},
  	{SMI_M4U_TH, 0xce810c85},
-@@ -1007,6 +1022,12 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
- 	.init     = mtk_smi_common_mt6789_init,
+@@ -997,6 +1012,12 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
+ 		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
  };
  
 +static const struct mtk_smi_common_plat mtk_smi_sub_common_mt6789 = {
@@ -139,7 +140,7 @@ index c19c608..1271f3e 100644
  static const struct mtk_smi_common_plat mtk_smi_common_mt6797 = {
  	.type     = MTK_SMI_GEN2,
  	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(3) |
-@@ -1099,6 +1120,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
+@@ -1089,6 +1110,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
  	{.compatible = "mediatek,mt2712-smi-common", .data = &mtk_smi_common_gen2},
  	{.compatible = "mediatek,mt6779-smi-common", .data = &mtk_smi_common_mt6779},
  	{.compatible = "mediatek,mt6789-smi-common", .data = &mtk_smi_common_mt6789},
@@ -147,7 +148,7 @@ index c19c608..1271f3e 100644
  	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
  	{.compatible = "mediatek,mt6797-smi-common", .data = &mtk_smi_common_mt6797},
  	{.compatible = "mediatek,mt6893-smi-common", .data = &mtk_smi_common_mt6893},
-@@ -1124,7 +1146,7 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1114,7 +1136,7 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
  	struct mtk_smi *common;
@@ -156,7 +157,7 @@ index c19c608..1271f3e 100644
  
  	common = devm_kzalloc_obj(dev, *common);
  	if (!common)
-@@ -1133,12 +1155,15 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1123,12 +1145,15 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  	common->plat = of_device_get_match_data(dev);
  
  	if (common->plat->has_gals) {
@@ -175,7 +176,7 @@ index c19c608..1271f3e 100644
  	if (ret)
  		return ret;
  
-@@ -1162,11 +1187,32 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1152,11 +1177,32 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  			return PTR_ERR(common->base);
  	}
  
@@ -213,7 +214,7 @@ index c19c608..1271f3e 100644
  	}
  
  	pm_runtime_enable(dev);
-@@ -1177,11 +1223,13 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1167,11 +1213,13 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  static void mtk_smi_common_remove(struct platform_device *pdev)
  {
  	struct mtk_smi *common = dev_get_drvdata(&pdev->dev);
@@ -230,7 +231,7 @@ index c19c608..1271f3e 100644
  }
  
  static int __maybe_unused mtk_smi_common_resume(struct device *dev)
-@@ -1195,13 +1243,14 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
+@@ -1185,13 +1233,14 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
  	if (ret)
  		return ret;
  
@@ -247,6 +248,3 @@ index c19c608..1271f3e 100644
  	return 0;
  }
  
--- 
-2.43.0
-

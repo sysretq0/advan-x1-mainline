@@ -1,29 +1,18 @@
+From 2af97503ce4f5d11732d2da8aedcbbc6ebb2e44e Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 25 Dec 2026 10:17:33 +0000
-Subject: [PATCH 15/18] drm/mediatek: Restore MT6789 OVL, COLOR, POSTMASK, and
- DSI cold-start registers
+Subject: [PATCH 15/18] drm/mediatek: Restore MT6789 OVL, COLOR, POSTMASK, and DSI
+ cold-start registers
 
-When MT6789_POWER_DOMAIN_DISP powers off during s2idle system suspend,
-bootloader-initialized DDP registers reset to 0x0. Restore the remaining
-cold-start register configuration required by downstream MT6789
-mediatek_v2 drivers:
+Add MT6789 cold-start register definitions and gated restore paths
+for OVL force-relay mode, POSTMASK external configuration and DSI
+command FIFO waiting, following downstream MT6789 register values.
 
-- mtk_disp_ovl: in mtk_ovl_start(), set DISP_OVL_FORCE_RELAY_MODE
-  (BIT(8) in DISP_REG_OVL_SRC_CON), OVL_GCLAST_EN | OVL_OUTPUT_CLAMP
-  in DISP_REG_OVL_DATAPATH_CON, OVL_RDMA_BURST16_EN (BIT(28)) in
-  DISP_REG_OVL_RDMA_BURST_CON1 (0x1f4), and 0xffffffff in
-  DISP_REG_OVL_GDRDY_PRD (0x208). Without DISP_OVL_FORCE_RELAY_MODE,
-  OVL0 starts with all 4 layers disabled on the CPU (non-CMDQ) enable
-  path and never completes its first frame / OVL_FME_CPL_INT vblank.
-- mtk_disp_color: in mtk_color_start(), clear CM1_EN/CM2_EN and write
-  COLOR_START | COLOR_OUT_SEL (0x3) to DISP_COLOR_START in bypass mode.
-- mtk_ddp_comp (postmask): add mt6789_postmask_driver_data with
-  postmask_ext_cfg and restore DISP_POSTMASK_BLEND_CFG (A_EN),
-  ROI_BGCLR/MASK_CLR (0xff000000), and DISP_POSTMASK_CFG (RELAY_MODE |
-  DRAM_MODE | BGCLR_IN_SEL | GCLAST_EN | STALL_CG_ON = 0x147) in
-  mtk_postmask_config().
-- mtk_dsi: set DSI_CM_WAIT_FIFO_FULL_EN (BIT(27)) in DSI_CON_CTRL when
-  enabling MT6789 DSI0, matching downstream need_wait_fifo = true.
+force_relay_mode and postmask_ext_cfg are false for MT6789, and
+the DSI FIFO wait is gated by the disabled vendor D-PHY timing
+flag: counted passthrough boots on Advan X1 showed none of these
+are needed for display bring-up. The COLOR start write in
+mtk_color_start() remains unconditional.
 
 Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
@@ -36,7 +25,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  4 files changed, 73 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index 8182983..674713d 100644
+index 32174afca..a0bb65495 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 @@ -90,7 +90,15 @@
@@ -63,7 +52,7 @@ index 8182983..674713d 100644
  };
  
  struct mtk_ddp_comp_dev {
-@@ -444,6 +453,25 @@ static void mtk_postmask_config(struct device *dev, unsigned int w,
+@@ -439,6 +448,25 @@ static void mtk_postmask_config(struct device *dev, unsigned int w,
  {
  	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
  
@@ -89,12 +78,12 @@ index 8182983..674713d 100644
  	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs,
  		      DISP_REG_POSTMASK_SIZE);
  	mtk_ddp_write(cmdq_pkt, POSTMASK_RELAY_MODE, &priv->cmdq_reg,
-@@ -980,12 +1008,17 @@ static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
- 	.need_obuf_sw = true,
+@@ -975,12 +1003,17 @@ static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
+ 	.need_obuf_sw = false,
  };
  
 +static const struct mtk_ddp_comp_data mt6789_postmask_driver_data = {
-+	.postmask_ext_cfg = true,
++	.postmask_ext_cfg = false,
 +};
 +
  static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
@@ -109,7 +98,7 @@ index 8182983..674713d 100644
  };
  MODULE_DEVICE_TABLE(of, mtk_ddp_comp_driver_dt_match);
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-index 8728555..a13e49b 100644
+index 972b62020..7f36f7aee 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
 @@ -22,9 +22,13 @@
@@ -143,7 +132,7 @@ index 8728555..a13e49b 100644
  
  static int mtk_disp_color_bind(struct device *dev, struct device *master,
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index ea71ff7..2d597f4 100644
+index 1b29e22e4..77e313666 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -31,8 +31,11 @@
@@ -203,13 +192,13 @@ index ea71ff7..2d597f4 100644
 @@ -785,6 +807,7 @@ static const struct mtk_disp_ovl_data mt6789_ovl_driver_data = {
  	.fmt_rgb565_is_0 = true,
  	.smi_id_en = true,
- 	.bypass_shadow = true,
-+	.force_relay_mode = true,
+ 	.bypass_shadow = false,
++	.force_relay_mode = false,
  	.blend_modes = BIT(DRM_MODE_BLEND_PREMULTI) |
  		       BIT(DRM_MODE_BLEND_COVERAGE) |
  		       BIT(DRM_MODE_BLEND_PIXEL_NONE),
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index e5026eb..a550cc1 100644
+index c7003f48d..888c8bdf8 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
 @@ -57,6 +57,7 @@
@@ -230,6 +219,3 @@ index e5026eb..a550cc1 100644
  }
  
  static void mtk_dsi_disable(struct mtk_dsi *dsi)
--- 
-2.43.0
-
