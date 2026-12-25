@@ -16,7 +16,6 @@ on:
       - 'scripts/setup-google-clang.sh'
       - 'scripts/toolchain-env.sh'
       - '.github/workflows/build.yml'
-      - 'experiments/**'
   pull_request:
     branches: [ main, master ]
     paths:
@@ -31,7 +30,6 @@ on:
       - 'scripts/build-initramfs.sh'
       - 'scripts/setup-google-clang.sh'
       - '.github/workflows/build.yml'
-      - 'experiments/**'
   workflow_dispatch:
     inputs:
       linux_ref:
@@ -55,16 +53,6 @@ on:
         description: 'Optional space-separated extra config fragments (e.g. config/extra/devmem-debug.configfrag)'
         required: false
         default: ''
-      scp_enable:
-        description: 'Experiment: enable SCP RV55 remoteproc'
-        required: false
-        type: boolean
-        default: false
-      pmdomain_keep_active_off:
-        description: 'Experiment: pmdomain keep-active policy off'
-        required: false
-        type: boolean
-        default: false
       artifact_name:
         description: 'Artifact name override'
         required: false
@@ -86,12 +74,6 @@ on:
       extra_configfrags:
         type: string
         default: ''
-      scp_enable:
-        type: boolean
-        default: false
-      pmdomain_keep_active_off:
-        type: boolean
-        default: false
       artifact_name:
         type: string
         default: ''
@@ -255,19 +237,10 @@ jobs:
             git apply --whitespace=nowarn "$GITHUB_WORKSPACE/patches/$rel"
           done < "$GITHUB_WORKSPACE/patches/series"
 
-      - name: Apply experiment patches
-        if: ${{ inputs.pmdomain_keep_active_off }}
-        run: |
-          cd "$GITHUB_WORKSPACE/linux"
-          if [ "${{ inputs.pmdomain_keep_active_off }}" = "true" ]; then
-            echo "Applying experiments/pmdomain-keep-active-off.patch..."
-            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/experiments/pmdomain-keep-active-off.patch"
-          fi
-
       - name: Configure kernel
         timeout-minutes: 5
         env:
-          EXTRA_CONFIGFRAGS: ${{ inputs.extra_configfrags }} ${{ inputs.scp_enable && 'config/extra/scp-enable.configfrag' || '' }}
+          EXTRA_CONFIGFRAGS: ${{ inputs.extra_configfrags }}
         run: |
           cd "$GITHUB_WORKSPACE/linux"
           make ARCH=arm64 defconfig
@@ -377,15 +350,6 @@ jobs:
           cat sha256sums.txt
           cat boot-manifest.json
 
-      - name: Record experiment combination
-        run: |
-          cat > "$GITHUB_WORKSPACE/build/experiment-info.txt" <<EOF
-          scp_enable=${{ inputs.scp_enable || false }}
-          pmdomain_keep_active_off=${{ inputs.pmdomain_keep_active_off || false }}
-          series_commit=${{ github.sha }}
-          EOF
-          cat "$GITHUB_WORKSPACE/build/experiment-info.txt"
-
       - name: Compress artifacts into tar.xz
         timeout-minutes: 5
         run: |
@@ -393,7 +357,7 @@ jobs:
           XZ_OPT="-9e -T0" tar -cJf "$GITHUB_WORKSPACE/uboot-bundle.tar.xz" \
             advan-x1.itb boot.scr uEnv.txt boot-space1.img boot-manifest.json \
             space1 $([ -d space2 ] && echo space2) \
-            mt6789-advan-x1.dtb initramfs.cpio.gz sha256sums.txt experiment-info.txt
+            mt6789-advan-x1.dtb initramfs.cpio.gz sha256sums.txt
           ls -lh "$GITHUB_WORKSPACE/uboot-bundle.tar.xz"
 
       - name: Upload uboot-bundle.tar.xz artifact

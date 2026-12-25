@@ -311,10 +311,10 @@ TPS65132 -ENXIO are intermittent and independent; group
 bisect at 2-3 boots cannot discriminate. Touch phase3
 needs counted suspend/resume cycles. The minimal
 quirk set Q01+Q10+Q11+Q14 was folded into the series
-2026-12-26 after the experiment series; its
+2026-12-26 after the minimal-quirk test series; its
 intermittent-failure rate still needs counted boots.
 
-### Separate experiments (not in this series)
+### Deferred design questions (not in this series)
 
 - Minimal quirk set: folded into the series
   (Q01+Q10+Q11+Q14); disabled quirk infrastructure
