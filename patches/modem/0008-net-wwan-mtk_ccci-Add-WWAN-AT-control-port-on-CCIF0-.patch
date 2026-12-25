@@ -1,7 +1,7 @@
 From a9ff35691453cd5a574fee3d9580da45c313b890 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 20:03:11 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: Add WWAN AT control port on CCIF0 Q5
+Subject: [PATCH 08/18] net: wwan: mtk_ccci: Add WWAN AT control port on CCIF0 Q5
 
 Expose the MT6789 modem's UART2 AT command channel (CCIF0 Q5, ch=10 RX /
 ch=12 TX) as a standard Linux WWAN AT character device (/dev/wwan0at0)

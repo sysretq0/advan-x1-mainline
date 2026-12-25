@@ -1,7 +1,7 @@
 From 634e3a851a12b9714e8d6981615979e1a32c243f Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 03:16:09 +0700
-Subject: [PATCH] net: wwan: mtk_ccci: Trim bring-up debug logging
+Subject: [PATCH 17/18] net: wwan: mtk_ccci: Trim bring-up debug logging
 
 Demote verbose per-packet, per-RPC, and bring-up handshake dev_info and
 KERN_INFO hex dumps across mtk_ccci to dev_dbg and print_hex_dump_debug,

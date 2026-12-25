@@ -1,7 +1,7 @@
 From c814663f1c1761f1b6c088a35b04e14d57aa4145 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 19:00:36 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: Add MD exception decoder and unhandled
+Subject: [PATCH 05/18] net: wwan: mtk_ccci: Add MD exception decoder and unhandled
  RX logging
 
 Add pure observability diagnostics to diagnose modem exceptions during

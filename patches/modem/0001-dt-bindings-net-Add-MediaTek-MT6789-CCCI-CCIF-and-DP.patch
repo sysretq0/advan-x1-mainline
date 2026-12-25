@@ -1,7 +1,7 @@
 From 10140972f150a5d1d76b6950ab19bd344cb6d136 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 00:20:00 +0000
-Subject: [PATCH] dt-bindings: net: Add MediaTek MT6789 CCCI, CCIF, and DPMAIF
+Subject: [PATCH 01/18] dt-bindings: net: Add MediaTek MT6789 CCCI, CCIF, and DPMAIF
  bindings
 
 Add devicetree binding schemas for the MediaTek MT6789 cellular modem

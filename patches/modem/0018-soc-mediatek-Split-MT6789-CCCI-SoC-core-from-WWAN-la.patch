@@ -1,7 +1,7 @@
 From cdf5a448f75d8ed061bd2765bf7a1a129e574be6 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 21:22:28 +0700
-Subject: [PATCH] soc: mediatek: Split MT6789 CCCI SoC core from WWAN layer
+Subject: [PATCH 18/18] soc: mediatek: Split MT6789 CCCI SoC core from WWAN layer
 
 Resolve the M2b upstream subsystem boundary by splitting the MediaTek
 MT6789 CCCI modem stack cleanly along kernel subsystem lines:

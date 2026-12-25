@@ -1,7 +1,7 @@
 From 58a9bd34ee54b623dda4e172153b6b5b6bd98602 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 18:24:03 +0000
-Subject: [PATCH] net: wwan: mtk_ccci: Add /dev/ccci_fs char bridge and sysfs
+Subject: [PATCH 04/18] net: wwan: mtk_ccci: Add /dev/ccci_fs char bridge and sysfs
  boot trigger
 
 Add /dev/ccci_fs miscdevice bridging CCIF0 Q4 (ch=14 RX <-> ch=15 TX)
