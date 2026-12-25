@@ -4,8 +4,7 @@ Subject: [PATCH 00/01] mmc: mediatek: add MT6789 MMC support
 Consolidation of the old 04-peripherals MMC binding patch into
 a topic series. Content is the old hardware-tested patch,
 unchanged apart from renumbering; phase3 has no MMC topic.
-DTS companions stay in 07-dts until the arm64-dts
-consolidation.
+DTS companions are in the arm64-dts topic.
 
 Delta: none. Proof: applying patches/series onto the pinned
 baseline a79543c10b20 gives an applied tree identical to

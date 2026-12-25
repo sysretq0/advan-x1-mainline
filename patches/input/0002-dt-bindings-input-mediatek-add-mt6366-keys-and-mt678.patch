@@ -5,7 +5,7 @@ Take the phase3 input bindings: mediatek,mt6366-keys with
 mediatek,mt6358-keys fallback, and mediatek,mt6789-keypad
 with mediatek,mt6779-keypad fallback. Binding-only,
 behavior-free. The matching DTS compatible upgrades are
-in the 07-dts patches in the same consolidation commit;
+in the arm64-dts patches in the same consolidation commit;
 drivers match the fallback compatibles with the same data,
 so the DTB delta is behavior-free.
 

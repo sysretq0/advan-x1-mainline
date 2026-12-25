@@ -8,8 +8,7 @@ bridge and DRD, WWAN AT port, DPMAIF/SMEM data path,
 suspend/resume wakeup, SRAM/reset readback, DPMAIF net_if
 IDs, IMSM/IPC/UART drain fixes, devm modernisation,
 ccci_aud speech bridge, debug-log trim, and the SoC-core
-split. DTS companions stay in 07-dts until the arm64-dts
-consolidation.
+split. DTS companions are in the arm64-dts topic.
 
 PARKED. This is vendor-shaped bring-up scaffolding, not a
 mainline wwan driver: char-device bridges (/dev/ccci_fs,

@@ -10,7 +10,7 @@ unchanged and preserved. Patch 2 takes the phase3 input
 bindings (mt6366-keys, mt6789-keypad compatibles).
 Intentional deltas vs the pre-consolidation tree, all
 behavior-free: the two binding files, and DTS compatible
-upgrades in 07-dts (keys node gains mediatek,mt6366-keys
+upgrades in arm64-dts (keys node gains mediatek,mt6366-keys
 before the mt6358 fallback; keypad node gains
 mediatek,mt6789-keypad before the mt6779 fallback).
 Drivers match the fallbacks with the same data. Keypad
