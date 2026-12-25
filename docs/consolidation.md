@@ -14,17 +14,17 @@ trees.
 - One topic per commit, in dependency order: clk, pinctrl, pwrap,
   pmdomain, soc, watchdog, thermal, gpu, input, leds, adc, spi,
   nvmem, maintainers, cpufreq, display, then the old-only topics.
-- Each consolidation commit is proven, not boot-tested: applying
-  `patches/series` onto the pinned baseline must produce a tree
-  identical to the pre-consolidation applied tree for that topic
-  (zero diff), and the board DTB must stay byte-identical. Patch
-  boundaries move; content does not.
-- Where taking the other series' content would change behavior
-  (pwrap arbiter guard, display quirk set, bq25890 quirks, SCP
-  remoteproc presence, clk infracfg_ao naming, pmdomain policy,
-  DTS node set), the delta is listed in the topic cover letter as
-  boot-needed and is not taken silently. Prefer zero-diff old
-  content; defer the delta or take it as its own named step.
+- Policy changed 2026-12-25: take phase3 content where it is
+  more mainline-proper or more complete, list boot-needed
+  deltas, stop deferring. Each consolidation commit is proven
+  by applying `patches/series` onto the pinned baseline and
+  diffing against the pre-consolidation applied tree: every
+  differing file must be an intentional delta listed in the
+  topic cover letter, classified boot-needed or provably
+  behavior-free (binding-only, MAINTAINERS, fallback
+  compatible upgrades). DTB changes are listed node by node.
+  Old proven fixes must survive. Where phase3 content is not
+  more proper, keep old and say why in the cover letter.
 - `patches/series` is the single application-order file. Cover
   letters (`0000-*.patch`) are documentation, never applied.
   Scripts and CI apply patches in series order.
@@ -65,7 +65,20 @@ pmdomain keep-active policy and the generic core.c change.
   watchdog (1 + cover), thermal (5 + cover; LVTS CALSCALE,
   binding name and PMIC driver variant deferred). All
   zero-diff proven per commit, DTB byte-identical.
-- Next: easy take-new topics (gpu, input, leds, adc, spi,
-  nvmem, maintainers, cpufreq), display, old-only topics last.
+- Done under the new policy: gpu (identical content), input
+  and adc (phase3 bindings + DTS compatible upgrades,
+  behavior-free, DTB delta listed), leds (binding
+  description), spi (phase3 delta is comment wording only,
+  not more proper, old kept), nvmem (unaligned read, binding
+  form; old mt6359p compatible and child schemas kept),
+  maintainers (new content, CW2217 dropped), cpufreq
+  (cover-only record; old DTS already carries the DVFS
+  content, extraction with arm64-dts).
+- Earlier deferred deltas taken in one follow-up commit:
+  clk infracfg_ao (boot-needed, CLK_IS_CRITICAL set), pinfunc
+  and power header renames (behavior-free), pwrap arbiter
+  guard + MT6366 slave (boot-needed), thermal CALSCALE +
+  PMIC driver variant + binding rename (boot-needed).
+- Next: display, then old-only/parked topics, arm64-dts.
   DTS nodes move to their topic series throughout, proven node
   by node.
