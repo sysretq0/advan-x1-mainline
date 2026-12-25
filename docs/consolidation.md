@@ -79,6 +79,15 @@ pmdomain keep-active policy and the generic core.c change.
   and power header renames (behavior-free), pwrap arbiter
   guard + MT6366 slave (boot-needed), thermal CALSCALE +
   PMIC driver variant + binding rename (boot-needed).
-- Next: display, then old-only/parked topics, arm64-dts.
+- Done: display (43 patches + cover; phase3 shape, old
+  hardware-tested content, cold-start/ULPS/CMD_DONE/TPS65132
+  wakeup and MM_RST_SEL BIT(9) kept, all Q01-Q14 equivalents
+  retained with the minimal-set reduction documented as
+  boot-needed open work, quirk-revert scaffolding not
+  carried). Only delta is phase3 GCE binding/header/mailbox
+  data, behavior-free until the arm64-dts GCE node lands.
+  Applied tree identical to pre-consolidation except those
+  three files, DTB unchanged.
+- Next: old-only/parked topics, arm64-dts.
   DTS nodes move to their topic series throughout, proven node
   by node.
