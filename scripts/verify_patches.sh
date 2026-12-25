@@ -12,8 +12,9 @@ mkdir -p "$TMP"
 git -C "$K" archive "$BASE" | tar -x -C "$TMP"
 
 count=0
-for p in "$REPO"/patches/*/*.patch "$REPO"/patches/*.patch; do
-	[ -e "$p" ] || continue
+while read -r rel; do
+	case "$rel" in ''|'#'*) continue ;; esac
+	p="$REPO/patches/$rel"
 	git -C "$TMP" apply --check --whitespace=nowarn "$p" 2>/dev/null || {
 		echo "FAIL: patch does not apply cleanly: ${p#"$REPO"/}" >&2
 		git -C "$TMP" apply --check "$p"
@@ -21,7 +22,7 @@ for p in "$REPO"/patches/*/*.patch "$REPO"/patches/*.patch; do
 	}
 	patch -d "$TMP" -p1 --forward --quiet < "$p"
 	count=$((count + 1))
-done
+done < "$REPO/patches/series"
 echo "Applied $count patches cleanly onto $BASE"
 
 diff -u "$REPO/dts/mt6789.dtsi" "$TMP/arch/arm64/boot/dts/mediatek/mt6789.dtsi"
