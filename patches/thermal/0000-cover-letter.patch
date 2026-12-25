@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/05] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
+Subject: [PATCH 00/06] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
 
 Consolidation of the old 04-peripherals thermal patches into
 a topic series, following the advan-x1-linux phase3-quirks

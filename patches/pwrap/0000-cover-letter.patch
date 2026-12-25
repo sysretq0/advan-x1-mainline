@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/02] soc: mediatek: add MT6789 pwrap support
+Subject: [PATCH 00/03] soc: mediatek: add MT6789 pwrap support
 
 Consolidation of the old 03-soc-power pwrap patches into a topic
 series, following the advan-x1-linux phase3-quirks shape: binding,

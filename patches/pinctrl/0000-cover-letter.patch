@@ -1,5 +1,5 @@
 From: sysretq0 <sysretq0@proton.me>
-Subject: [PATCH 00/03] pinctrl: mediatek: add MT6789 pinctrl support
+Subject: [PATCH 00/04] pinctrl: mediatek: add MT6789 pinctrl support
 
 Consolidation of the old 02-pinctrl group into a topic series,
 plus the mtk-eint irq_set_irqchip_state fix moved here from
