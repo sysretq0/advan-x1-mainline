@@ -20,6 +20,7 @@ and decouple MD_KERNEL_BOOT_UP from early kernel probe:
 - Increase HS2 ACK timeout to 20s and expose fs_rx_count / fs_tx_count
   read-only sysfs telemetry attributes.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/Makefile        |   2 +-

@@ -7,6 +7,7 @@ Add CLK_TOP_AUD_1 to the MT6789 topckgen clock binding header so
 topckgen can expose the "top_aud_1" 1:1 factor clock expected by the
 shared MT8186/MT6789 audsys clock driver for aud_tdm_clk.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  include/dt-bindings/clock/mt6789-clk.h | 3 ++-

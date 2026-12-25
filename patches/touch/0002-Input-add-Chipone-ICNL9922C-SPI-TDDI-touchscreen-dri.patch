@@ -10,6 +10,7 @@ SRAM CRC verification, asynchronous SRAM firmware loading
 (chipone/icnl9922c.bin), and drm_panel_follower synchronization so
 SRAM firmware is loaded after the shared TDDI display panel reset.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/input/touchscreen/Kconfig             |  14 +

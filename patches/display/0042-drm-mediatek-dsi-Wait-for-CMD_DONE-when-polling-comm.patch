@@ -23,6 +23,7 @@ polling !DSI_BUSY, add a brief settle delay in
 mtk_dsi_switch_to_cmd_mode(), and send the stock 0xac 0x0a 0x00 exit
 command before Display Off in icnl9922c_unprepare().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/gpu/drm/mediatek/mtk_dsi.c            | 24 +++++++++++++++----

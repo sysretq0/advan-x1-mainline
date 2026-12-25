@@ -7,6 +7,7 @@ Subject: [PATCH 01/05] dt-bindings: input: touchscreen: Add Chipone ICNL9922C SP
 Add the devicetree binding for the Chipone ICNL9922C SPI TDDI
 touchscreen controller using the Chipone TCS protocol.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../touchscreen/chipone,icnl9922c-ts.yaml     | 66 +++++++++++++++++++

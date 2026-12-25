@@ -10,6 +10,7 @@ the exact MT6366 2's-complement formulas from stock mt6358-accdet. Apply
 auxadc_offset to button ADC readings and select the
 mediatek,three-key-threshold-cdd map for 3-key detection when present.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/codecs/mt6358-accdet.c | 133 ++++++++++++++++++++++++++++---

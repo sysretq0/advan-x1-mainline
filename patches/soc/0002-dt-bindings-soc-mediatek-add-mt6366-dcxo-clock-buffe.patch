@@ -5,6 +5,7 @@ Subject: [PATCH 02/03] dt-bindings: soc: mediatek: add MT6366 DCXO clock buffer
 Add devicetree binding schema for the MediaTek MT6366 PMIC DCXO clock
 buffer sub-device and reference it from mediatek,mt6397.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...ntation/devicetree/bindings/mfd/mediatek,mt6397.yaml | 7 +++++++

@@ -20,6 +20,7 @@ MT6789 CCCI modem stack cleanly along kernel subsystem lines:
 - Preserve all sysfs paths, /dev/ccci_{fs,rpc,aud}, /dev/wwan0at0, wwan0/1
   netdevs, and existing CONFIG_MTK_CCCI=y configs (selects MTK_CCCI_SOC).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/Kconfig                      |  13 +-

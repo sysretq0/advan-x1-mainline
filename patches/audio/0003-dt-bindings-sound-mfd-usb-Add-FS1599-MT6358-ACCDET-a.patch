@@ -11,6 +11,7 @@ mediatek,accdet on the MT6789-MT6366 sound card, and allow the optional
 usb-otg-vbus regulator child on BQ25890/SC89601A and OF graph port on
 MediaTek MUSB for Type-C dual-role switching.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/mfd/mediatek,mt6397.yaml         |   7 ++

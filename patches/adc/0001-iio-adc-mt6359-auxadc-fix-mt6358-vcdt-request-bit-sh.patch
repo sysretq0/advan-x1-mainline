@@ -10,6 +10,7 @@ data-ready bit, always failing with -ETIMEDOUT.
 Fix the MT6358/MT6366 VCDT request bit shift to 2, matching hardware
 AUXADC_RQST0 bit 2 for AUXADC_ADC2.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/iio/adc/mt6359-auxadc.c | 2 +-

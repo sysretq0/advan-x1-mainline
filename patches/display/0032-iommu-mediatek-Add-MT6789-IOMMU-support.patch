@@ -11,6 +11,7 @@ Enabling display IOMMU allows mediatek-disp-ovl and mediatek-disp-rdma
 to scan out DMA-BUF framebuffers allocated above 4 GiB without hitting
 32-bit swiotlb bounce-buffer exhaustion on 8 GiB devices.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/iommu/mtk_iommu.c | 30 ++++++++++++++++++++++++++++++

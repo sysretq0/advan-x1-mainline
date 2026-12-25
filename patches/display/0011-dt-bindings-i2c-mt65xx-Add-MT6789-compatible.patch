@@ -4,6 +4,7 @@ Subject: [PATCH 11/43] dt-bindings: i2c: mt65xx: Add MT6789 compatible
 
 Document the mediatek,mt6789-i2c compatible string in i2c-mt65xx.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml | 1 +

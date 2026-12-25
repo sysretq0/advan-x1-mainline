@@ -20,3 +20,18 @@ rebase-conflict resolution; no opportunistic fixes.
 Delta: none. Proof: applying patches/series onto the pinned
 baseline a79543c10b20 gives an applied tree identical to
 pre-consolidation, DTB unchanged.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. This
+topic has no phase3 rewrite content taken, so there is no
+Hermes Agent (deepseek-v4.1-flash-1214) layer in the code;
+where phase3 material was considered and not taken, that is
+documented above. The consolidation into mt6789-linux
+(re-homing into a topic series) and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

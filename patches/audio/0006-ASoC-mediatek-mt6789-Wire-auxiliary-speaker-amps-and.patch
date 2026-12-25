@@ -9,6 +9,7 @@ referenced mediatek,accdet component is registered, create the Headset
 Jack wired to mt6358-accdet, and add Speaker and microphone DAPM
 widgets to the mt6789-mt6366 machine driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/mediatek/mt8186/mt6789-mt6366.c | 80 ++++++++++++++++++++++-

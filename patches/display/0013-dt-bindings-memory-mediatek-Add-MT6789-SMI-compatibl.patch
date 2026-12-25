@@ -7,6 +7,7 @@ Document mediatek,mt6789-smi-common, mediatek,mt6789-smi-larb, and
 mediatek,mt6789-iommu-mm compatibles and add the MT6789 display LARB
 memory port header.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/iommu/mediatek,iommu.yaml        |  3 ++

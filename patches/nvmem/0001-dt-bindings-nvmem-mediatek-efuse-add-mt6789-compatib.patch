@@ -5,6 +5,7 @@ Subject: [PATCH 01/03] dt-bindings: nvmem: mediatek: efuse: add MT6789 compatibl
 Document the mediatek,mt6789-efuse compatible string in
 mediatek,efuse.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...tation/devicetree/bindings/nvmem/mediatek,efuse.yaml | 1 +

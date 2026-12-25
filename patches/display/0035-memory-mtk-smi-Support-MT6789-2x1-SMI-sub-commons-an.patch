@@ -21,6 +21,7 @@ MT6789 SMI register state on runtime resume:
 - Restore the full downstream MT6789 SMI_LARB_CMD_THRT_CON value
   (0x370256) on larb resume.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

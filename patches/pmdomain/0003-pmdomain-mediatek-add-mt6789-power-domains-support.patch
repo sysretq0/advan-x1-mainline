@@ -13,6 +13,7 @@ the bootloader pre-loads and boots the modem (MT6789_POWER_DOMAIN_MD) with
 no EL3 MD-stop SMC, so powering off MD during error cleanup would hang
 TOP_AXI_PROT_EN_MD.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 344 ++++++++++++++++++++

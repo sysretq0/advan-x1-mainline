@@ -15,6 +15,7 @@ a 48992-byte RDMA0 FIFO (3062 16-byte entries) with zero video-mode
 output valid threshold (0x8bf60000), and a clean RDMA0 soft-reset when
 handing over from an active bootloader pipeline.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---

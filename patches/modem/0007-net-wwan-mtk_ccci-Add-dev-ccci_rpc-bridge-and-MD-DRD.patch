@@ -15,6 +15,7 @@ Support mmap() of the 64 KiB SMEM_USER_MD_DRDI window (NC_OFF_MD_DRDI,
 write-combining) so userspace ccci_rpcd can copy RF DRDI calibration
 slices from the read-only md1img partition into NC SMEM during boot.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      |  12 +

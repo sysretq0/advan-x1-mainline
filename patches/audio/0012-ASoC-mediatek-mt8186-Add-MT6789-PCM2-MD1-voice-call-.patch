@@ -14,6 +14,7 @@ Together with /dev/ccci_aud speech mailbox control, this enables
 zero-CPU-DMA hardware routing between MT6366 analog earpiece/speaker/
 headset/mic and MD1 for cellular voice calls at 8/16/32/48 kHz.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/mediatek/mt8186/mt6789-mt6366.c     | 25 ++++++

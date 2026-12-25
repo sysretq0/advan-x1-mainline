@@ -16,6 +16,7 @@ against live MT6789 stock Android mtcmos-on state and mediatek_v2:
 - DSI0: set MM_RST_SEL in DSI_DEBUG_SEL alongside
   DSI_CM_WAIT_FIFO_FULL_EN in mtk_dsi_enable().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/gpu/drm/mediatek/mtk_disp_ovl.c  | 11 +++++++++++

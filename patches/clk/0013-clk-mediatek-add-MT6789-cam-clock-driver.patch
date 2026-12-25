@@ -5,6 +5,7 @@ Subject: [PATCH 13/15] clk: mediatek: add MT6789 cam clock driver
 
 Add the MediaTek MT6789 cam multimedia clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile         |  2 +-

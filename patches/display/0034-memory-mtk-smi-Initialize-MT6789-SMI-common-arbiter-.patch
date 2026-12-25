@@ -16,6 +16,7 @@ stalling OVL0/larb0 display reads after s2idle resume.
 Add mtk_smi_common_mt6789_init matching downstream MT6789 SMI common
 configuration (mtk_smi_common_mt6789_misc[0]).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/memory/mtk-smi.c | 10 ++++++++++

@@ -14,6 +14,7 @@ integrated cellular modem (Phase 5.2):
   handles CCIF0 data0/data1 and MD WDT interrupts, and performs the
   HS1/HS2 runtime feature negotiation.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/Kconfig                     |   14 +

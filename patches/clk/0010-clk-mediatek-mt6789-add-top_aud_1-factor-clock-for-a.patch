@@ -14,6 +14,7 @@ Add CLK_TOP_AUD_1 ("top_aud_1") backed by "aud_1_sel", matching the
 existing top_audio / top_aud_engen1 / top_aud_engen2 / top_audio_h
 factor clocks.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/clk/mediatek/clk-mt6789-topckgen.c | 1 +

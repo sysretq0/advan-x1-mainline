@@ -6,6 +6,7 @@ Subject: [PATCH 01/01] dt-bindings: mmc: mtk-sd: Add MT6789 compatible
 Document the MediaTek MT6789 MSDC host controller compatible string
 with mediatek,mt8183-mmc fallback.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 1 +

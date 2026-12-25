@@ -27,6 +27,7 @@ previous role cleanly, sleep 10 ms across direct PHY power-cycles and
 device mode, and manage MUSB_POWER_SOFTCONN / MUSB_DEVCTL_SESSION
 explicitly.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/usb/musb/mediatek.c | 111 ++++++++++++++++++++++++++++--------

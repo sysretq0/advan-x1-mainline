@@ -7,6 +7,7 @@ domains with MTK_SCPD_KEEP_DEFAULT_OFF (matching upstream MT8186 and
 stock MT6789 SCPSYS) so unused camera, imaging, and video-codec domains
 remain powered down at boot until requested by consumers.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pmdomain/mediatek/mt6789-pm-domains.h | 7 +++++++

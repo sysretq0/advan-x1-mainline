@@ -11,6 +11,7 @@ CONNSYS connectivity subsystem:
 - mediatek,mt6789-consys (CONNSYS top control, PMIC rails, SCPSYS domain)
 - mediatek,wifi (CONNSYS HIF-AXI Wi-Fi controller)
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../reserved-memory/mediatek,consys-emi.yaml  | 34 ++++++++++

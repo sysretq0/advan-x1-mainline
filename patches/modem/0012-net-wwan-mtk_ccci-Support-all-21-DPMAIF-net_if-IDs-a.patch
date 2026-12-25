@@ -11,6 +11,7 @@ add a sysfs attribute wwan0_if_id on the modem device so ModemManager can
 atomically rebind wwan0's DPMAIF TX/RX channel to whichever net_if (0..20)
 MOLY assigns in +EIF without creating 21 static WWAN netdevs.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h        |  2 +

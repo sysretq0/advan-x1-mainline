@@ -5,6 +5,7 @@ Subject: [PATCH 08/15] clk: mediatek: add MT6789 mfgcfg clock driver
 
 Add the MediaTek MT6789 MFGCFG clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile            |   2 +-

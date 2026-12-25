@@ -6,6 +6,7 @@ Add MediaTek MT6789 MIPI-TX D-PHY support to phy-mtk-mipi-dsi,
 including bootloader PLL/PRE_OE handover preservation and cold-start
 PLL/lane configuration.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../phy/mediatek/phy-mtk-mipi-dsi-mt8183.c    | 173 ++++++++++++++++++

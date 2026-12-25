@@ -6,6 +6,8 @@ BTIF, Wi-Fi and CONNSYS nodes, board enables and EMI/DMA
 reserved-memory, extracted unchanged (old 07-dts/0005).
 Parked topic, see the connsys cover letter.
 
+Assisted-by: Gemini:neon
+Assisted-by: CoreShift:muse-spark-1.3
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi

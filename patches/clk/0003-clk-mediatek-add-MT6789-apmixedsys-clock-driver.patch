@@ -5,6 +5,7 @@ Subject: [PATCH 03/15] clk: mediatek: add MT6789 apmixedsys clock driver
 
 Add the MediaTek MT6789 apmixedsys PLL clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Kconfig                 |  11 ++

@@ -18,6 +18,7 @@ and RCV muxes), implement mt_lo_event() with the MT6358/MT6366 lineout
 power-up/down sequence routing Audio DAC R to LOL (AUDDEC_ANA_CON7[3:2]
 = 0x1), and attach it to the "LOL Mux" DAPM widget.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  sound/soc/codecs/mt6358.c | 150 +++++++++++++++++++++++++++++++++++++-

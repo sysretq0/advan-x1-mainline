@@ -14,6 +14,7 @@ into dmesg.
 Define those channel IDs and drain them quietly at debug level
 alongside CCCI_CH_IMSM_RX (169).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      | 4 ++++

@@ -15,6 +15,7 @@ D+/D- lines, blocking USB gadget enumeration. Skip the destructive
 chip reset and explicitly clear ICO/HVDCP/MaxCharge/DPDM detection bits
 in REG02 during initialization for SC89601A.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/power/supply/bq25890_charger.c | 36 ++++++++++++++++++++++++--

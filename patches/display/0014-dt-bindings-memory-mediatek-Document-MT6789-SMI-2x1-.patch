@@ -8,6 +8,7 @@ allow mediatek,mt6789-smi-common to reference up to two upstream
 smi-sub-common nodes via mediatek,smi, and add mediatek,mt6789-smi-larb
 to the optional GALS clock list.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  .../mediatek,smi-common.yaml                  | 19 +++++++++++++++----

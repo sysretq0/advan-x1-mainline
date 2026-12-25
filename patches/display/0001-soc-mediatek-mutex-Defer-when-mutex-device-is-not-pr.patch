@@ -12,6 +12,7 @@ NULL pointer dereference at offset 0x19 (mtx->mutex[0].claimed).
 
 Return ERR_PTR(-EPROBE_DEFER) if dev_get_drvdata(dev) is NULL.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/soc/mediatek/mtk-mutex.c | 3 +++

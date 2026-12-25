@@ -8,6 +8,7 @@ system sleep PM callbacks so that when the modem is running, CCIF0
 data IRQs, MD WDT IRQ, and DPMAIF RX IRQ are marked as wakeup sources
 during suspend and balanced on resume.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h        |  2 ++

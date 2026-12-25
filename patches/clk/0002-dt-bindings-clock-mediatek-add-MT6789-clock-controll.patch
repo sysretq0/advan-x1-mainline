@@ -6,6 +6,7 @@ Subject: [PATCH 02/15] dt-bindings: clock: mediatek: add MT6789 clock
 
 Add bindings for the MT6789 clock controllers.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../bindings/clock/mediatek,mt6789-clock.yaml | 48 +++++++++++++++++

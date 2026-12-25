@@ -22,6 +22,7 @@ When is_host_active(musb) is true:
 - musb_gadget_stop() detaches the gadget driver without calling
   musb_stop().
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 ---
  drivers/usb/musb/musb_gadget.c | 21 +++++++++++++++++++++

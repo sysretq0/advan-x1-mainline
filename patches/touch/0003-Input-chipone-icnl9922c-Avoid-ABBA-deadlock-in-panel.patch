@@ -14,6 +14,7 @@ Clear ts->running and ts->irq_enabled under ts->lock, drop ts->lock
 before calling disable_irq(), then re-acquire ts->lock to release any
 active touch slots.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/input/touchscreen/chipone_icnl9922c.c | 15 ++++++++++++++-

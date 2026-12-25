@@ -20,6 +20,7 @@ ring end registers as non-volatile on MT6789 (matching upstream
 mt8188/mt8195) so regcache_sync() restores them instead of leaving
 their power-on reset values.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 24 ++++++++++++++++++++++

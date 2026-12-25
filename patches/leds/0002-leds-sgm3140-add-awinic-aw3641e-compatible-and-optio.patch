@@ -14,6 +14,7 @@ the schema where vin-supply is optional. Use devm_regulator_get_optional()
 so boards without vin-supply avoid dummy regulator warnings and add the
 awinic,aw3641e compatible string to the binding and driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/leds/flash/leds-sgm3140.c | 59 ++++++++++++++++++++--------------------

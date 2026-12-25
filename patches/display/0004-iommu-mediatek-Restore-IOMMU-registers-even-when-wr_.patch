@@ -14,6 +14,7 @@ Track whether a valid domain state has been saved during
 mtk_iommu_runtime_suspend() via an explicit reg->saved flag instead of
 testing reg->wr_len_ctrl.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/iommu/mtk_iommu.c | 13 ++++++++++---

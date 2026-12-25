@@ -5,6 +5,7 @@ Subject: [PATCH 05/15] clk: mediatek: add MT6789 infra_ao clock driver
 
 Add the MediaTek MT6789 infracfg_ao peripheral clock gate and reset clock driver.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/clk/mediatek/Makefile              |   3 +-

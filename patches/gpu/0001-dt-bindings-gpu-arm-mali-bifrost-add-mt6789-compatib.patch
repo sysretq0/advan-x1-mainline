@@ -5,6 +5,7 @@ Subject: [PATCH 01/02] dt-bindings: gpu: arm: mali-bifrost: add MT6789 compatibl
 Document the mediatek,mt6789-mali Valhall compatible string (2 power
 domains: core0, core1) in arm,mali-bifrost.yaml.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...tation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 2 ++

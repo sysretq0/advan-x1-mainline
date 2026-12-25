@@ -6,6 +6,7 @@ Subject: [PATCH 01/15] dt-bindings: clock: mediatek: add MT6789 clock and
 
 Add the MT6789 clock ID and reset ID headers.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  include/dt-bindings/clock/mt6789-clk.h    | 444 ++++++++++++++++++++++

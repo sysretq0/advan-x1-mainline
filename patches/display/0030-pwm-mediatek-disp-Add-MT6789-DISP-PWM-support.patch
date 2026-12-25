@@ -16,6 +16,7 @@ remains stuck at 0% (black screen on resume). Setting DISP_PWM_DEBUG
 (0x80) to 0x3 disables double-buffering and commits duty/period updates
 directly, matching MT8183.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/pwm/pwm-mtk-disp.c | 1 +

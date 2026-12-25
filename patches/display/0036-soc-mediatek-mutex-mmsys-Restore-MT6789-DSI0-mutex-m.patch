@@ -20,6 +20,7 @@ DPMS cycles:
    matching downstream mt6789_mtk_sodi_config() whenever OVL0 -> RDMA0
    is connected.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/soc/mediatek/mt6789-mmsys.h | 22 ++++++++++++++++++++++

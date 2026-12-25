@@ -16,6 +16,7 @@ so the component master only binds once disp-mutex is ready, and guard
 mtk_drm_bind() the same way without dropping private->mutex_node on
 -EPROBE_DEFER.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/gpu/drm/mediatek/mtk_drm_drv.c | 18 ++++++++++++++++--

@@ -9,6 +9,8 @@ in the 07-dts patches in the same consolidation commit;
 drivers match the fallback compatibles with the same data,
 so the DTB delta is behavior-free.
 
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
 Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
 ---
  ...icetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml | 4 ++++

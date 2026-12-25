@@ -20,6 +20,7 @@ unblock modem HS2 completion on MT6789 (Advan X1):
   packet.
 - Expose read-only rpc_count sysfs telemetry attribute.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/Makefile        |   2 +-

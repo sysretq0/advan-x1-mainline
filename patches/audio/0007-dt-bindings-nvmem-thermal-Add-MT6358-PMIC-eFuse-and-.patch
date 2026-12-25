@@ -7,6 +7,7 @@ Split out of the old combined nvmem/thermal bindings patch during
 consolidation; the nvmem parts moved to patches/nvmem and the
 thermal part to patches/thermal.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...evicetree/bindings/sound/mediatek,mt6358-accdet.yaml | 17 +++++++++++++++++

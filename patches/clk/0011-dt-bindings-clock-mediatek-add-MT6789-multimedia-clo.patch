@@ -11,6 +11,7 @@ clock controllers (camsys_main, camsys_rawa, camsys_rawb, imgsys1,
 ipesys, mdpsys, vdecsys, and vencsys) in mediatek,mt6789-clock.yaml,
 matching the stock MT6789 clock tree and mt6789-clk.h IDs.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  .../devicetree/bindings/clock/mediatek,mt6789-clock.yaml  | 8 ++++++++

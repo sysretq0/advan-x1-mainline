@@ -161,3 +161,44 @@ it. Everything else keeps old authorship; repository
 commits are CoreShift, GPG-signed. PR #1 on the rebase
 branch remains open and unmerged; this branch is local
 only until told to push.
+
+## AI assistance provenance
+
+Added 2026-12-25 at the user's direction, after the
+consolidation was complete; before that only four
+phase3-derived patches carried a note. The scheme, as
+stated by the user, is approximate: the exact per-patch
+split of the original work was not recorded.
+
+- Original hardware-tested code (the old series): written
+  nearly all with Gemini neon at high effort.
+- Rewrite and mainline reshaping in advan-x1-linux
+  (phase3-quirks: topic split, bindings, cover letters,
+  GCE, SCP remoteproc, MAINTAINERS): Hermes Agent
+  (deepseek-v4.1-flash-1214) at xhigh effort.
+- Consolidation into mt6789-linux, delta patches taking
+  phase3 content, node extraction, and the cover letters:
+  CoreShift (Muse Spark).
+
+Every topic cover letter carries an "AI assistance"
+section adapted to which layers apply to that topic
+(old-only/parked topics have no DeepSeek code layer;
+maintainers has no Gemini layer; scp and arm64-dts mix
+layers). Per-patch `Assisted-by:` trailers record the
+layer each patch came from; mixed patches carry both
+lines. Effort levels are recorded in cover-letter prose,
+not in the trailer. The tools did not add Signed-off-by
+tags; the human author remains responsible for the code
+and the DCO. No hardware testing was performed by the
+tools. Patch authorship is unchanged by this annotation;
+the identity flags above still apply.
+Trailers use the kernel coding-assistants form
+`Assisted-by: AGENT_NAME:MODEL_VERSION`
+(`Gemini:neon`, `Hermes-Agent:deepseek-v4.1-flash-1214`,
+`CoreShift:muse-spark-1.3`), replacing the phase3
+`AI-assisted:` form on the four patches that carried it.
+Checkpatch at the pinned baseline does not recognise the
+Assisted-by trailer and reports each one as a non-standard
+signature with an unrecognised email address; that is a
+checkpatch limitation at this baseline, not a formatting
+error in the trailers.

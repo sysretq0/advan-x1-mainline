@@ -13,6 +13,7 @@ IIO devices for accelerometer, gyroscope, magnetometer, ambient light,
 and proximity with on-demand enable, automatic idle power-down, and
 suspend/resume notification masking.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/iio/common/Kconfig                    |    1 +

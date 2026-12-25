@@ -9,6 +9,7 @@ and remove the temporary dpmaif_dump_init_regs() register dumper. Keep
 concise lifecycle messages (probe and MD READY) alongside all warning,
 error, and MD exception crash-decoder logs.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci_at.c     |   8 +-

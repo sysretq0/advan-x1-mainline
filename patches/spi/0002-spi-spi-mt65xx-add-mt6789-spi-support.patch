@@ -8,6 +8,7 @@ SPI_CONTROLLER_MUST_TX.  Like other pre-IPM MediaTek SPI controllers,
 MT6789 requires RX DMA to be active during TX DMA transfers to prevent
 RX FIFO overflow and transfer corruption on large writes.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/spi/spi-mt65xx.c | 18 +++++++++++++++++-

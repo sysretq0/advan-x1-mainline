@@ -5,6 +5,7 @@ Subject: [PATCH 01/02] dt-bindings: soc: mediatek: pwrap: add MT6789 compatible
 Document the mediatek,mt6789-pwrap compatible string in the MediaTek
 PMIC wrapper devicetree binding.
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  ...devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml | 2 ++

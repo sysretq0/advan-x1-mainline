@@ -20,6 +20,7 @@ HS2 bring-up:
   APCCIF_IRQ0_MASK/IRQ1_MASK at reset, and remove the cnt <= 32 gate on
   unhandled CCIF channels (ratelimited, first 64 B hex+ASCII).
 
+Assisted-by: Gemini:neon
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
  drivers/net/wwan/mtk_ccci/mtk_ccci.h      |  87 ++++++++++
