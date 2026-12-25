@@ -1,0 +1,46 @@
+From 18ff8e5e99ae03e9aa9bfdedfc5c9956ba104535 Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sun, 20 Dec 2026 14:30:00 +0000
+Subject: [PATCH 08/09] power: supply: bq25890: add SC89601A skip-reset quirk
+
+Add a default-off per-chip quirk that applies the existing skip-reset
+behavior without requiring the linux,skip-reset property.  On boards
+where the SC89601A shares the USB D+/D- lines with the SoC USB2 PHY
+without a hardware disconnect switch, issuing REG_RST resets REG02 to
+its power-on defaults (AUTO_DPDM_EN=1, HVDCP_EN=1, MAXC_EN=1,
+ICO_EN=1) and initiates BC1.2/HVDCP detection on the live D+/D- lines,
+blocking USB gadget enumeration.  This is the hardware-proven reason
+the old series skipped the reset; it is retained, keyed off chip data.
+
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 376ca3519..389e362ab 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -54,6 +54,7 @@ struct bq25890_chip_data {
+ 	bool otg_chg_cfg_sequence;
+ 	bool hide_temp_when_ts_absent;
+ 	bool track_power_supply;
++	bool skip_reset;
+ };
+ 
+ static const struct bq25890_chip_data bq25890_chips[] = {
+@@ -1627,7 +1628,9 @@ static int bq25890_fw_probe(struct bq25890_device *bq)
+ 		bq->iinlim_percentage = 100;
+ 	}
+ 
+-	bq->skip_reset = device_property_read_bool(bq->dev, "linux,skip-reset");
++	bq->skip_reset =
++		device_property_read_bool(bq->dev, "linux,skip-reset") ||
++		bq->chip_data->skip_reset;
+ 	bq->read_back_init_data = device_property_read_bool(bq->dev,
+ 						"linux,read-back-settings");
+ 	if (bq->read_back_init_data)
+-- 
+2.47.3
+

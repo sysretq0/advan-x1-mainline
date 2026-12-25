@@ -1,0 +1,67 @@
+From 553133c9f5919c4a71bbeeaa8dbd6c7b7a8b1af7 Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sun, 20 Dec 2026 14:00:00 +0000
+Subject: [PATCH 02/09] power: supply: bq25890: add per-chip quirk data
+
+Introduce a per-chip data table selected after chip detection so chip
+specific behavior can be keyed off matched chip data instead of
+scattered chip-version checks.  Keep the existing TI chips on the
+current behavior; only the manufacturer string moves to the table.
+
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 6af181190..6a69afe3f 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -45,6 +45,17 @@ static const char *const bq25890_chip_name[] = {
+ 	"BQ25896",
+ };
+ 
++struct bq25890_chip_data {
++	const char *manufacturer;
++};
++
++static const struct bq25890_chip_data bq25890_chips[] = {
++	[BQ25890] = { .manufacturer = BQ25890_MANUFACTURER },
++	[BQ25892] = { .manufacturer = BQ25890_MANUFACTURER },
++	[BQ25895] = { .manufacturer = BQ25890_MANUFACTURER },
++	[BQ25896] = { .manufacturer = BQ25890_MANUFACTURER },
++};
++
+ enum bq25890_fields {
+ 	F_EN_HIZ, F_EN_ILIM, F_IINLIM,				     /* Reg00 */
+ 	F_BHOT, F_BCOLD, F_VINDPM_OFS,				     /* Reg01 */
+@@ -128,6 +139,7 @@ struct bq25890_device {
+ 	u32 pump_express_vbus_max;
+ 	u32 iinlim_percentage;
+ 	enum bq25890_chip_version chip_version;
++	const struct bq25890_chip_data *chip_data;
+ 	struct bq25890_init_data init_data;
+ 	struct bq25890_state state;
+ 
+@@ -525,7 +537,7 @@ static int bq25890_power_supply_get_property(struct power_supply *psy,
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+-		val->strval = BQ25890_MANUFACTURER;
++		val->strval = bq->chip_data->manufacturer;
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_MODEL_NAME:
+@@ -1323,6 +1335,8 @@ static int bq25890_get_chip_version(struct bq25890_device *bq)
+ 		return -ENODEV;
+ 	}
+ 
++	bq->chip_data = &bq25890_chips[bq->chip_version];
++
+ 	return 0;
+ }
+ 
+-- 
+2.47.3
+
