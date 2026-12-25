@@ -59,11 +59,11 @@ else
 fi
 cd "$WORK"
 
-for p in "$REPO"/patches/*/*.patch "$REPO"/patches/*.patch; do
-    [ -e "$p" ] || continue
-    echo "  apply ${p#"$REPO"/}"
-    git apply --whitespace=nowarn "$p"
-done
+while read -r rel; do
+    case "$rel" in ''|'#'*) continue ;; esac
+    echo "  apply patches/$rel"
+    git apply --whitespace=nowarn "$REPO/patches/$rel"
+done < "$REPO/patches/series"
 
 echo "== config: defconfig + frags =="
 make defconfig O="$OUT" LLVM=1 >/dev/null
