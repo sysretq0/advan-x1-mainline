@@ -1,0 +1,15 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/02] gpu: mediatek: add MT6789 Mali-G57 support
+
+Consolidation of the old 05-gpu patches into a topic series,
+following the advan-x1-linux phase3-quirks shape (binding,
+panfrost driver). Content is the old hardware-tested series
+unchanged. The DTS companion stays in the 07-dts group until
+the arm64-dts consolidation, as with previous topics.
+
+Proof: applying patches/series onto the pinned baseline produces zero
+differing touched files vs the pre-consolidation applied tree,
+board DTB byte-identical. No boot test needed for this reshape.
+
+Patch authorship is kept as-is pending the author-identity
+decision.

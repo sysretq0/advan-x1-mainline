@@ -38,6 +38,8 @@ thermal/0002-thermal-drivers-mediatek-lvts-add-per-soc-zero-msr-g.patch
 thermal/0003-thermal-drivers-mediatek-lvts-add-mt6789-support.patch
 thermal/0004-dt-bindings-thermal-mediatek-add-mt6366-pmic-thermal.patch
 thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
+gpu/0001-dt-bindings-gpu-arm-mali-bifrost-add-mt6789-compatib.patch
+gpu/0002-drm-panfrost-add-mt6789-mali-g57-mc2-compatible.patch
 03-soc-power/0006-dt-bindings-arm-mediatek-mmsys-Add-MT6789-compatible.patch
 03-soc-power/0007-soc-mediatek-mmsys-Add-MT6789-MMSYS-support.patch
 03-soc-power/0008-dt-bindings-soc-mediatek-mutex-Add-MT6789-compatible.patch
@@ -117,8 +119,6 @@ thermal/0005-thermal-drivers-mediatek-add-mt6366-pmic-thermal-sen.patch
 04-peripherals/0074-dt-bindings-media-Add-MediaTek-MT6789-stateless-vdec.patch
 04-peripherals/0075-media-mediatek-Add-MT6789-stateless-H264-video-decod.patch
 04-peripherals/0076-soc-mediatek-Split-MT6789-CCCI-SoC-core-from-WWAN-la.patch
-05-gpu/0001-dt-bindings-gpu-mali-bifrost-Add-MT6789-compatible.patch
-05-gpu/0002-drm-panfrost-Add-MT6789-Mali-G57-MC2-compatible.patch
 06-display/0001-dt-bindings-phy-mediatek-dsi-phy-Add-MT6789-compatib.patch
 06-display/0002-phy-mediatek-mipi-dsi-Add-MT6789-MIPI-TX-PHY-support.patch
 06-display/0003-dt-bindings-display-mediatek-Add-MT6789-compatibles.patch
