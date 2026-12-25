@@ -1,45 +1,39 @@
-Subject: [EXPERIMENT] MT6789 display: minimal quirks, keep Q09-Q11 only
+Subject: [EXPERIMENT] MT6789 display: Q10+Q11+shadow-bypass datapath only
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
-series at 58da903063a85e5257b0420753b708b3caf2d809 (patches/series,
-186 patches, on pinned upstream a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
+series (patches/series, 186 patches, on pinned upstream
+a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-Keep the Q09-Q11 equivalents, ditch Q01-Q08 and Q12-Q14 as folded into
-v2 display, following the phase3 rework/phase3-quirks
-tests/quirk-reverts definitions (apply_quirks.py --apply Q09,Q10,Q11
-semantics). Flag-gated quirks are disabled by flipping the mt6789
-match-data flag to false, leaving the dead code path in place as the
-phase3 reverts did; unconditional quirks are removed, restoring
-upstream-base behavior where one exists.
+End state: Q10 + Q11 + the shadow-bypass datapath mechanism only.
+Passthrough display works on full v2, so bootloader/handover state is
+not a variable; the lit-but-blank minimal+scp boot points at the
+datapath shadow/relay handling this patch now keeps, with Q09 removed.
+Flag-gated quirks are disabled by flipping the mt6789 match-data flag
+to false, leaving the dead code path in place; unconditional quirks
+are removed, restoring upstream-base behavior where one exists.
 
 Kept:
-  Q09  mt6789_dphy_timing + poll_for_idle stay true: vendor D-PHY
-       timing/CONT_DET=3, DSI_CM_WAIT_FIFO_FULL_EN, MM_RST_SEL,
-       DIS_EOT suppression, DSI_WMEM_CONTI, BYPASS_SHADOW|READ_WORKING,
-       switch/host-send idle+CMD_DONE polling (drm/0012,0015,0016,0017).
   Q10  phy-mtk-mipi-dsi-mt6789 PLL prepare early return when
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
   Q11  mtk_iommu reg->saved restore (smi-iommu/0001), untouched.
+  Shadow-bypass datapath (the shadow parts of Q03/Q04/Q05/Q06):
+       dither/COLOR/CCORR/AAL bypass_shadow stays true, OVL
+       bypass_shadow + force_relay_mode stay true (relay/GCLAST/
+       clamp/burst16/GDRDY/GMC/FIFO golden and probe splash halt
+       stay gated on), RDMA bypass_shadow (incl. soft reset) +
+       zero_fifo_threshold + mt6789_cold_start GMC/SRAM writes stay,
+       gamma relay-default else-branch stays. These files are
+       untouched by this patch.
 
 Ditched:
   Q01  crtc head bgclr_in_off (drm/0012).
   Q02  DSC need_obuf_sw off, DSC_FORCE_COMMIT in mtk_dsc_start removed
        (unconditional in v2).
-  Q03  dither bypass_shadow off, postmask_ext_cfg off (drm/0014,0015);
-       upstream DITHER_RELAY_MODE/POSTMASK_RELAY_MODE writes remain.
-  Q04  OVL bypass_shadow + force_relay_mode off: relay/GCLAST/clamp/
-       burst16/GDRDY/GMC/FIFO golden and probe splash halt all gated
-       by these two flags in v2 (drm/0006,0014,0015,0016).
-  Q05  RDMA bypass_shadow (incl. soft reset) + zero_fifo_threshold
-       off, mt6789_cold_start GMC/SRAM writes removed; the 10-bit
-       pixel setup phase3 kept is kept, flag renamed pixel_10bit.
-  Q06  COLOR/CCORR/AAL bypass_shadow off (drm/0014,0015); gamma
-       relay-default else-branch removed (v2 has no relay_default
-       flag and mt6789 reuses mt8195 data, so this also drops the
-       relay write for other no-dither SoCs in this tree).
-       Gamma 1024-LUT data is kept, as in phase3.
+  Q03  postmask_ext_cfg off (drm/0014,0015); dither bypass_shadow
+       kept, see above. Upstream DITHER_RELAY_MODE/
+       POSTMASK_RELAY_MODE writes remain.
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
        the poweron bootloader MODE-stop branch, clk_hs and INTEN/
        INTSTA clear from drm/0012; upstream reset+set_cmd_mode kept.
@@ -49,6 +43,12 @@ Ditched:
        release, otherwise cold-start lanes stay SW-isolated with no
        sleepout sequence left to release them. set_mode submode
        infrastructure is left in place, dead, as in phase3.
+  Q09  mt6789_dphy_timing + poll_for_idle flipped false: vendor
+       D-PHY timing/CONT_DET=3, DSI_CM_WAIT_FIFO_FULL_EN,
+       MM_RST_SEL, DIS_EOT suppression, DSI_WMEM_CONTI,
+       BYPASS_SHADOW|READ_WORKING DSI shadow value (upstream
+       FORCE_COMMIT|BYPASS_SHADOW returns) and switch/host-send
+       idle+CMD_DONE polling all off (drm/0012,0015,0016,0017).
   Q12  SMI common mt6789 init table and .init removed (smi-iommu/
        0006); v2 mt6789 larb already has no larb_direct_to_common
        mask, so that half of Q12 was already absent.
@@ -61,12 +61,13 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   TPS65132 regulator sync/poll, DSI runtime-PM (drm/0013 items 1-2),
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
-  wiring, probe-defer fixes. This patch therefore tests Q09-Q11 plus
-  those v2 extras, not Q09-Q11 in isolation from everything else.
+  wiring, probe-defer fixes. This patch therefore tests
+  Q10+Q11+shadow-bypass plus those v2 extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
-(all 186 series patches applied onto the pinned baseline in scratch).
-No build or boot test was run for this experiment patch.
+(all 186 series patches applied onto the pinned baseline in scratch),
+and applied end-state flag check. No build or boot test was run for
+this experiment patch.
 ---
 diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
 index d263cf992..12810cf61 100644
@@ -103,8 +104,7 @@ index 674713db6..a0bb65495 100644
  }
  
  static const struct mtk_ddp_comp_data mt6789_dither_driver_data = {
--	.bypass_shadow = true,
-+	.bypass_shadow = false,
+ 	.bypass_shadow = true,
  };
  
  static const struct mtk_ddp_comp_data mt6789_dsc_driver_data = {
@@ -118,122 +118,6 @@ index 674713db6..a0bb65495 100644
  };
  
  static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_aal.c b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
-index e983835cf..c6f91f7fa 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_aal.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
-@@ -218,7 +218,7 @@ static void mtk_disp_aal_remove(struct platform_device *pdev)
- }
- 
- static const struct mtk_disp_aal_data mt6789_aal_driver_data = {
--	.bypass_shadow = true,
-+	.bypass_shadow = false,
- };
- 
- static const struct mtk_disp_aal_data mt8173_aal_driver_data = {
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-index 03c5cea0c..2c98853c3 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-@@ -188,7 +188,7 @@ static void mtk_disp_ccorr_remove(struct platform_device *pdev)
- 
- static const struct mtk_disp_ccorr_data mt6789_ccorr_driver_data = {
- 	.matrix_bits = 11,
--	.bypass_shadow = true,
-+	.bypass_shadow = false,
- };
- 
- static const struct mtk_disp_ccorr_data mt8183_ccorr_driver_data = {
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-index a13e49b39..7f36f7aee 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-@@ -161,7 +161,7 @@ static const struct mtk_disp_color_data mt8167_color_driver_data = {
- 
- static const struct mtk_disp_color_data mt6789_color_driver_data = {
- 	.color_offset = DISP_COLOR_START_MT8173,
--	.bypass_shadow = true,
-+	.bypass_shadow = false,
- };
- 
- static const struct mtk_disp_color_data mt8173_color_driver_data = {
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-index 14ea2ffc7..739f263dd 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-@@ -220,9 +220,6 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
- 	if (gamma->data && gamma->data->has_dither)
- 		mtk_dither_set_common(gamma->regs, &gamma->cmdq_reg, bpc,
- 				      DISP_GAMMA_CFG, GAMMA_DITHERING, cmdq_pkt);
--	else
--		mtk_ddp_write(cmdq_pkt, GAMMA_RELAY_MODE, &gamma->cmdq_reg,
--			      gamma->regs, DISP_GAMMA_CFG);
- }
- 
- void mtk_gamma_start(struct device *dev)
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index cfd8f265d..c60eac5ad 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -817,8 +817,8 @@ static const struct mtk_disp_ovl_data mt6789_ovl_driver_data = {
- 	.layer_nr = 4,
- 	.fmt_rgb565_is_0 = true,
- 	.smi_id_en = true,
--	.bypass_shadow = true,
--	.force_relay_mode = true,
-+	.bypass_shadow = false,
-+	.force_relay_mode = false,
- 	.blend_modes = BIT(DRM_MODE_BLEND_PREMULTI) |
- 		       BIT(DRM_MODE_BLEND_COVERAGE) |
- 		       BIT(DRM_MODE_BLEND_PIXEL_NONE),
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
-index 8f292276c..6cd12f2fd 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_rdma.c
-@@ -82,7 +82,7 @@ struct mtk_disp_rdma_data {
- 	size_t num_formats;
- 	bool bypass_shadow;
- 	bool zero_fifo_threshold;
--	bool mt6789_cold_start;
-+	bool pixel_10bit;
- };
- 
- /*
-@@ -237,20 +237,11 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
- 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
- 	mtk_ddp_write(cmdq_pkt, reg, &rdma->cmdq_reg, rdma->regs, DISP_REG_RDMA_FIFO_CON);
- 
--	if (rdma->data->mt6789_cold_start) {
-+	if (rdma->data->pixel_10bit)
- 		mtk_ddp_write_mask(cmdq_pkt, RDMA_RG_PIXEL_10_BIT,
- 				   &rdma->cmdq_reg, rdma->regs,
- 				   DISP_REG_RDMA_GLOBAL_CON,
- 				   RDMA_RG_PIXEL_10_BIT);
--		mtk_ddp_write(cmdq_pkt, 0x8797074c, &rdma->cmdq_reg, rdma->regs,
--			      DISP_RDMA_MEM_GMC_SETTING_0);
--		mtk_ddp_write(cmdq_pkt, 0x074c06b7, &rdma->cmdq_reg, rdma->regs,
--			      DISP_RDMA_MEM_GMC_SETTING_1);
--		mtk_ddp_write(cmdq_pkt, 0x00000100, &rdma->cmdq_reg, rdma->regs,
--			      DISP_RDMA_MEM_GMC_SETTING_2);
--		mtk_ddp_write(cmdq_pkt, 0x04200140, &rdma->cmdq_reg, rdma->regs,
--			      DISP_RDMA_SRAM_CASCADE);
--	}
- }
- 
- static unsigned int rdma_fmt_convert(struct mtk_disp_rdma *rdma,
-@@ -427,9 +418,9 @@ static const struct mtk_disp_rdma_data mt6789_rdma_driver_data = {
- 		     SZ_512 + SZ_256 + SZ_64 + SZ_32,
- 	.formats = mt8173_formats,
- 	.num_formats = ARRAY_SIZE(mt8173_formats),
--	.bypass_shadow = true,
--	.zero_fifo_threshold = true,
--	.mt6789_cold_start = true,
-+	.bypass_shadow = false,
-+	.zero_fifo_threshold = false,
-+	.pixel_10bit = true,
- };
- 
- static const struct mtk_disp_rdma_data mt8173_rdma_driver_data = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
 index 677821aa4..cbbb7c63e 100644
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
@@ -335,9 +219,11 @@ index 677821aa4..cbbb7c63e 100644
  	.has_size_ctl = true,
  	.cmdq_long_packet_ctl = true,
 -	.need_sleepout_ulps = true,
+-	.mt6789_dphy_timing = true,
+-	.poll_for_idle = true,
 +	.need_sleepout_ulps = false,
- 	.mt6789_dphy_timing = true,
- 	.poll_for_idle = true,
++	.mt6789_dphy_timing = false,
++	.poll_for_idle = false,
  };
 diff --git a/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c b/drivers/gpu/drm/panel/panel-chipone-icnl9922c.c
 index 01f314dd3..fcc6338ea 100644
