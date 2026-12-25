@@ -1,0 +1,52 @@
+name: Experiment builds
+
+# Lives on main so the dispatch UI is visible from the default branch.
+# The experiment patches/config and the build workflow that consumes
+# them live on mt6789-linux-v2 (PR #3, not merged), so this workflow
+# only forwards the chosen combination to that branch's build.yml.
+# See experiments/README.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minimal_quirk:
+        description: 'Minimal display quirks (keep Q09-Q11 only)'
+        type: boolean
+        default: false
+      scp_enable:
+        description: 'Enable SCP RV55 remoteproc (firmware must be in rootfs/initramfs)'
+        type: boolean
+        default: false
+      pmdomain_keep_active_off:
+        description: 'Pmdomain keep-active policy off'
+        type: boolean
+        default: false
+      linux_ref:
+        description: 'Upstream Linux Git Ref'
+        type: string
+        default: 'master'
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch experiment build on mt6789-linux-v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARTIFACT="advan-x1-exp-minimal${{ inputs.minimal_quirk && '1' || '0' }}-scp${{ inputs.scp_enable && '1' || '0' }}-pmdomain${{ inputs.pmdomain_keep_active_off && '1' || '0' }}"
+          echo "Dispatching build.yml on mt6789-linux-v2, artifact $ARTIFACT"
+          gh workflow run build.yml \
+            --repo "${{ github.repository }}" \
+            --ref mt6789-linux-v2 \
+            -f linux_ref="${{ inputs.linux_ref }}" \
+            -f minimal_quirk="${{ inputs.minimal_quirk }}" \
+            -f scp_enable="${{ inputs.scp_enable }}" \
+            -f pmdomain_keep_active_off="${{ inputs.pmdomain_keep_active_off }}" \
+            -f artifact_name="$ARTIFACT"
+          echo "Dispatched. The build run appears under Actions as" \
+               "'Build Mainline Kernel & U-Boot FIT Bundle' on mt6789-linux-v2."
