@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       minimal_quirk:
-        description: 'Minimal display quirks (Q10+Q11+Q14+shadow bypass incl Q06, batch-removed Q01/Q02/Q03/Q08/Q12 passengers, Q09/Q13 removed)'
+        description: 'Minimal display quirks (Q02+Q08+Q10+Q11+Q14+shadow bypass incl Q06, Q01/Q03/Q12/Q09/Q13 removed; batch removal failed static/vblank, Q02+Q08 added back)'
         type: boolean
         default: false
       scp_enable:
