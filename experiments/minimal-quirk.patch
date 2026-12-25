@@ -1,13 +1,13 @@
-Subject: [EXPERIMENT] MT6789 display: Q02+Q08+Q10+Q11+Q14+shadow-bypass (add back Q02/Q08)
+Subject: [EXPERIMENT] MT6789 display: Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass (add back Q03/Q12)
 
 Experiment patch, not for upstream and not a proposed series change.
 Applies on top of the fully applied advan-x1-mainline mt6789-linux-v2
 series (patches/series, 186 patches, on pinned upstream
 a79543c10b2022bbe6bc557a4c2f945f3b959e9e).
 
-End state: Q02 + Q08 + Q10 + Q11 + Q14 + the shadow-bypass
-datapath mechanism (shadow bypass includes Q06 gamma/COLOR/CCORR/
-AAL). Q01/Q03/Q12/Q09/Q13 removed.
+End state: Q02 + Q03 + Q08 + Q10 + Q11 + Q12 + Q14 + the
+shadow-bypass datapath mechanism (shadow bypass includes Q06
+gamma/COLOR/CCORR/AAL). Only Q01/Q09/Q13 removed.
 
 First success was the Q14 cumulative set
 Q01+Q02+Q03+Q06+Q08+Q10+Q11+Q12+Q14+shadow-bypass, Q09/Q13
@@ -17,24 +17,31 @@ a8cf4016a55d48cabf04bd9c36123970 showed static TV noise then
 froze; journal shows DSI bound, fb0 created, 38 vblank timeouts
 from the first fbcon commit, no TPS/panel/DSI/IOMMU error. So at
 least one batch-removed piece is needed for frame completion.
-This step adds back the two most plausible, Q02 DSC and Q08 ULPS,
-keeping Q01/Q03/Q12 removed. If it succeeds counted boots, next
-is removing Q02 or Q08 singly; if it fails, add back Q01/Q03/Q12
-bisect. Passthrough display works on full v2, so
-bootloader/handover state is not a variable.
+Adding back Q02 DSC and Q08 ULPS (v2 2207361) also failed.
+This step adds back Q03 postmask and Q12 SMI as well, leaving
+only Q01 bgclr removed from the successful cumulative set. If
+it succeeds counted boots, Q01 is a passenger and next is
+removing Q03 or Q12 singly; if it fails, either Q01 matters or
+the Q14 success was intermittent. Passthrough display works on
+full v2, so bootloader/handover state is not a variable.
 Flag-gated quirks are disabled by flipping the mt6789 match-data flag
 to false, leaving the dead code path in place; unconditional quirks
 are removed, restoring upstream-base behavior where one exists.
 
 Kept:
   Q02  DSC need_obuf_sw stays true and DSC_FORCE_COMMIT write in
-       mtk_dsc_start stays (unconditional in v2). Added back:
-       static-noise symptom fits a wrong DSC stream/commit.
+       mtk_dsc_start stays (unconditional in v2).
+  Q03  postmask_ext_cfg stays true (mtk_ddp_comp.c untouched by
+       this patch); dither bypass_shadow kept, see below.
+       Added back: postmask relay sits in the datapath between
+       OVL and DSI, wrong relay mode can stall frame completion.
   Q08  need_sleepout_ulps stays true, lane_ready clk_hs stays, PHY
        power_on_signal keeps clock-lane-only config with lanes
        SW-isolated until ULPS sleepout releases them (phy file
-       untouched by this patch). Added back: lane state is the
-       other plausible frame-completion blocker.
+       untouched by this patch).
+  Q12  SMI common mt6789 init table and .init stay (mtk-smi.c
+       untouched by this patch). Added back: SMI common init
+       is on the display DMA path.
   Q10  phy-mtk-mipi-dsi-mt6789 PLL prepare early return when
        RG_DSI_PLL_EN is already set; v2 sleeps (usleep_range) in
        prepare instead of phase3 busy-wait in enable, untouched.
@@ -52,14 +59,8 @@ Kept:
        gamma relay-default else-branch stays. These files are
        untouched by this patch.
 
-Ditched (still batch-removed, not added back in this step):
+Ditched (only batch-removed piece not added back):
   Q01  crtc head bgclr_in_off (drm/0012).
-  Q03  postmask_ext_cfg off (drm/0014,0015); dither bypass_shadow
-       kept, see above. Upstream DITHER_RELAY_MODE/
-       POSTMASK_RELAY_MODE writes remain.
-  Q12  SMI common mt6789 init table and .init removed (smi-iommu/
-       0006); v2 mt6789 larb already has no larb_direct_to_common
-       mask, so that half of Q12 was already absent.
 
 Ditched (already removed before first success, stay removed):
   Q07  mtk_dsi_stop_bootloader_vdo() and its bind call removed, plus
@@ -79,8 +80,8 @@ Not Q-mapped, kept as-is (possible confounds, decide separately):
   mutex/mmsys restore (soc/0006), SMI 2x1 sub-common init and larb
   cmd_thrt_con (smi-iommu/0007), PWM commit/debug data, GCE/CMDQ
   wiring, probe-defer fixes. This patch therefore tests
-  Q02+Q08+Q10+Q11+Q14+shadow-bypass plus those v2 extras, not in
-  isolation.
+  Q02+Q03+Q08+Q10+Q11+Q12+Q14+shadow-bypass plus those v2
+  extras, not in isolation.
 
 Verified: git apply --check against a clean applied v2 tree
 (all 186 series patches applied onto the pinned baseline in scratch),
@@ -101,18 +102,6 @@ diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_
  			mtk_ddp_comp_bgclr_in_on(comp);
  
  		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
-diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
---- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-@@ -1009,7 +1009,7 @@
- };
- 
- static const struct mtk_ddp_comp_data mt6789_postmask_driver_data = {
--	.postmask_ext_cfg = true,
-+	.postmask_ext_cfg = false,
- };
- 
- static const struct of_device_id mtk_ddp_comp_driver_dt_match[] = {
 diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
 --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
@@ -247,30 +236,3 @@ diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
  	}
  
  	ret = mtk_i2c_parse_dt(pdev->dev.of_node, i2c);
-diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
---- a/drivers/memory/mtk-smi.c
-+++ b/drivers/memory/mtk-smi.c
-@@ -953,15 +953,6 @@
- 	}
- };
- 
--static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
--	{SMI_L1LEN, 0xb},
--	{SMI_M4U_TH, 0xe100e10},
--	{SMI_FIFO_TH1, 0x90a090a},
--	{SMI_FIFO_TH2, 0x506090a},
--	{SMI_DCM, 0x4f1},
--	{SMI_DUMMY, 0x1},
--};
--
- static const struct mtk_smi_reg_pair mtk_smi_sub_common_mt6789_init[SMI_COMMON_INIT_REGS_NR] = {
- 	{SMI_L1LEN, 0xa},
- 	{SMI_PREULTRA_MASK1, 0x2105},
-@@ -1019,7 +1010,6 @@
- 	.has_gals = true,
- 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(4) |
- 		    F_MMU1_LARB(5) | F_MMU1_LARB(7),
--	.init     = mtk_smi_common_mt6789_init,
- };
- 
- static const struct mtk_smi_common_plat mtk_smi_sub_common_mt6789 = {
