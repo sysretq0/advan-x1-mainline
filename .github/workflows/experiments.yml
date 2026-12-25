@@ -9,10 +9,6 @@ name: Experiment builds
 on:
   workflow_dispatch:
     inputs:
-      minimal_quirk:
-        description: 'Minimal display quirks (Q01+Q10+Q11+Q14 kept, Q14 needed; shadow-bypass/Q06 and Q02/Q03/Q08/Q09/Q12/Q13 removed)'
-        type: boolean
-        default: false
       scp_enable:
         description: 'Enable SCP RV55 remoteproc (firmware must be in rootfs/initramfs)'
         type: boolean
@@ -38,13 +34,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ARTIFACT="advan-x1-exp-minimal${{ inputs.minimal_quirk && '1' || '0' }}-scp${{ inputs.scp_enable && '1' || '0' }}-pmdomain${{ inputs.pmdomain_keep_active_off && '1' || '0' }}"
+          ARTIFACT="advan-x1-exp-scp${{ inputs.scp_enable && '1' || '0' }}-pmdomain${{ inputs.pmdomain_keep_active_off && '1' || '0' }}"
           echo "Dispatching build.yml on mt6789-linux-v2, artifact $ARTIFACT"
           gh workflow run build.yml \
             --repo "${{ github.repository }}" \
             --ref mt6789-linux-v2 \
             -f linux_ref="${{ inputs.linux_ref }}" \
-            -f minimal_quirk="${{ inputs.minimal_quirk }}" \
             -f scp_enable="${{ inputs.scp_enable }}" \
             -f pmdomain_keep_active_off="${{ inputs.pmdomain_keep_active_off }}" \
             -f artifact_name="$ARTIFACT"
