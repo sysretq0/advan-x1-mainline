@@ -1,0 +1,35 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/02] iio: adc: mediatek: MT6789/MT6366 auxadc
+
+Consolidation of the old adc patch plus phase3 content
+taken under the 2026-12-25 policy.
+
+Patch 1 is the old mt6359-auxadc VCDT bit-shift fix,
+unchanged and preserved. Patch 2 takes the phase3 adc
+bindings (mt6366-auxadc, mt6789-auxadc compatibles).
+Intentional deltas vs the pre-consolidation tree, all
+behavior-free: the two binding files, and DTS compatible
+upgrades in 07-dts (SoC auxadc gains mediatek,mt6789-auxadc
+before the mt6765 fallback; PMIC auxadc gains
+mediatek,mt6366-auxadc before the mt6358 fallback).
+Drivers match the fallbacks with the same data. DTB
+changes only in those two compatible properties; no boot
+test needed, listed for the record.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

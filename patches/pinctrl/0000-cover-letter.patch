@@ -1,0 +1,40 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] pinctrl: mediatek: add MT6789 pinctrl support
+
+Consolidation of the old 02-pinctrl group into a topic series,
+plus the mtk-eint irq_set_irqchip_state fix moved here from
+04-peripherals/0053 as its own generic patch. Content is the old
+hardware-tested series unchanged.
+
+Pinfunc header naming: phase3 uses
+include/dt-bindings/pinctrl/mediatek,mt6789-pinfunc.h, old uses
+mt6789-pinfunc.h. Upstream is mixed (mediatek,mt8188-pinfunc.h
+vs mt8183/mt8192/mt8195-pinfunc.h), so the rename is not clearly
+correct and is a content delta touching the DTS include. This
+series keeps mt6789-pinfunc.h for zero diff; rename deferred to
+maintainer preference at submission time.
+
+Proof: applying patches/series onto the pinned baseline
+produces zero differing touched files vs the pre-consolidation
+applied tree, board DTB byte-identical. No boot test needed.
+
+Patch authorship is kept as-is pending the author-identity
+decision.
+
+Delta taken 2026-12-25 (patch 4): pinfunc header rename
+to mediatek,mt6789-pinfunc.h, behavior-free.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

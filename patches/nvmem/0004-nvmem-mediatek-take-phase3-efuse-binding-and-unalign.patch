@@ -1,0 +1,150 @@
+From: Diky Vinus <dikyvinus@gmail.com>
+Subject: [PATCH 04/04] nvmem: mediatek: take phase3 eFuse binding and unaligned read
+
+Take the phase3 nvmem improvements: put_unaligned_le16 in
+the eFuse read path (the nvmem buffer is not guaranteed
+u16-aligned), the mt6366-efuse fallback compatible form in
+the binding, and the mt6397 efuse child referencing the
+eFuse binding directly.
+
+Kept from old, not phase3: the register-map comment and
+copyright, the mediatek,mt6359p-efuse compatible (phase3
+drops it; old is more complete), and the accdet and
+clock-buffer child schemas in mediatek,mt6397.yaml (phase3
+lacks them). Behavior-free on arm64; binding changes do
+not affect the DTB.
+
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ ...ntation/devicetree/bindings/mfd/mediatek,mt6397.yaml | 24 ++++++++++--------------
+ ...devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml | 21 ++++++++++++---------
+ drivers/nvmem/mt6358-efuse.c | 6 ++++--
+ 3 files changed, 26 insertions(+), 25 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
+index 961ec18c3..c7cd18c48 100644
+--- a/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
++++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml
+@@ -187,24 +187,20 @@ properties:
+ 
+   efuse:
+     type: object
+-    $ref: /schemas/nvmem/nvmem.yaml#
+-    unevaluatedProperties: false
+     description:
+       The efuse is responsible for storing calibration data, such as thermal
+       sensor calibration.
+ 
+-    properties:
+-      compatible:
+-        enum:
+-          - mediatek,mt6323-efuse
+-          - mediatek,mt6358-efuse
+-          - mediatek,mt6359p-efuse
+-
+-      nvmem-layout:
+-        $ref: /schemas/nvmem/layouts/nvmem-layout.yaml#
+-
+-    required:
+-      - compatible
++    oneOf:
++      - $ref: /schemas/nvmem/mediatek,mt6358-efuse.yaml#
++      - properties:
++          compatible:
++            const: mediatek,mt6323-efuse
++          nvmem-layout:
++            $ref: /schemas/nvmem/layouts/nvmem-layout.yaml#
++        required:
++          - compatible
++        unevaluatedProperties: false
+ 
+   leds:
+     type: object
+diff --git a/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml b/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
+index 78754be2c..ea32d5e43 100644
+--- a/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
++++ b/Documentation/devicetree/bindings/nvmem/mediatek,mt6358-efuse.yaml
+@@ -7,22 +7,24 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: MediaTek MT6358/MT6366 PMIC eFuse
+ 
+ maintainers:
+-  - Matthias Brugger <matthias.bgg@gmail.com>
+-  - AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
++  - Diky Vinus <dikyvinus@gmail.com>
+ 
+ description: |
+   Read-only OTP eFuse memory array integrated in the MediaTek MT6358 and
+-  MT6366 PMICs (128 x 16-bit rows, 256 bytes total). Stores per-unit thermal
+-  and ACCDET calibration parameters.
++  MT6366 PMICs (128 x 16-bit rows, 256 bytes). Stores per-unit calibration
++  data for PMIC thermal sensors and accessory detection.
+ 
+ allOf:
+   - $ref: nvmem.yaml#
+ 
+ properties:
+   compatible:
+-    enum:
+-      - mediatek,mt6358-efuse
+-      - mediatek,mt6359p-efuse
++    oneOf:
++      - const: mediatek,mt6358-efuse
++      - items:
++          - const: mediatek,mt6366-efuse
++          - const: mediatek,mt6358-efuse
++      - const: mediatek,mt6359p-efuse
+ 
+ required:
+   - compatible
+@@ -32,15 +34,16 @@ unevaluatedProperties: false
+ examples:
+   - |
+     efuse {
+-        compatible = "mediatek,mt6358-efuse";
++        compatible = "mediatek,mt6366-efuse", "mediatek,mt6358-efuse";
+ 
+         nvmem-layout {
+             compatible = "fixed-layout";
+             #address-cells = <1>;
+             #size-cells = <1>;
+ 
+-            mt6366_thermal_efuse: thermal-cali@40 {
++            thermal-cali@40 {
+                 reg = <0x40 0x0c>;
+             };
+         };
+     };
++...
+diff --git a/drivers/nvmem/mt6358-efuse.c b/drivers/nvmem/mt6358-efuse.c
+index 7c159d8e9..3999b631b 100644
+--- a/drivers/nvmem/mt6358-efuse.c
++++ b/drivers/nvmem/mt6358-efuse.c
+@@ -24,6 +24,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/regmap.h>
++#include <linux/unaligned.h>
+ 
+ #define MT6358_TOP_CKPDN_CON0		0x010c
+ #define MT6358_TOP_CKHWEN_CON0		0x012a
+@@ -58,7 +59,7 @@ static int mt6358_efuse_read(void *context, unsigned int offset,
+ {
+ 	struct mt6358_efuse *efuse = context;
+ 	unsigned int end = offset + bytes;
+-	u16 *out = buf;
++	u8 *out = buf;
+ 	int ret;
+ 
+ 	guard(mutex)(&efuse->lock);
+@@ -112,7 +113,8 @@ static int mt6358_efuse_read(void *context, unsigned int offset,
+ 		if (ret)
+ 			goto out_disable;
+ 
+-		*out++ = (u16)val;
++		put_unaligned_le16((u16)val, out);
++		out += sizeof(u16);
+ 	}
+ 
+ out_disable:

@@ -1,0 +1,36 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] usb: mediatek: add MT6789 USB and UFS PHY support
+
+Consolidation of the old 04-peripherals USB/UFS PHY patches
+into a topic series: bindings, TPHY wakeup/OTG support,
+then the musb OTG power and gadget host-session fixes.
+DTS companions stay in 07-dts until the arm64-dts
+consolidation.
+
+Phase3 carries a UFS binding only. The old binding already
+describes mediatek,mt6789-ufshci with the mt8183 fallback,
+seven clocks and the HCI/UNIPRO/crypto/M-PHY resets matching
+the proven DTS; the phase3 variant mainly adds a stricter
+phys:false rule for MT6789. That is binding-only and could
+be taken, but it is not needed for correctness of the
+current DTS and would churn a proven binding, so old is
+kept and the stricter form is noted here.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. This
+topic has no phase3 rewrite content taken, so there is no
+Hermes Agent (deepseek-v4.1-flash-1214) layer in the code;
+where phase3 material was considered and not taken, that is
+documented above. The consolidation into mt6789-linux
+(re-homing into a topic series) and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

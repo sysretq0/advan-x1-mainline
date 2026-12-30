@@ -1,0 +1,360 @@
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sat, 19 Dec 2026 05:47:08 +0000
+Subject: [PATCH 02/04] remoteproc: mediatek: add MT6789 SCP RV55 support
+
+Add a remoteproc driver for the MT6789 SCP RV55. It requests both raw
+firmware images through the remoteproc framework, loads the reserved SCP
+DRAM window, writes the SRAM boot copy and region information words, and
+controls the SRAM power and core reset registers directly.
+
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/remoteproc/Kconfig        |   9 +
+ drivers/remoteproc/Makefile       |   1 +
+ drivers/remoteproc/mtk_scp_rv55.c | 301 ++++++++++++++++++++++++++++++
+ 3 files changed, 311 insertions(+)
+ create mode 100644 drivers/remoteproc/mtk_scp_rv55.c
+
+diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+index 70dec8c3f..4aeea5e00 100644
+--- a/drivers/remoteproc/Kconfig
++++ b/drivers/remoteproc/Kconfig
+@@ -75,6 +75,15 @@ config MTK_SCP
+ 
+ 	  It's safe to say N here.
+ 
++config MTK_SCP_RV55
++	tristate "MediaTek MT6789 SCP RV55 remoteproc support"
++	depends on (ARCH_MEDIATEK && OF) || COMPILE_TEST
++	depends on HAVE_ARM_SMCCC
++	help
++	  Say y here to control the MediaTek MT6789 RV55 System Control
++	  Processor, including loading its firmware from /lib/firmware.
++	  If unsure, say N.
++
+ config OMAP_REMOTEPROC
+ 	tristate "OMAP remoteproc support"
+ 	depends on ARCH_OMAP4 || SOC_OMAP5 || SOC_DRA7XX
+diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
+index 689686de0..8df2f0a18 100644
+--- a/drivers/remoteproc/Makefile
++++ b/drivers/remoteproc/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
+ obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
+ obj-$(CONFIG_INGENIC_VPU_RPROC)		+= ingenic_rproc.o
+ obj-$(CONFIG_MTK_SCP)			+= mtk_scp.o mtk_scp_ipi.o
++obj-$(CONFIG_MTK_SCP_RV55)		+= mtk_scp_rv55.o
+ obj-$(CONFIG_OMAP_REMOTEPROC)		+= omap_remoteproc.o
+ obj-$(CONFIG_WKUP_M3_RPROC)		+= wkup_m3_rproc.o
+ obj-$(CONFIG_DA8XX_REMOTEPROC)		+= da8xx_remoteproc.o
+diff --git a/drivers/remoteproc/mtk_scp_rv55.c b/drivers/remoteproc/mtk_scp_rv55.c
+new file mode 100644
+index 000000000..60bffde20
+--- /dev/null
++++ b/drivers/remoteproc/mtk_scp_rv55.c
+@@ -0,0 +1,301 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6789 SCP RV55 remoteproc driver.
++ *
++ * Copyright (c) 2026 Diky Vinus
++ *
++ * The SCP is a RISC-V RV55 core coupled to a 768 KiB SRAM window and a
++ * 6 MiB reserved DRAM window.  Firmware is shipped as two raw images:
++ * the main RV55 image and its DRAM companion.  The main image's first
++ * 8 KiB are copied to SRAM and the region information words are written
++ * before reset is released.
++ */
++
++#include <linux/arm-smccc.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/firmware.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_reserved_mem.h>
++#include <linux/platform_device.h>
++#include <linux/remoteproc.h>
++#include <linux/slab.h>
++
++#define SCP_SRAM_COPY_SIZE	0x2000
++#define SCP_DRAM_IMAGE_OFF	0x200000
++#define SCP_MAX_IMAGE_SIZE	0x200000
++#define SCP_CLK_SRAM_PD_OFFS	0x80
++#define SCP_CLK_L1_SRAM_PD	0x2c
++#define SCP_CORE_RST_SET	0x04
++#define SCP_CORE_RST_CLR	0x00
++#define SCP_DRAM_RESV_ADDR	0x44
++#define SCP_DRAM_RESV_SIZE	0x48
++#define SCP_SYS_MAGIC		0x11111011
++
++#define MTK_SIP_SCP_DVFS_CONTROL \
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64, \
++			   ARM_SMCCC_OWNER_SIP, 0x232)
++#define SCP_DVFS_RESOURCE_REQ	1
++#define SCP_REQ_26M		1
++#define SCP_REQ_RELEASE		0
++#define MTK_SIP_TINYSYS_SCP_CONTROL \
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64, \
++			   ARM_SMCCC_OWNER_SIP, 0x528)
++#define SCP_KERNEL_OP_RESET_RELEASE	3
++
++struct mtk_scp_rv55 {
++	struct device *dev;
++	void __iomem *sram;
++	void __iomem *clk;
++	void __iomem *core0;
++	void __iomem *core1;
++	void __iomem *sys;
++	void __iomem *dram;
++	phys_addr_t dram_phys;
++	size_t dram_size;
++	size_t sram_size;
++	const char *dram_fw_name;
++	size_t image_size;
++	size_t dram_image_size;
++};
++
++static void mtk_scp_rv55_sram_power_on(struct mtk_scp_rv55 *scp)
++{
++	static const u32 offsets[] = { 0xc0, 0xc4, 0xc8, 0xcc,
++				       SCP_CLK_SRAM_PD_OFFS, SCP_CLK_L1_SRAM_PD };
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(offsets); i++) {
++		u32 value = 0x7fffffff;
++
++		for (;;) {
++			writel(value, scp->clk + offsets[i]);
++			if (!value)
++				break;
++			value >>= 1;
++		}
++	}
++}
++
++static int mtk_scp_rv55_load(struct rproc *rproc, const struct firmware *fw)
++{
++	struct mtk_scp_rv55 *scp = rproc->priv;
++	const struct firmware *dram_fw;
++	int ret;
++
++	if (fw->size > SCP_MAX_IMAGE_SIZE) {
++		dev_err(scp->dev, "main image too large: %zu\n", fw->size);
++		return -EFBIG;
++	}
++
++	ret = request_firmware(&dram_fw, scp->dram_fw_name, scp->dev);
++	if (ret)
++		return dev_err_probe(scp->dev, ret, "failed to request %s\n",
++				     scp->dram_fw_name);
++	if (dram_fw->size > SCP_MAX_IMAGE_SIZE) {
++		dev_err(scp->dev, "DRAM image too large: %zu\n", dram_fw->size);
++		release_firmware(dram_fw);
++		return -EFBIG;
++	}
++
++	writel(1, scp->core0 + SCP_CORE_RST_SET);
++	writel(1, scp->core1 + SCP_CORE_RST_SET);
++	dsb(sy);
++
++	memset_io(scp->dram, 0, scp->dram_size);
++	memcpy_toio(scp->dram, fw->data, fw->size);
++	memcpy_toio(scp->dram + SCP_DRAM_IMAGE_OFF, dram_fw->data, dram_fw->size);
++	memcpy_toio(scp->dram + SCP_DRAM_IMAGE_OFF + ALIGN(dram_fw->size, 1024),
++		    dram_fw->data, dram_fw->size);
++	/* Ensure both images are in DRAM before reset is released. */
++	wmb();
++
++	scp->image_size = fw->size;
++	scp->dram_image_size = dram_fw->size;
++	release_firmware(dram_fw);
++	return 0;
++}
++
++static int mtk_scp_rv55_start(struct rproc *rproc)
++{
++	struct mtk_scp_rv55 *scp = rproc->priv;
++	struct arm_smccc_res res;
++	u32 dram_end, off;
++
++	if (!scp->image_size || !scp->dram_image_size)
++		return -EINVAL;
++
++	writel(1, scp->core0 + SCP_CORE_RST_SET);
++	writel(1, scp->core1 + SCP_CORE_RST_SET);
++	dsb(sy);
++	/* Keep the 26 MHz SCP clock resource alive while the core runs. */
++	arm_smccc_smc(MTK_SIP_SCP_DVFS_CONTROL, SCP_DVFS_RESOURCE_REQ,
++		      SCP_REQ_26M, 0, 0, 0, 0, 0, &res);
++	mtk_scp_rv55_sram_power_on(scp);
++
++	memset_io(scp->sram, 0, scp->sram_size);
++
++	for (off = 0; off < SCP_SRAM_COPY_SIZE; off += 4) {
++		u32 word = 0;
++
++		if (off + 4 <= scp->image_size)
++			memcpy_fromio(&word, scp->dram + off, 4);
++		writel(word, scp->sram + off);
++	}
++
++	dram_end = scp->dram_phys + SCP_DRAM_IMAGE_OFF +
++		   ALIGN(scp->dram_image_size, 1024);
++
++	writel(scp->dram_phys, scp->sram + 4);
++	writel(SCP_SRAM_COPY_SIZE, scp->sram + 8);
++	writel(scp->dram_phys + SCP_SRAM_COPY_SIZE, scp->sram + 12);
++	writel(min_t(u32, scp->image_size, scp->sram_size), scp->sram + 16);
++	writel(scp->dram_phys + SCP_DRAM_IMAGE_OFF, scp->sram + 20);
++	writel(scp->dram_image_size, scp->sram + 24);
++	writel(dram_end, scp->sram + 28);
++	writel(0, scp->sram + 44);
++
++	writel(SCP_SYS_MAGIC, scp->sys);
++	writel(1, scp->sys + 4);
++	writel(0, scp->sys + 8);
++
++	writel(scp->dram_phys, scp->core0 + SCP_DRAM_RESV_ADDR);
++	writel(scp->dram_size, scp->core0 + SCP_DRAM_RESV_SIZE);
++	/* Ensure the region setup is visible before releasing the core. */
++	wmb();
++	writel(1, scp->core0 + SCP_CORE_RST_CLR);
++	dsb(sy);
++	arm_smccc_smc(MTK_SIP_TINYSYS_SCP_CONTROL, SCP_KERNEL_OP_RESET_RELEASE,
++		      0, 0, 0, 0, 0, 0, &res);
++
++	return 0;
++}
++
++static int mtk_scp_rv55_stop(struct rproc *rproc)
++{
++	struct mtk_scp_rv55 *scp = rproc->priv;
++	struct arm_smccc_res res;
++
++	writel(1, scp->core0 + SCP_CORE_RST_SET);
++	writel(1, scp->core1 + SCP_CORE_RST_SET);
++	dsb(sy);
++	arm_smccc_smc(MTK_SIP_SCP_DVFS_CONTROL, SCP_DVFS_RESOURCE_REQ,
++		      SCP_REQ_RELEASE, 0, 0, 0, 0, 0, &res);
++	return 0;
++}
++
++static void *mtk_scp_rv55_da_to_va(struct rproc *rproc, u64 da, size_t len,
++				   bool *is_iomem)
++{
++	struct mtk_scp_rv55 *scp = rproc->priv;
++
++	if (da >= scp->dram_phys && da + len <= scp->dram_phys + scp->dram_size) {
++		if (is_iomem)
++			*is_iomem = true;
++		return (void __force *)(scp->dram + (da - scp->dram_phys));
++	}
++	return NULL;
++}
++
++static const struct rproc_ops mtk_scp_rv55_ops = {
++	.start = mtk_scp_rv55_start,
++	.stop = mtk_scp_rv55_stop,
++	.load = mtk_scp_rv55_load,
++	.da_to_va = mtk_scp_rv55_da_to_va,
++};
++
++static int mtk_scp_rv55_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *rmem_np;
++	struct reserved_mem *rmem;
++	struct mtk_scp_rv55 *scp;
++	struct clk *clk;
++	const char *fw_name;
++	struct rproc *rproc;
++	struct resource *res;
++	int ret;
++
++	scp = devm_kzalloc(dev, sizeof(*scp), GFP_KERNEL);
++	if (!scp)
++		return -ENOMEM;
++	scp->dev = dev;
++
++	scp->sram = devm_platform_ioremap_resource_byname(pdev, "sram");
++	if (IS_ERR(scp->sram))
++		return PTR_ERR(scp->sram);
++	scp->clk = devm_platform_ioremap_resource_byname(pdev, "clk");
++	if (IS_ERR(scp->clk))
++		return PTR_ERR(scp->clk);
++	scp->core0 = devm_platform_ioremap_resource_byname(pdev, "core0");
++	if (IS_ERR(scp->core0))
++		return PTR_ERR(scp->core0);
++	scp->core1 = devm_platform_ioremap_resource_byname(pdev, "core1");
++	if (IS_ERR(scp->core1))
++		return PTR_ERR(scp->core1);
++	scp->sys = devm_platform_ioremap_resource_byname(pdev, "sys");
++	if (IS_ERR(scp->sys))
++		return PTR_ERR(scp->sys);
++
++	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
++	if (!res)
++		return dev_err_probe(dev, -EINVAL, "missing sram resource\n");
++	scp->sram_size = resource_size(res);
++
++	rmem_np = of_parse_phandle(dev->of_node, "memory-region", 0);
++	if (!rmem_np)
++		return dev_err_probe(dev, -ENODEV, "missing memory-region\n");
++	rmem = of_reserved_mem_lookup(rmem_np);
++	of_node_put(rmem_np);
++	if (!rmem || rmem->size < SCP_DRAM_IMAGE_OFF + 2 * SCP_MAX_IMAGE_SIZE)
++		return dev_err_probe(dev, -EINVAL, "invalid SCP DRAM region\n");
++
++	scp->dram_phys = rmem->base;
++	scp->dram_size = rmem->size;
++	scp->dram = devm_ioremap_wc(dev, scp->dram_phys, scp->dram_size);
++	if (!scp->dram)
++		return -ENOMEM;
++
++	ret = of_property_read_string_index(dev->of_node, "firmware-name", 0,
++					    &fw_name);
++	if (ret)
++		return dev_err_probe(dev, ret, "missing main firmware-name\n");
++	ret = of_property_read_string_index(dev->of_node, "firmware-name", 1,
++					    &scp->dram_fw_name);
++	if (ret)
++		return dev_err_probe(dev, ret, "missing DRAM firmware-name\n");
++
++	clk = devm_clk_get_enabled(dev, "scp");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "failed to get scp clock\n");
++
++	rproc = devm_rproc_alloc(dev, "mt6789-scp", &mtk_scp_rv55_ops,
++				 fw_name, 0);
++	if (!rproc)
++		return -ENOMEM;
++	rproc->priv = scp;
++	platform_set_drvdata(pdev, rproc);
++
++	return devm_rproc_add(dev, rproc);
++}
++
++static const struct of_device_id mtk_scp_rv55_of_match[] = {
++	{ .compatible = "mediatek,mt6789-scp" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mtk_scp_rv55_of_match);
++
++static struct platform_driver mtk_scp_rv55_driver = {
++	.probe = mtk_scp_rv55_probe,
++	.driver = {
++		.name = "mtk-scp-rv55",
++		.of_match_table = mtk_scp_rv55_of_match,
++	},
++};
++module_platform_driver(mtk_scp_rv55_driver);
++
++MODULE_AUTHOR("Diky Vinus <dikyvinus@gmail.com>");
++MODULE_DESCRIPTION("MediaTek MT6789 SCP RV55 remoteproc driver");
++MODULE_LICENSE("GPL");
+-- 
+2.47.3
+

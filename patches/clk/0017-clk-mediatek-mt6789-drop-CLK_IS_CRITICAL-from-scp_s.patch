@@ -1,0 +1,39 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 17/17] clk: mediatek: mt6789: drop CLK_IS_CRITICAL from scp_sel
+
+Take the phase3 topckgen form for scp_sel: plain
+MUX_GATE_CLR_SET_UPD with no flags, so neither CLK_IS_CRITICAL
+nor CLK_SET_RATE_PARENT. The SCP does not need the clock marked
+critical.
+
+Boot-needed delta: with CPUM already dropped by the phase3
+infracfg_ao content, the CLK_IS_CRITICAL set is now exactly
+one clock, the 66M AP bus clock, matching phase3. Unused-clock
+gating behavior for scp_sel changes and needs a boot test.
+Listed, not hidden.
+
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/clk/mediatek/clk-mt6789-topckgen.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/drivers/clk/mediatek/clk-mt6789-topckgen.c b/drivers/clk/mediatek/clk-mt6789-topckgen.c
+index 45929eed6..f92610e48 100644
+--- a/drivers/clk/mediatek/clk-mt6789-topckgen.c
++++ b/drivers/clk/mediatek/clk-mt6789-topckgen.c
+@@ -516,12 +516,8 @@ static const struct mtk_mux top_muxes[] = {
+ 		axi_parents, 0x0010, 0x0014, 0x0018, 0, 3, 0x0004, 0),
+ 	MUX_CLR_SET_UPD(CLK_TOP_SPM_SEL, "spm_sel",
+ 		spm_parents, 0x0010, 0x0014, 0x0018, 8, 2, 0x0004, 1),
+-	/*
+-	 * scp_sel supplies the SCP co-processor and must not be gated by Linux.
+-	 */
+-	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_SCP_SEL, "scp_sel",
+-		scp_parents, 0x0010, 0x0014, 0x0018, 16, 3, 23, 0x0004, 2,
+-		CLK_IS_CRITICAL | CLK_SET_RATE_PARENT),
++	MUX_GATE_CLR_SET_UPD(CLK_TOP_SCP_SEL, "scp_sel",
++		scp_parents, 0x0010, 0x0014, 0x0018, 16, 3, 23, 0x0004, 2),
+ 	MUX_CLR_SET_UPD(CLK_TOP_BUS_AXIMEM_SEL, "bus_aximem_sel",
+ 		bus_aximem_parents, 0x0010, 0x0014, 0x0018, 24, 3, 0x0004, 3),
+ 	/* CLK_CFG_1 */
