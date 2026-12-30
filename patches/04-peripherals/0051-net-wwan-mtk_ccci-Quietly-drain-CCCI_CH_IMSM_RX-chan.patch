@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 16df6c4a1313ced5806ddf1837be04ccc03e316a Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Thu, 26 Nov 2026 22:50:00 +0700
 Subject: [PATCH] net: wwan: mtk_ccci: Quietly drain CCCI_CH_IMSM_RX channel
@@ -17,10 +17,10 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  2 files changed, 5 insertions(+)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index a1b2c3d4e..f5e6d7c8b 100644
+index b6ed482..aa57072 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-@@ -112,6 +112,7 @@
+@@ -111,6 +111,7 @@
  #define CCCI_CH_RPC_TX			33
  #define CCCI_CH_STATUS_RX		67
  #define CCCI_CH_STATUS_TX		68
@@ -29,7 +29,7 @@ index a1b2c3d4e..f5e6d7c8b 100644
  /* Control channel message IDs */
  #define CCCI_MD_INIT_START_BOOT		0x0
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index 34c9d42d6..777777777 100644
+index e586b06..8ad116b 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 @@ -885,6 +885,10 @@ static void mtk_ccci_drain_queue(struct mtk_ccci_dev *ccci, u32 q)
@@ -44,4 +44,5 @@ index 34c9d42d6..777777777 100644
  			if (__ratelimit(&ccci->unhandled_rs)) {
  				dev_warn(ccci->dev,
 -- 
-2.55.0
+2.43.0
+

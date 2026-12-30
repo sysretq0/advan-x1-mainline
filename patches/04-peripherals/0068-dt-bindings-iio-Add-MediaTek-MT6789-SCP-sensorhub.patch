@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 59c8446869c64069964e896127e9e606d5592de0 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
 Subject: [PATCH] dt-bindings: iio: Add MediaTek MT6789 SCP RV55 sensorhub
@@ -8,13 +8,13 @@ Add devicetree schema for the MediaTek MT6789 System Control Processor
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../iio/mediatek,mt6789-scp-sensorhub.yaml    | 87 +++++++++++++++++++
- 1 file changed, 87 insertions(+)
+ .../iio/mediatek,mt6789-scp-sensorhub.yaml    | 89 +++++++++++++++++++
+ 1 file changed, 89 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/iio/mediatek,mt6789-scp-sensorhub.yaml
 
 diff --git a/Documentation/devicetree/bindings/iio/mediatek,mt6789-scp-sensorhub.yaml b/Documentation/devicetree/bindings/iio/mediatek,mt6789-scp-sensorhub.yaml
 new file mode 100644
-index 0000000..c1e9a42
+index 0000000..1b75d32
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/iio/mediatek,mt6789-scp-sensorhub.yaml
 @@ -0,0 +1,89 @@
@@ -107,11 +107,6 @@ index 0000000..c1e9a42
 +        interrupts = <GIC_SPI 469 IRQ_TYPE_LEVEL_HIGH>,
 +                     <GIC_SPI 470 IRQ_TYPE_LEVEL_HIGH>,
 +                     <GIC_SPI 471 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "mbox1", "mbox2", "mbox3";
-+        clocks = <&topckgen CLK_TOP_SCP_SEL>;
-+        clock-names = "scp";
-+        memory-region = <&scp_share_mem>;
-+        mediatek,infracfg = <&infracfg_ao>;
-+    };
 -- 
-2.47.2
+2.43.0
+

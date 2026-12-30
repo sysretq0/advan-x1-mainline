@@ -1,4 +1,4 @@
-From 48f20a6c390f655f61b89b85f1fa20e8609078c4 Mon Sep 17 00:00:00 2001
+From 4127a111e823aef699ddc8a4b926aa6eb361d5c3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 18:00:00 +0000
 Subject: [PATCH] dt-bindings: ufs/usb/phy: mediatek: Add MT6789 compatibles
@@ -143,5 +143,5 @@ index a39d38d..8ac573f 100644
        - const: mediatek,mtk-musb
  
 -- 
-2.55.0
+2.43.0
 

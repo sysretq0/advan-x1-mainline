@@ -1,4 +1,4 @@
-From b0513a3f3a526236a667afde7af9ec67786d7457 Mon Sep 17 00:00:00 2001
+From 984eed04baacea7cb7b91730ee06223c31509a51 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 14:15:47 +0000
 Subject: [PATCH] dt-bindings: input: touchscreen: Add Chipone ICNL9922C SPI
@@ -86,5 +86,5 @@ index 0000000..da2baea
 +        };
 +    };
 -- 
-2.55.0
+2.43.0
 

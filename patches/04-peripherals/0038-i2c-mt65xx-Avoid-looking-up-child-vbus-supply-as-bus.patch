@@ -1,4 +1,4 @@
-From f052c02e56641d46b35b7510b0afb5a23460ca9f Mon Sep 17 00:00:00 2001
+From e306353245cd1f69a256e673060a7b90140839ce Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Wed, 25 Nov 2026 06:20:47 +0000
 Subject: [PATCH] i2c: mt65xx: Avoid looking up child vbus-supply as bus
@@ -26,10 +26,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt65xx.c
-index ba2d3bb2e..1dfe3ce7d 100644
+index fc95436..a3aa1c3 100644
 --- a/drivers/i2c/busses/i2c-mt65xx.c
 +++ b/drivers/i2c/busses/i2c-mt65xx.c
-@@ -1416,12 +1416,16 @@ static int mtk_i2c_probe(struct platform_device *pdev)
+@@ -1430,12 +1430,16 @@ static int mtk_i2c_probe(struct platform_device *pdev)
  	i2c->adap.quirks = i2c->dev_comp->quirks;
  	i2c->adap.timeout = 2 * HZ;
  	i2c->adap.retries = 1;
@@ -53,5 +53,5 @@ index ba2d3bb2e..1dfe3ce7d 100644
  
  	ret = mtk_i2c_parse_dt(pdev->dev.of_node, i2c);
 -- 
-2.55.0
+2.43.0
 

@@ -1,4 +1,4 @@
-From cfc3e2bc5a51e958b74533590a27ef08fde2483f Mon Sep 17 00:00:00 2001
+From 79a859b826f55137f8fec3fcbf046dda0657893c Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:24:44 +0700
 Subject: [PATCH] dt-bindings: clock: mt6789: Add CLK_TOP_AUD_1 clock ID
@@ -27,5 +27,5 @@ index e36ad77..2a1f545 100644
  /* INFRACFG_AO */
  
 -- 
-2.55.0
+2.43.0
 

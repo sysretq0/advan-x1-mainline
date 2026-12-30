@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d49c1cde71da6692b676aa05ab3aeb84a5492872 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 00:15:00 +0700
 Subject: [PATCH] arm64: dts: mediatek: mt6789: Add SCP RV55 sensorhub
@@ -14,9 +14,15 @@ SCP sensor I2C bus.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ .../boot/dts/mediatek/mt6789-advan-x1.dts     | 32 +++++++++++++++++--
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi      | 17 ++++++++++
+ 2 files changed, 46 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
+index b51d6bb..2c35d85 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 +++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
-@@ -445,11 +445,10 @@
+@@ -445,11 +445,10 @@ fuel-gauge@64 {
  	};
  };
  
@@ -30,7 +36,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  };
  
  &i2c2 {
-@@ -1008,6 +1007,16 @@
+@@ -1008,6 +1007,16 @@ &modem {
  	status = "okay";
  };
  
@@ -47,7 +53,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  &pio {
  	charger_pins: charger-default-pins {
  		pins-irq {
-@@ -1017,6 +1023,23 @@
+@@ -1017,6 +1026,23 @@ pins-irq {
  		};
  	};
  
@@ -71,9 +77,11 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  	lcd_bias_pins: lcd-bias-default-pins {
  		pins-bias {
  			pinmux = <PINMUX_GPIO108__FUNC_GPIO108>,
+diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
+index 113f07b..036eb83 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-@@ -773,6 +773,23 @@
+@@ -855,6 +855,23 @@ ccif2: ccif@1023c000 {
  			status = "disabled";
  		};
  
@@ -98,4 +106,5 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  			compatible = "mediatek,mt6577-uart";
  			reg = <0x00 0x11002000 0x00 0x1000>;
 -- 
-2.47.2
+2.43.0
+

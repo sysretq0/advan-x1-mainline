@@ -1,7 +1,7 @@
-From a2175b3b06d4b523673bca7d00bcc05629e3245a Mon Sep 17 00:00:00 2001
+From 43caf62e8aa40cefdf93ad16bc0c3ad8c2417ad3 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 03:17:07 +0700
-Subject: [PATCH 65/65] ASoC: mediatek: mt8186: Add MT6789 PCM2 MD1 voice call
+Subject: [PATCH] ASoC: mediatek: mt8186: Add MT6789 PCM2 MD1 voice call
  crossbar
 
 Expose MediaTek MT6789's internal MD1 voice PCM2 interface (PCM2_INTF_CON
@@ -15,9 +15,17 @@ zero-CPU-DMA hardware routing between MT6366 analog earpiece/speaker/
 headset/mic and MD1 for cellular voice calls at 8/16/32/48 kHz.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ sound/soc/mediatek/mt8186/mt6789-mt6366.c     | 25 ++++++
+ sound/soc/mediatek/mt8186/mt8186-afe-common.h |  2 +
+ .../soc/mediatek/mt8186/mt8186-afe-control.c  |  1 +
+ sound/soc/mediatek/mt8186/mt8186-dai-adda.c   |  2 +
+ .../soc/mediatek/mt8186/mt8186-dai-hostless.c | 30 +++++++
+ sound/soc/mediatek/mt8186/mt8186-dai-pcm.c    | 88 ++++++++++++++++++-
+ 6 files changed, 147 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/mediatek/mt8186/mt6789-mt6366.c b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
-index d47da0815..0be73648a 100644
+index d47da08..0be7364 100644
 --- a/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 +++ b/sound/soc/mediatek/mt8186/mt6789-mt6366.c
 @@ -48,6 +48,11 @@ SND_SOC_DAILINK_DEFS(capture2,
@@ -74,7 +82,7 @@ index d47da0815..0be73648a 100644
  
  static const struct snd_soc_dapm_widget mt6789_mt6366_widgets[] = {
 diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-common.h b/sound/soc/mediatek/mt8186/mt8186-afe-common.h
-index d59258520..2a1bc01da 100644
+index d03e59c..1cd430d 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-afe-common.h
 +++ b/sound/soc/mediatek/mt8186/mt8186-afe-common.h
 @@ -45,9 +45,11 @@ enum {
@@ -90,7 +98,7 @@ index d59258520..2a1bc01da 100644
  	MT8186_DAI_HOSTLESS_SRC_AAUDIO,
  	MT8186_DAI_HOSTLESS_SRC_1,
 diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-control.c b/sound/soc/mediatek/mt8186/mt8186-afe-control.c
-index 55edf6374..ee209d9c9 100644
+index 55edf63..ee209d9 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-afe-control.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-afe-control.c
 @@ -226,6 +226,7 @@ unsigned int mt8186_rate_transform(struct device *dev, unsigned int rate, int au
@@ -102,7 +110,7 @@ index 55edf6374..ee209d9c9 100644
  	case MT8186_DAI_TDM_IN:
  		return tdm_rate_transform(dev, rate);
 diff --git a/sound/soc/mediatek/mt8186/mt8186-dai-adda.c b/sound/soc/mediatek/mt8186/mt8186-dai-adda.c
-index 15bedc21c..c3c37bc73 100644
+index 15bedc2..c3c37bc 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-dai-adda.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-dai-adda.c
 @@ -101,6 +101,8 @@ static const struct snd_kcontrol_new mtk_adda_dl_ch2_mix[] = {
@@ -115,7 +123,7 @@ index 15bedc21c..c3c37bc73 100644
  				    I_PCM_2_CAP_CH2, 1, 0),
  	SOC_DAPM_SINGLE_AUTODISABLE("SRC_1_OUT_CH2 Switch", AFE_CONN4_1,
 diff --git a/sound/soc/mediatek/mt8186/mt8186-dai-hostless.c b/sound/soc/mediatek/mt8186/mt8186-dai-hostless.c
-index c7de6d1b3..3cfb37225 100644
+index c7de6d1..3cfb372 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-dai-hostless.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-dai-hostless.c
 @@ -33,6 +33,17 @@ static const struct snd_soc_dapm_route mtk_dai_hostless_routes[] = {
@@ -163,7 +171,7 @@ index c7de6d1b3..3cfb37225 100644
  		.name = "Hostless_SRC_1_DAI",
  		.id = MT8186_DAI_HOSTLESS_SRC_1,
 diff --git a/sound/soc/mediatek/mt8186/mt8186-dai-pcm.c b/sound/soc/mediatek/mt8186/mt8186-dai-pcm.c
-index 7d1bf3c50..92c822765 100644
+index 7d1bf3c..92c8227 100644
 --- a/sound/soc/mediatek/mt8186/mt8186-dai-pcm.c
 +++ b/sound/soc/mediatek/mt8186/mt8186-dai-pcm.c
 @@ -115,6 +115,28 @@ static const struct snd_kcontrol_new mtk_pcm_1_playback_ch2_mix[] = {
@@ -316,5 +324,5 @@ index 7d1bf3c50..92c822765 100644
  
  static struct mtk_afe_pcm_priv *init_pcm_priv_data(struct mtk_base_afe *afe)
 -- 
-2.55.0
+2.43.0
 

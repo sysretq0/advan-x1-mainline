@@ -1,4 +1,4 @@
-From 9c59a31edf5155122d269f663e64711960334573 Mon Sep 17 00:00:00 2001
+From ede77f519ddbd3d09797d8203175e2e7dc12d784 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 09:30:01 +0000
 Subject: [PATCH] drm/mediatek: Defer probe until disp-mutex device is bound
@@ -22,10 +22,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-index 5253d8f..075f6fc 100644
+index bb79839..dcc7c24 100644
 --- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
 +++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-@@ -648,8 +648,10 @@ static int mtk_drm_bind(struct device *dev)
+@@ -654,8 +654,10 @@ static int mtk_drm_bind(struct device *dev)
  	int ret, i;
  
  	pdev = of_find_device_by_node(private->mutex_node);
@@ -38,7 +38,7 @@ index 5253d8f..075f6fc 100644
  			private->mutex_node);
  		return -EPROBE_DEFER;
  	}
-@@ -1187,6 +1189,18 @@ static int mtk_drm_probe(struct platform_device *pdev)
+@@ -1195,6 +1197,18 @@ static int mtk_drm_probe(struct platform_device *pdev)
  
  			id = of_alias_get_id(node, "mutex");
  			if (id < 0 || id == private->data->mmsys_id) {

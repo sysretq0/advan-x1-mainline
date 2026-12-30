@@ -1,4 +1,4 @@
-From b4aeb5fb1426b101035a975608af5ac202b27090 Mon Sep 17 00:00:00 2001
+From cdf87396d4d47f19ebd2b77add57fe08e1be0210 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 21:42:00 +0000
 Subject: [PATCH] phy: mediatek: tphy: Add MT6789 USB2 PHY wakeup and OTG
@@ -159,5 +159,5 @@ index 22273a4..6108d42 100644
  	{ .compatible = "mediatek,mt8195-tphy", .data = &mt8195_pdata },
  	{ .compatible = "mediatek,generic-tphy-v1", .data = &tphy_v1_pdata },
 -- 
-2.55.0
+2.43.0
 

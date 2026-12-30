@@ -1,4 +1,4 @@
-From 8db8955c4333954a189435645159fd061146b38f Mon Sep 17 00:00:00 2001
+From b684b935d986cf0cb435a9df3bc01b1c7c5ce5f5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 19:35:40 +0000
 Subject: [PATCH] net: wwan: mtk_ccci: Add /dev/ccci_rpc bridge and MD DRDI
@@ -23,7 +23,7 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  3 files changed, 278 insertions(+)
 
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
-index f3a1a752f..54ee2ee39 100644
+index e26f978..bbf6312 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 @@ -92,6 +92,8 @@
@@ -50,7 +50,7 @@ index f3a1a752f..54ee2ee39 100644
  	enum mtk_ccci_state state;
  	atomic_t boot_triggered;
  	atomic_t hs1_done;
-@@ -467,6 +477,8 @@ int mtk_ccci_rb_write(struct mtk_ccci_ringbuf *rb, const void *src, u32 len);
+@@ -469,6 +479,8 @@ int mtk_ccci_rb_write(struct mtk_ccci_ringbuf *rb, const void *src, u32 len);
  
  int mtk_ccci_tx_send(struct mtk_ccci_dev *ccci, u32 q, void *buf, u32 len);
  void mtk_ccci_rpc_handle(struct mtk_ccci_dev *ccci, const u8 *pkt, u32 len);
@@ -60,10 +60,10 @@ index f3a1a752f..54ee2ee39 100644
  int mtk_ccci_fs_register(struct mtk_ccci_dev *ccci);
  void mtk_ccci_fs_unregister(struct mtk_ccci_dev *ccci);
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-index acc3b5251..a09ace145 100644
+index fffa867..9debf22 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
-@@ -1649,6 +1649,12 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1694,6 +1694,12 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  		goto err_wq;
  	}
  
@@ -76,7 +76,7 @@ index acc3b5251..a09ace145 100644
  	pm_runtime_enable(&pdev->dev);
  	mtk_ccci_park_md(ccci);
  
-@@ -1657,6 +1663,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
+@@ -1702,6 +1708,8 @@ static int mtk_ccci_probe(struct platform_device *pdev)
  		 mtk_ccci_state_names[READ_ONCE(ccci->state)]);
  	return 0;
  
@@ -85,7 +85,7 @@ index acc3b5251..a09ace145 100644
  err_wq:
  	destroy_workqueue(ccci->rx_wq);
  err_clks:
-@@ -1674,6 +1682,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
+@@ -1719,6 +1727,7 @@ static void mtk_ccci_remove(struct platform_device *pdev)
  		disable_irq(ccci->ccif_irq0);
  		disable_irq(ccci->ccif_irq1);
  	}
@@ -94,7 +94,7 @@ index acc3b5251..a09ace145 100644
  	cancel_work_sync(&ccci->exp_work);
  	cancel_work_sync(&ccci->rx_work);
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
-index 6403806bb..0a3f3b318 100644
+index 6403806..0a3f3b3 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 @@ -11,12 +11,20 @@
@@ -395,5 +395,5 @@ index 6403806bb..0a3f3b318 100644
 +	mtk_ccci_rpc_purge_rx(ccci);
 +}
 -- 
-2.55.0
+2.43.0
 

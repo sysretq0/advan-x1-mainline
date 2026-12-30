@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 4c63ebd67f2d7849e09d549205d0b23ada71640c Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 23:37:00 +0700
 Subject: [PATCH] pmdomain: mediatek: Configure MT6789 CONN power domain via
@@ -19,18 +19,18 @@ MT6789_POWER_DOMAIN_CONN.
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- drivers/pmdomain/core.c                       |  2 +-
- drivers/pmdomain/mediatek/mt6789-pm-domains.h |  4 +++-
- drivers/pmdomain/mediatek/mtk-pm-domains.c    |  3 +++
- drivers/pmdomain/mediatek/mtk-pm-domains.h    |  1 +
- include/linux/pm_domain.h                     | 10 ++++++++++
- 5 files changed, 18 insertions(+), 2 deletions(-)
+ drivers/pmdomain/core.c                       | 2 +-
+ drivers/pmdomain/mediatek/mt6789-pm-domains.h | 4 +++-
+ drivers/pmdomain/mediatek/mtk-pm-domains.c    | 3 +++
+ drivers/pmdomain/mediatek/mtk-pm-domains.h    | 1 +
+ include/linux/pm_domain.h                     | 8 ++++++++
+ 5 files changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index 98377c97a..b5e3e12d4 100644
+index 9c362b4..37e3e56 100644
 --- a/drivers/pmdomain/core.c
 +++ b/drivers/pmdomain/core.c
-@@ -3526,7 +3526,7 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
+@@ -3544,7 +3544,7 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
  	if (ret)
  		goto err;
  
@@ -40,7 +40,7 @@ index 98377c97a..b5e3e12d4 100644
  		ret = genpd_power_on(pd, dev, 0);
  		genpd_unlock(pd);
 diff --git a/drivers/pmdomain/mediatek/mt6789-pm-domains.h b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
-index 24189d837..a92c6f41b 100644
+index 331efea..644069b 100644
 --- a/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 +++ b/drivers/pmdomain/mediatek/mt6789-pm-domains.h
 @@ -109,7 +109,9 @@ static const struct scpsys_domain_data scpsys_domain_data_mt6789[] = {
@@ -55,10 +55,10 @@ index 24189d837..a92c6f41b 100644
  	[MT6789_POWER_DOMAIN_MFG0] = {
  		.name = "mfg0",
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 5b21bc46b..6b99a1204 100644
+index 376ae4b..53e9996 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -1013,6 +1013,9 @@ static struct generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys,
+@@ -1003,6 +1003,9 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
  	if (MTK_SCPD_CAPS(pd, MTK_SCPD_ACTIVE_WAKEUP))
  		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
  
@@ -69,7 +69,7 @@ index 5b21bc46b..6b99a1204 100644
  		pm_genpd_init(&pd->genpd, NULL, true);
  	else
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-index 24c48a102..a9d8174f2 100644
+index 45da83e..c2d3f96 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
 @@ -19,6 +19,7 @@
@@ -81,10 +81,10 @@ index 24c48a102..a9d8174f2 100644
  					 (_scpd)->data->caps & (_x) :	\
  					 (_scpd)->hwv_data->caps & (_x))
 diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
-index 139e05f11..e41d9c0c8 100644
+index a585504..e966cfa 100644
 --- a/include/linux/pm_domain.h
 +++ b/include/linux/pm_domain.h
-@@ -129,6 +129,13 @@
+@@ -129,6 +129,13 @@ struct dev_pm_domain_list {
   *				powered on during boot, genpd will prevent it
   *				from being powered off until the ->sync_state
   *				callback is invoked for it.
@@ -98,7 +98,7 @@ index 139e05f11..e41d9c0c8 100644
   */
  #define GENPD_FLAG_PM_CLK	 (1U << 0)
  #define GENPD_FLAG_IRQ_SAFE	 (1U << 1)
-@@ -142,6 +151,7 @@
+@@ -142,6 +149,7 @@ struct dev_pm_domain_list {
  #define GENPD_FLAG_NO_SYNC_STATE (1U << 9)
  #define GENPD_FLAG_NO_STAY_ON	 (1U << 10)
  #define GENPD_FLAG_POWER_UNKNOWN (1U << 11)
@@ -107,4 +107,5 @@ index 139e05f11..e41d9c0c8 100644
  enum gpd_status {
  	GENPD_STATE_ON = 0,	/* PM domain is on */
 -- 
-2.47.2
+2.43.0
+

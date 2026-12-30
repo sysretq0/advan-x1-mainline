@@ -1,4 +1,4 @@
-From d9a7f0c2fdba2926301ee390381d668ce558c8d5 Mon Sep 17 00:00:00 2001
+From 3e22984930f1058457e3f2d5d4a113ab69e67ecd Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 01:52:27 +0700
 Subject: [PATCH] soc: mediatek: Add MT6366 DCXO clock buffer driver
@@ -229,3 +229,6 @@ index 0000000..ff058d1
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6366 PMIC DCXO clock buffer driver");
 +MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

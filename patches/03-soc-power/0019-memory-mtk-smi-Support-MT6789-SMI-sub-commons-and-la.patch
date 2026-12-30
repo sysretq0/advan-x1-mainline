@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 3caa245e76e29e9a538e45435a313ced838328f1 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 04:24:14 +0700
 Subject: [PATCH] memory: mtk-smi: Support MT6789 2x1 SMI sub-commons and full
@@ -29,18 +29,18 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  1 file changed, 68 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-index e03332596..3aee0cfc6 100644
+index c19c608..1271f3e 100644
 --- a/drivers/memory/mtk-smi.c
 +++ b/drivers/memory/mtk-smi.c
-@@ -33,6 +33,7 @@
+@@ -35,6 +35,7 @@
  #define SMI_M4U_TH			0x234
  #define SMI_FIFO_TH1			0x238
  #define SMI_FIFO_TH2			0x23c
 +#define SMI_PREULTRA_MASK1		0x244
  #define SMI_DCM				0x300
- #define SMI_DUMMY			0x444
- 
-@@ -87,6 +88,7 @@
+ #define SMI_COMMON_CLAMP_EN_SET		0x3c4
+ #define SMI_COMMON_CLAMP_EN_CLR		0x3c8
+@@ -91,6 +92,7 @@
  
  #define SMI_COMMON_INIT_REGS_NR		6
  #define SMI_LARB_PORT_NR_MAX		32
@@ -48,15 +48,15 @@ index e03332596..3aee0cfc6 100644
  
  #define MTK_SMI_FLAG_THRT_UPDATE	BIT(0)
  #define MTK_SMI_FLAG_SW_FLAG		BIT(1)
-@@ -133,6 +135,7 @@ struct mtk_smi_larb_gen {
+@@ -137,6 +139,7 @@ struct mtk_smi_larb_gen {
  	int				(*config_port)(struct device *dev);
  	unsigned int			larb_direct_to_common_mask;
  	unsigned int			flags_general;
 +	u32				cmd_thrt_con;
  	const u8			(*ostd)[SMI_LARB_PORT_NR_MAX];
+ 	const u8			*clamp_port;
  };
- 
-@@ -145,7 +148,8 @@ struct mtk_smi {
+@@ -150,7 +153,8 @@ struct mtk_smi {
  		void __iomem		*smi_ao_base; /* only for gen1 */
  		void __iomem		*base;	      /* only for gen2 */
  	};
@@ -66,7 +66,7 @@ index e03332596..3aee0cfc6 100644
  	const struct mtk_smi_common_plat *plat;
  };
  
-@@ -247,7 +251,10 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
+@@ -268,7 +272,10 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
  	if (BIT(larb->larbid) & larb->larb_gen->larb_direct_to_common_mask)
  		return 0;
  
@@ -78,7 +78,7 @@ index e03332596..3aee0cfc6 100644
  		reg = readl_relaxed(larb->base + SMI_LARB_CMD_THRT_CON);
  		reg &= ~SMI_LARB_THRT_RD_NU_LMT_MSK;
  		reg |= SMI_LARB_THRT_RD_NU_LMT;
-@@ -555,6 +562,7 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt6789 = {
+@@ -589,6 +596,7 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt6789 = {
  	.config_port                = mtk_smi_larb_config_port_gen2_general,
  	.flags_general	            = MTK_SMI_FLAG_THRT_UPDATE | MTK_SMI_FLAG_SW_FLAG |
  				      MTK_SMI_FLAG_SLEEP_CTL,
@@ -86,8 +86,8 @@ index e03332596..3aee0cfc6 100644
  	.ostd		            = mtk_smi_larb_mt6789_ostd,
  };
  
-@@ -651,14 +659,14 @@ static void mtk_smi_larb_sleep_ctrl_disable(struct mtk_smi_larb *larb)
- 	writel_relaxed(0, larb->base + SMI_LARB_SLP_CON);
+@@ -723,14 +731,14 @@ static int mtk_smi_genpd_callback(struct notifier_block *nb,
+ 	return NOTIFY_OK;
  }
  
 -static int mtk_smi_device_link_common(struct device *dev, struct device **com_dev)
@@ -103,7 +103,7 @@ index e03332596..3aee0cfc6 100644
  	if (!smi_com_node)
  		return -EINVAL;
  
-@@ -732,7 +740,7 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
+@@ -827,7 +835,7 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
  
  	larb->smi.dev = dev;
  
@@ -112,7 +112,7 @@ index e03332596..3aee0cfc6 100644
  	if (ret < 0)
  		return ret;
  
-@@ -817,6 +825,13 @@ static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_
+@@ -954,6 +962,13 @@ static const struct mtk_smi_reg_pair mtk_smi_common_mt6789_init[SMI_COMMON_INIT_
  	{SMI_DUMMY, 0x1},
  };
  
@@ -126,7 +126,7 @@ index e03332596..3aee0cfc6 100644
  static const struct mtk_smi_reg_pair mtk_smi_common_mt6795_init[SMI_COMMON_INIT_REGS_NR] = {
  	{SMI_L1_ARB, 0x1b},
  	{SMI_M4U_TH, 0xce810c85},
-@@ -862,6 +877,12 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
+@@ -1007,6 +1022,12 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6789 = {
  	.init     = mtk_smi_common_mt6789_init,
  };
  
@@ -136,18 +136,18 @@ index e03332596..3aee0cfc6 100644
 +	.init     = mtk_smi_sub_common_mt6789_init,
 +};
 +
- static const struct mtk_smi_common_plat mtk_smi_common_mt6893 = {
+ static const struct mtk_smi_common_plat mtk_smi_common_mt6797 = {
  	.type     = MTK_SMI_GEN2,
- 	.has_gals = true,
-@@ -942,6 +963,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
+ 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(3) |
+@@ -1099,6 +1120,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
  	{.compatible = "mediatek,mt2712-smi-common", .data = &mtk_smi_common_gen2},
  	{.compatible = "mediatek,mt6779-smi-common", .data = &mtk_smi_common_mt6779},
  	{.compatible = "mediatek,mt6789-smi-common", .data = &mtk_smi_common_mt6789},
 +	{.compatible = "mediatek,mt6789-smi-sub-common", .data = &mtk_smi_sub_common_mt6789},
  	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
+ 	{.compatible = "mediatek,mt6797-smi-common", .data = &mtk_smi_common_mt6797},
  	{.compatible = "mediatek,mt6893-smi-common", .data = &mtk_smi_common_mt6893},
- 	{.compatible = "mediatek,mt8167-smi-common", .data = &mtk_smi_common_gen2},
-@@ -965,7 +987,7 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1124,7 +1146,7 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
  	struct mtk_smi *common;
@@ -156,7 +156,7 @@ index e03332596..3aee0cfc6 100644
  
  	common = devm_kzalloc_obj(dev, *common);
  	if (!common)
-@@ -974,12 +996,15 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1133,12 +1155,15 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  	common->plat = of_device_get_match_data(dev);
  
  	if (common->plat->has_gals) {
@@ -175,7 +175,7 @@ index e03332596..3aee0cfc6 100644
  	if (ret)
  		return ret;
  
-@@ -1003,11 +1028,32 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1162,11 +1187,32 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  			return PTR_ERR(common->base);
  	}
  
@@ -213,7 +213,7 @@ index e03332596..3aee0cfc6 100644
  	}
  
  	pm_runtime_enable(dev);
-@@ -1018,11 +1064,13 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
+@@ -1177,11 +1223,13 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
  static void mtk_smi_common_remove(struct platform_device *pdev)
  {
  	struct mtk_smi *common = dev_get_drvdata(&pdev->dev);
@@ -230,7 +230,7 @@ index e03332596..3aee0cfc6 100644
  }
  
  static int __maybe_unused mtk_smi_common_resume(struct device *dev)
-@@ -1036,13 +1084,14 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
+@@ -1195,13 +1243,14 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
  	if (ret)
  		return ret;
  
@@ -248,5 +248,5 @@ index e03332596..3aee0cfc6 100644
  }
  
 -- 
-2.55.0
+2.43.0
 

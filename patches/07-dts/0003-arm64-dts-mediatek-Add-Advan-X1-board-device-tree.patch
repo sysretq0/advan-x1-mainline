@@ -1,4 +1,4 @@
-From f14acdcd89181087746b9a9a029e2e656c012fed Mon Sep 17 00:00:00 2001
+From 98ee572ca196850331c8e9a057788d16bdbb25c5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Tue, 24 Nov 2026 15:08:07 +0000
 Subject: [PATCH] arm64: dts: mediatek: Add Advan X1 board device tree
@@ -9,13 +9,13 @@ vibrator, TPS65132 display bias, and Chipone ICNL9922C DSI panel).
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- .../boot/dts/mediatek/mt6789-advan-x1.dts     | 1293 +++++++++++++++++
- 1 file changed, 1293 insertions(+)
+ .../boot/dts/mediatek/mt6789-advan-x1.dts     | 1300 +++++++++++++++++
+ 1 file changed, 1300 insertions(+)
  create mode 100644 arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 new file mode 100644
-index 000000000..111111111
+index 0000000..bca9188
 --- /dev/null
 +++ b/arch/arm64/boot/dts/mediatek/mt6789-advan-x1.dts
 @@ -0,0 +1,1300 @@
@@ -1319,6 +1319,6 @@ index 000000000..111111111
 +		thermal-sensors = <&mt6366_temp 3>;
 +	};
 +};
-
 -- 
-2.55.0
+2.43.0
+

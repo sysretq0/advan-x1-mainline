@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From b9f6202ee35c5c7ec37c4e229ccff9c6b06c89a5 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 14:15:00 +0700
-Subject: [PATCH] arm64: dts: mediatek: mt6789: Add stateless VDEC video decoder node
+Subject: [PATCH] arm64: dts: mediatek: mt6789: Add stateless VDEC video
+ decoder node
 
 Add the hardware video decoder node (video-codec@16000000,
 mediatek,mt6789-vcodec-dec) wired to VDEC_GCON (0x16000000) and VDEC core
@@ -11,14 +12,14 @@ ports (Region 1, 4 GiB..8 GiB IOVA).
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
- arch/arm64/boot/dts/mediatek/mt6789.dtsi | 26 ++++++++++++++++++++++++++
+ arch/arm64/boot/dts/mediatek/mt6789.dtsi | 26 ++++++++++++++++++++++++
  1 file changed, 26 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 index ea8100b..ddd0dd7 100644
 --- a/arch/arm64/boot/dts/mediatek/mt6789.dtsi
 +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-@@ -1542,6 +1542,32 @@
+@@ -1542,6 +1542,32 @@ imgsys1: clock-controller@15020000 {
  			#clock-cells = <1>;
  		};
  
@@ -52,4 +53,5 @@ index ea8100b..ddd0dd7 100644
  			compatible = "mediatek,mt6789-smi-larb";
  			reg = <0x00 0x1602e000 0x00 0x1000>;
 -- 
-2.47.2
+2.43.0
+

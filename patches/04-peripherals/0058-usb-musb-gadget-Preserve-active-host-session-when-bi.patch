@@ -1,4 +1,4 @@
-From 173a9a3885b4e644718f361882602ffa36017a7d Mon Sep 17 00:00:00 2001
+From f681c79eac7fe75059af01f05f5d7ef028301c4f Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 01:19:07 +0700
 Subject: [PATCH] usb: musb: gadget: Preserve active host session when binding
@@ -74,5 +74,5 @@ index 016d3f3..1b2df12 100644
  
  	(void) musb_gadget_vbus_draw(&musb->g, 0);
 -- 
-2.55.0
+2.43.0
 

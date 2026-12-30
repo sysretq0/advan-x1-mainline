@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From e2c3c624e412dd13dbf166e9f610959974f5dc05 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Fri, 27 Nov 2026 04:25:40 +0700
 Subject: [PATCH] drm/mediatek: Bypass MT6789 DDP shadow registers on cold
@@ -44,7 +44,7 @@ Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
  6 files changed, 80 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
-index 93c9477f4..e37e072e4 100644
+index e91c472..8182983 100644
 --- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 +++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
 @@ -31,6 +31,8 @@
@@ -77,7 +77,7 @@ index 93c9477f4..e37e072e4 100644
  	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs, DISP_REG_DITHER_SIZE);
  	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &priv->cmdq_reg, priv->regs,
  		      DISP_REG_DITHER_CFG);
-@@ -964,12 +973,17 @@ static void mtk_ddp_comp_remove(struct platform_device *pdev)
+@@ -963,12 +972,17 @@ static void mtk_ddp_comp_drv_remove(struct platform_device *pdev)
  	component_del(&pdev->dev, &mtk_ddp_comp_component_ops);
  }
  
@@ -97,7 +97,7 @@ index 93c9477f4..e37e072e4 100644
  	  .data = &mt6789_dsc_driver_data },
  	{ .compatible = "mediatek,mt6789-disp-postmask" },
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_aal.c b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
-index 6790d747a..e983835cf 100644
+index 6790d74..e983835 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_aal.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_aal.c
 @@ -24,6 +24,8 @@
@@ -152,7 +152,7 @@ index 6790d747a..e983835cf 100644
  	{ .compatible = "mediatek,mt8183-disp-aal" },
  	{ /* sentinel */ }
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
-index 631c8bbcc..03c5cea0c 100644
+index 631c8bb..03c5cea 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ccorr.c
 @@ -28,9 +28,12 @@
@@ -234,7 +234,7 @@ index 631c8bbcc..03c5cea0c 100644
  	  .data = &mt8183_ccorr_driver_data},
  	{ .compatible = "mediatek,mt8192-disp-ccorr",
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_color.c b/drivers/gpu/drm/mediatek/mtk_disp_color.c
-index 5d3ca9fc7..872855531 100644
+index 5d3ca9f..8728555 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_color.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_color.c
 @@ -22,12 +22,15 @@
@@ -287,7 +287,7 @@ index 5d3ca9fc7..872855531 100644
  	  .data = &mt8167_color_driver_data},
  	{ .compatible = "mediatek,mt8173-disp-color",
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
-index 739f263dd..14ea2ffc7 100644
+index 739f263..14ea2ff 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
 @@ -220,6 +220,9 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
@@ -301,7 +301,7 @@ index 739f263dd..14ea2ffc7 100644
  
  void mtk_gamma_start(struct device *dev)
 diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index 35153e0e5..b3eb67dbc 100644
+index b068a3f..ea71ff7 100644
 --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
 @@ -322,6 +322,11 @@ void mtk_ovl_config(struct device *dev, unsigned int w,
@@ -317,5 +317,5 @@ index 35153e0e5..b3eb67dbc 100644
  		mtk_ddp_write_relaxed(cmdq_pkt, h << 16 | w, &ovl->cmdq_reg, ovl->regs,
  				      DISP_REG_OVL_ROI_SIZE);
 -- 
-2.55.0
+2.43.0
 

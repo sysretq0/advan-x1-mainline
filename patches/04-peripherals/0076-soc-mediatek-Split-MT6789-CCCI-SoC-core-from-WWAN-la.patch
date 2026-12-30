@@ -1,4 +1,4 @@
-From 5490a3d55c182c0025aea4a6044652f2650b38ff Mon Sep 17 00:00:00 2001
+From cdf5a448f75d8ed061bd2765bf7a1a129e574be6 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 21:22:28 +0700
 Subject: [PATCH] soc: mediatek: Split MT6789 CCCI SoC core from WWAN layer
@@ -49,10 +49,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  rename {drivers/net/wwan/mtk_ccci => include/linux/soc/mediatek}/mtk_ccci.h (92%)
 
 diff --git a/drivers/net/wwan/Kconfig b/drivers/net/wwan/Kconfig
-index 054ca6948..826b88e4f 100644
+index f7e6b24..f7bc779 100644
 --- a/drivers/net/wwan/Kconfig
 +++ b/drivers/net/wwan/Kconfig
-@@ -122,16 +122,17 @@ config MTK_T7XX
+@@ -123,16 +123,17 @@ config MTK_T7XX
  	  If unsure, say N.
  
  config MTK_CCCI
@@ -77,7 +77,7 @@ index 054ca6948..826b88e4f 100644
  	  If unsure, say N.
  
 diff --git a/drivers/net/wwan/mtk_ccci/Makefile b/drivers/net/wwan/mtk_ccci/Makefile
-index a7bff2616..03da73368 100644
+index a7bff26..03da733 100644
 --- a/drivers/net/wwan/mtk_ccci/Makefile
 +++ b/drivers/net/wwan/mtk_ccci/Makefile
 @@ -1,6 +1,5 @@
@@ -90,7 +90,7 @@ index a7bff2616..03da73368 100644
 -	      mtk_ccci_aud.o mtk_ccci_at.o mtk_ccci_dpmaif.o
 +mtk_ccci_wwan-y := mtk_ccci_wwan_drv.o mtk_ccci_at.o mtk_ccci_dpmaif.o
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
-index 891477fa8..54e729afd 100644
+index 891477f..54e729a 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_at.c
 @@ -21,7 +21,8 @@
@@ -104,7 +104,7 @@ index 891477fa8..54e729afd 100644
  #define MTK_CCCI_AT_TX_RETRIES	250
  
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
-index 8f014e231..44b389e54 100644
+index 8f014e2..44b389e 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_dpmaif.c
 @@ -36,7 +36,8 @@
@@ -119,7 +119,7 @@ index 8f014e231..44b389e54 100644
  #define INFRA_DPMAIF_CTRL_REG		0x0c00
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan.h b/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan.h
 new file mode 100644
-index 000000000..ad368ecd3
+index 0000000..ad368ec
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan.h
 @@ -0,0 +1,28 @@
@@ -153,7 +153,7 @@ index 000000000..ad368ecd3
 +#endif /* __MTK_CCCI_WWAN_H__ */
 diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan_drv.c b/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan_drv.c
 new file mode 100644
-index 000000000..b025a892b
+index 0000000..b025a89
 --- /dev/null
 +++ b/drivers/net/wwan/mtk_ccci/mtk_ccci_wwan_drv.c
 @@ -0,0 +1,96 @@
@@ -254,7 +254,7 @@ index 000000000..b025a892b
 +MODULE_DESCRIPTION("MediaTek MT6789 CCCI WWAN AT port and DPMAIF data-plane driver");
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index 7d2ee0960..cdfa3b250 100644
+index 7d2ee09..cdfa3b2 100644
 --- a/drivers/soc/mediatek/Kconfig
 +++ b/drivers/soc/mediatek/Kconfig
 @@ -98,4 +98,18 @@ config MTK_MT6366_CLKBUF
@@ -277,7 +277,7 @@ index 7d2ee0960..cdfa3b250 100644
 +
  endmenu
 diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index 1b27a9284..919904771 100644
+index 1b27a92..9199047 100644
 --- a/drivers/soc/mediatek/Makefile
 +++ b/drivers/soc/mediatek/Makefile
 @@ -10,3 +10,4 @@ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
@@ -287,7 +287,7 @@ index 1b27a9284..919904771 100644
 +obj-$(CONFIG_MTK_CCCI_SOC) += mtk_ccci/
 diff --git a/drivers/soc/mediatek/mtk_ccci/Makefile b/drivers/soc/mediatek/mtk_ccci/Makefile
 new file mode 100644
-index 000000000..c07a511f3
+index 0000000..c07a511
 --- /dev/null
 +++ b/drivers/soc/mediatek/mtk_ccci/Makefile
 @@ -0,0 +1,6 @@
@@ -301,7 +301,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c b/drivers/soc/mediatek/mtk
 similarity index 99%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c
 rename to drivers/soc/mediatek/mtk_ccci/mtk_ccci_aud.c
-index b3bad4e52..cd405160b 100644
+index b3bad4e..cd40516 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_aud.c
 +++ b/drivers/soc/mediatek/mtk_ccci/mtk_ccci_aud.c
 @@ -24,7 +24,7 @@
@@ -317,7 +317,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c b/drivers/soc/mediatek/mt
 similarity index 93%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 rename to drivers/soc/mediatek/mtk_ccci/mtk_ccci_core.c
-index 9859a4326..6874c3e9a 100644
+index 9859a43..6874c3e 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_core.c
 +++ b/drivers/soc/mediatek/mtk_ccci/mtk_ccci_core.c
 @@ -8,8 +8,10 @@
@@ -633,7 +633,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c b/drivers/soc/mediatek/mtk_
 similarity index 99%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c
 rename to drivers/soc/mediatek/mtk_ccci/mtk_ccci_fs.c
-index e3c9e0af6..9a32b8ce3 100644
+index e3c9e0a..9a32b8c 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_fs.c
 +++ b/drivers/soc/mediatek/mtk_ccci/mtk_ccci_fs.c
 @@ -21,7 +21,7 @@
@@ -649,7 +649,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c b/drivers/soc/mediatek
 similarity index 99%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c
 rename to drivers/soc/mediatek/mtk_ccci/mtk_ccci_ringbuf.c
-index 70ce8eada..842910ac9 100644
+index 70ce8ea..842910a 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_ringbuf.c
 +++ b/drivers/soc/mediatek/mtk_ccci/mtk_ccci_ringbuf.c
 @@ -10,7 +10,7 @@
@@ -665,7 +665,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c b/drivers/soc/mediatek/mtk
 similarity index 99%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 rename to drivers/soc/mediatek/mtk_ccci/mtk_ccci_rpc.c
-index 11d4d24a4..7ac815408 100644
+index 11d4d24..7ac8154 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci_rpc.c
 +++ b/drivers/soc/mediatek/mtk_ccci/mtk_ccci_rpc.c
 @@ -26,7 +26,7 @@
@@ -681,7 +681,7 @@ diff --git a/drivers/net/wwan/mtk_ccci/mtk_ccci.h b/include/linux/soc/mediatek/m
 similarity index 92%
 rename from drivers/net/wwan/mtk_ccci/mtk_ccci.h
 rename to include/linux/soc/mediatek/mtk_ccci.h
-index bbcfc0e55..2e337e490 100644
+index bbcfc0e..2e337e4 100644
 --- a/drivers/net/wwan/mtk_ccci/mtk_ccci.h
 +++ b/include/linux/soc/mediatek/mtk_ccci.h
 @@ -9,13 +9,16 @@
@@ -782,5 +782,5 @@ index bbcfc0e55..2e337e490 100644
 -
  #endif /* __MTK_CCCI_H__ */
 -- 
-2.55.0
+2.43.0
 

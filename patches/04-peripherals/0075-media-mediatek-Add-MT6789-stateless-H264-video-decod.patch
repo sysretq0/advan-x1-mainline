@@ -1,7 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 5da977fbf53a45f0f77e71060945dd2a47899637 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sat, 28 Nov 2026 14:14:00 +0700
-Subject: [PATCH] media: mediatek: Add MT6789 stateless H.264 video decoder driver
+Subject: [PATCH] media: mediatek: Add MT6789 stateless H.264 video decoder
+ driver
 
 Add a firmware-free V4L2 stateless M2M H.264 video decoder driver
 (mtk-vdec-mt6789) for the MediaTek MT6789 (Helio G99) single-core VDEC
@@ -21,7 +22,20 @@ AVCVLD, AVCMV, PP, and MISC MMIO blocks directly:
 
 Signed-off-by: sysretq0 <sysretq0@proton.me>
 ---
+ .../media/platform/mediatek/vcodec/Kconfig    |    2 +
+ .../media/platform/mediatek/vcodec/Makefile   |    1 +
+ .../platform/mediatek/vcodec/mt6789/Kconfig   |   21 +
+ .../platform/mediatek/vcodec/mt6789/Makefile  |    2 +
+ .../vcodec/mt6789/mtk-vdec-mt6789-regs.h      |  213 ++
+ .../mediatek/vcodec/mt6789/mtk-vdec-mt6789.c  | 2072 +++++++++++++++++
+ 6 files changed, 2311 insertions(+)
+ create mode 100644 drivers/media/platform/mediatek/vcodec/mt6789/Kconfig
+ create mode 100644 drivers/media/platform/mediatek/vcodec/mt6789/Makefile
+ create mode 100644 drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789-regs.h
+ create mode 100644 drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789.c
+
 diff --git a/drivers/media/platform/mediatek/vcodec/Kconfig b/drivers/media/platform/mediatek/vcodec/Kconfig
+index bc82922..2991160 100644
 --- a/drivers/media/platform/mediatek/vcodec/Kconfig
 +++ b/drivers/media/platform/mediatek/vcodec/Kconfig
 @@ -34,3 +34,5 @@ config VIDEO_MEDIATEK_VCODEC
@@ -31,6 +45,7 @@ diff --git a/drivers/media/platform/mediatek/vcodec/Kconfig b/drivers/media/plat
 +
 +source "drivers/media/platform/mediatek/vcodec/mt6789/Kconfig"
 diff --git a/drivers/media/platform/mediatek/vcodec/Makefile b/drivers/media/platform/mediatek/vcodec/Makefile
+index 014abbf..f81a999 100644
 --- a/drivers/media/platform/mediatek/vcodec/Makefile
 +++ b/drivers/media/platform/mediatek/vcodec/Makefile
 @@ -3,3 +3,4 @@
@@ -40,7 +55,7 @@ diff --git a/drivers/media/platform/mediatek/vcodec/Makefile b/drivers/media/pla
 +obj-$(CONFIG_VIDEO_MEDIATEK_MT6789_VDEC) += mt6789/
 diff --git a/drivers/media/platform/mediatek/vcodec/mt6789/Kconfig b/drivers/media/platform/mediatek/vcodec/mt6789/Kconfig
 new file mode 100644
-index 000000000000..0476bdea7780
+index 0000000..0476bde
 --- /dev/null
 +++ b/drivers/media/platform/mediatek/vcodec/mt6789/Kconfig
 @@ -0,0 +1,21 @@
@@ -67,7 +82,7 @@ index 000000000000..0476bdea7780
 +	  will be called mtk-vdec-mt6789.
 diff --git a/drivers/media/platform/mediatek/vcodec/mt6789/Makefile b/drivers/media/platform/mediatek/vcodec/mt6789/Makefile
 new file mode 100644
-index 000000000000..0462e692232f
+index 0000000..0462e69
 --- /dev/null
 +++ b/drivers/media/platform/mediatek/vcodec/mt6789/Makefile
 @@ -0,0 +1,2 @@
@@ -75,6 +90,7 @@ index 000000000000..0462e692232f
 +obj-$(CONFIG_VIDEO_MEDIATEK_MT6789_VDEC) += mtk-vdec-mt6789.o
 diff --git a/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789-regs.h b/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789-regs.h
 new file mode 100644
+index 0000000..69e8ba7
 --- /dev/null
 +++ b/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789-regs.h
 @@ -0,0 +1,213 @@
@@ -293,6 +309,7 @@ new file mode 100644
 +#endif /* _MTK_VDEC_MT6789_REGS_H_ */
 diff --git a/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789.c b/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789.c
 new file mode 100644
+index 0000000..72935d4
 --- /dev/null
 +++ b/drivers/media/platform/mediatek/vcodec/mt6789/mtk-vdec-mt6789.c
 @@ -0,0 +1,2072 @@
@@ -2368,3 +2385,6 @@ new file mode 100644
 +MODULE_AUTHOR("sysretq0 <sysretq0@proton.me>");
 +MODULE_DESCRIPTION("MediaTek MT6789 stateless H.264 video decoder driver");
 +MODULE_LICENSE("GPL");
+-- 
+2.43.0
+

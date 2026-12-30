@@ -1,4 +1,4 @@
-From 3fe94cd2e32a44156613da2afbb4cdcfcc008208 Mon Sep 17 00:00:00 2001
+From f17048bd1b2476a7450dd207a11280a6de4d8a45 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Mon, 23 Nov 2026 12:19:31 +0000
 Subject: [PATCH] power: supply: bq25890: Add Southchip SC89601A support
@@ -129,5 +129,5 @@ index 6af1811..88c91cf 100644
  };
  MODULE_DEVICE_TABLE(of, bq25890_of_match);
 -- 
-2.55.0
+2.43.0
 

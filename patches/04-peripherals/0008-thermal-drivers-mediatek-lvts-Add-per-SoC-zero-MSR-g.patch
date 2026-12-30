@@ -1,4 +1,4 @@
-From a53167d38f1e7ac36d54c8de5d09b0a6151dbeb8 Mon Sep 17 00:00:00 2001
+From 227c457efa1dfc85bf8c0ce96b90ce94ea84ea82 Mon Sep 17 00:00:00 2001
 From: sysretq0 <sysretq0@proton.me>
 Date: Sun, 22 Nov 2026 04:29:45 +0000
 Subject: [PATCH] thermal/drivers/mediatek/lvts: Add per-SoC zero-MSR guard and
@@ -18,10 +18,10 @@ Signed-off-by: sysretq0 <sysretq0@proton.me>
  1 file changed, 18 insertions(+)
 
 diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
-index 350fffd..81df792 100644
+index 82707be..405b18d 100644
 --- a/drivers/thermal/mediatek/lvts_thermal.c
 +++ b/drivers/thermal/mediatek/lvts_thermal.c
-@@ -160,6 +160,8 @@ struct lvts_data {
+@@ -162,6 +162,8 @@ struct lvts_data {
  	int gt_calib_bit_offset;
  	unsigned int def_calibration;
  	u16 msr_offset;
@@ -30,7 +30,7 @@ index 350fffd..81df792 100644
  };
  
  struct lvts_sensor {
-@@ -170,6 +172,7 @@ struct lvts_sensor {
+@@ -172,6 +174,7 @@ struct lvts_sensor {
  	int dt_id;
  	int low_thresh;
  	int high_thresh;
@@ -38,7 +38,7 @@ index 350fffd..81df792 100644
  };
  
  struct lvts_ctrl {
-@@ -376,6 +379,17 @@ static int lvts_get_temp(struct thermal_zone_device *tz, int *temp)
+@@ -380,6 +383,17 @@ static int lvts_get_temp(struct thermal_zone_device *tz, int *temp)
  	if (rc)
  		return -EAGAIN;
  
@@ -56,7 +56,7 @@ index 350fffd..81df792 100644
  	*temp = lvts_raw_to_temp(value, lvts_data);
  
  	return 0;
-@@ -1367,6 +1381,10 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+@@ -1431,6 +1445,10 @@ static int lvts_ctrl_start(struct device *dev, struct lvts_ctrl *lvts_ctrl)
  		writel(sensor_map | BIT(9), LVTS_MONCTL0(lvts_ctrl->base));
  	}
  
@@ -68,5 +68,5 @@ index 350fffd..81df792 100644
  }
  
 -- 
-2.55.0
+2.43.0
 

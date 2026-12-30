@@ -1,4 +1,4 @@
-From cb34ca1dd4698e83e71ac93759099ea0606884a5 Mon Sep 17 00:00:00 2001
+From c5d6618c8f07f1f98cb21535d49fd3d6207c8061 Mon Sep 17 00:00:00 2001
 From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
 Date: Fri, 27 Nov 2026 00:38:48 +0700
 Subject: [PATCH] power: supply: bq25890: Disable charging before SC89601A OTG
@@ -61,5 +61,5 @@ index 4d38f06..b74d7cd 100644
  		power_supply_set_property(bq->secondary_chrg, POWER_SUPPLY_PROP_ONLINE, &val);
  
 -- 
-2.55.0
+2.43.0
 
