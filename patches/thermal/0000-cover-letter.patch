@@ -1,0 +1,40 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/07] thermal: mediatek: add MT6789 LVTS and MT6366 PMIC thermal
+
+MT6789 LVTS and MT6366 PMIC thermal support,
+reconsolidated after the shape audit.
+
+Patch 1: LVTS binding. Patch 2: generic per-SoC zero-MSR
+guard and start settle delay. Patch 3: MT6789 LVTS data,
+including the STAGE3 hardware reboot programming.
+Patch 4: generic per-SoC LVTS_CALSCALE programming,
+split out as its own patch because every other LVTS SoC
+loses the unconditional write; MT6789 is unchanged and
+the other-SoC effect is unproven, stated in the patch.
+Patch 5: MT6366 PMIC thermal binding
+(mediatek,mt6366-pmic-thermal, channel names
+pmu/vcore/vproc/vgpu, nvmem-cell-names "calibration").
+Patch 6: the PMIC thermal driver matching that binding.
+
+Binding, driver and board DTS node (last patch in this topic)
+agree on names; the earlier mismatch, where the driver
+could not probe against the DTS, is fixed. Boot-needed:
+thermal zones register, calibration path and
+temperatures must be checked on hardware. LVTS is
+upstream-shaped; the PMIC driver is re-homed old content
+with phase3 naming, not upstream-shaped.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

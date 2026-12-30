@@ -1,0 +1,24 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/04] spi: mediatek: add MT6789 SPI support
+
+MT6789 SPI support, reconsolidated after the shape
+audit: binding, then the generic host-flags fix as its
+own patch (host->flags was assigned, not ORed, for
+MUST_TX), then the MT6789 descriptor with must_rx. The
+must_rx hardware claim is from the old series and is
+unevidenced here. DTS companion is the last patch in this topic.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+mainline-convention rewrite and reshaping in advan-x1-linux
+(topic split, bindings, cover letters) was done with Hermes
+Agent (deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux, any delta patches taking
+phase3 content, and this cover letter were done by
+CoreShift (Muse Spark). Per-patch Assisted-by trailers
+record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

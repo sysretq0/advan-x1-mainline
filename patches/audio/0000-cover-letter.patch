@@ -1,0 +1,45 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/13] ASoC: mediatek: add MT6789 audio support (parked)
+
+Consolidation of the old 04-peripherals audio patches into
+a topic series: AFE/MT6366 bindings and sound card, FS1599
+and ACCDET codec bindings and drivers, auxiliary amp
+wiring, the accdet eFuse-cell binding remnant (old 0043),
+eFuse moisture compensation, lineout event, AFE system
+suspend restore, devm modernisation, and the PCM2 MD1
+voice-call path. DTS companion is the last patch in this topic. The combined bindings patch (old
+0034) also touches the bq25890 and musb bindings; it is
+kept intact rather than split, so this topic applies after
+power and usb in patches/series.
+
+PARKED. This topic is not mainline-shaped in its current
+interleaved form: the MT6358 ACCDET support is a parallel
+driver where extending upstream mt6359-accdet may be the
+proper shape, the AFE support is folded into the mt8186
+driver, and codec/machine wiring grew by accretion during
+bring-up. A proper version needs the ACCDET shape decided
+against upstream, AFE data separated per SoC, and each
+path (playback, capture, headset, voice call) re-proven.
+Unpark trigger: the bringup/audio work resumes with phone
+logs and the shape decision is made. Until then this topic
+is frozen except for mechanical rebase-conflict resolution;
+no opportunistic fixes.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. This
+topic has no phase3 rewrite content taken, so there is no
+Hermes Agent (deepseek-v4.1-flash-1214) layer in the code;
+where phase3 material was considered and not taken, that is
+documented above. The consolidation into mt6789-linux
+(re-homing into a topic series) and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

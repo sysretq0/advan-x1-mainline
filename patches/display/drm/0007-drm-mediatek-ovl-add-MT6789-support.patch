@@ -1,0 +1,123 @@
+From b3b4948002b51a4becb5d307ebc8f1445242cb2a Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 25 Dec 2026 10:17:04 +0000
+Subject: [PATCH 07/19] drm/mediatek: ovl: add MT6789 support
+
+Add MediaTek MT6789 display subsystem match data across mtk_drm_drv
+and the DDP subdrivers (OVL, RDMA, COLOR, CCORR, AAL, GAMMA), plus a
+component platform driver in mtk_ddp_comp for MT6789 DITHER0, DSC0,
+and POSTMASK0 so each block owns its MMIO, clock, CMDQ client register,
+and power-domain lifecycle cleanly.
+
+The MT6789 match data uses the upstream shadow-register commit
+behaviour (bypass_shadow is false). Passthrough boots on
+Advan X1 showed shadow-register bypass, DSC force-commit/obuf,
+postmask external configuration, ULPS sleepout sequencing, SMI
+common init and the vendor D-PHY timing/idle polling are not needed
+for display bring-up; the minimal working set is Q01 bgclr, Q10 PHY
+PLL prepare, Q11 IOMMU register restore and Q14 panel sequencing.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
+---
+ drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 42 +++++++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+index efa19d02c..54074c2f3 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
+@@ -24,6 +24,7 @@
+ #define OVL_FME_CPL_INT					BIT(1)
+ #define DISP_REG_OVL_INTSTA			0x0008
+ #define DISP_REG_OVL_EN				0x000c
++#define DISP_OVL_BYPASS_SHADOW				BIT(22)
+ #define DISP_REG_OVL_RST			0x0014
+ #define DISP_REG_OVL_ROI_SIZE			0x0020
+ #define DISP_REG_OVL_DATAPATH_CON		0x0024
+@@ -146,6 +147,7 @@ struct mtk_disp_ovl_data {
+ 	bool fmt_rgb565_is_0;
+ 	bool smi_id_en;
+ 	bool supports_afbc;
++	bool bypass_shadow;
+ 	const u32 blend_modes;
+ 	const u32 *formats;
+ 	size_t num_formats;
+@@ -260,6 +262,7 @@ void mtk_ovl_clk_disable(struct device *dev)
+ void mtk_ovl_start(struct device *dev)
+ {
+ 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
++	u32 en = 0x1;
+ 
+ 	if (ovl->data->smi_id_en) {
+ 		unsigned int reg;
+@@ -268,14 +271,17 @@ void mtk_ovl_start(struct device *dev)
+ 		reg = reg | OVL_LAYER_SMI_ID_EN;
+ 		writel_relaxed(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
+ 	}
+-	writel_relaxed(0x1, ovl->regs + DISP_REG_OVL_EN);
++	if (ovl->data->bypass_shadow)
++		en |= DISP_OVL_BYPASS_SHADOW;
++	writel_relaxed(en, ovl->regs + DISP_REG_OVL_EN);
+ }
+ 
+ void mtk_ovl_stop(struct device *dev)
+ {
+ 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
++	u32 en = ovl->data->bypass_shadow ? DISP_OVL_BYPASS_SHADOW : 0x0;
+ 
+-	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_EN);
++	writel_relaxed(en, ovl->regs + DISP_REG_OVL_EN);
+ 	if (ovl->data->smi_id_en) {
+ 		unsigned int reg;
+ 
+@@ -637,6 +643,22 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
+ 	priv->data = of_device_get_match_data(dev);
+ 	platform_set_drvdata(pdev, priv);
+ 
++	/*
++	 * Halt active bootloader splash scanout as soon as OVL probes
++	 * so physical-address reads do not keep faulting in disp_iommu
++	 * while waiting for mediatek-drm component bind and DSI VDO stop.
++	 */
++	if (priv->data->bypass_shadow && !clk_prepare_enable(priv->clk)) {
++		if (readl_relaxed(priv->regs + DISP_REG_OVL_EN) & 0x1) {
++			writel_relaxed(0x0, priv->regs + DISP_REG_OVL_SRC_CON);
++			writel_relaxed(0x0, priv->regs + DISP_REG_OVL_INTEN);
++			writel_relaxed(0x0, priv->regs + DISP_REG_OVL_INTSTA);
++			writel_relaxed(DISP_OVL_BYPASS_SHADOW,
++				       priv->regs + DISP_REG_OVL_EN);
++		}
++		clk_disable_unprepare(priv->clk);
++	}
++
+ 	ret = devm_request_irq(dev, irq, mtk_disp_ovl_irq_handler,
+ 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
+ 	if (ret < 0)
+@@ -751,9 +773,25 @@ static const struct mtk_disp_ovl_data mt8195_ovl_driver_data = {
+ 	.supports_clrfmt_ext = true,
+ };
+ 
++static const struct mtk_disp_ovl_data mt6789_ovl_driver_data = {
++	.addr = DISP_REG_OVL_ADDR_MT8173,
++	.gmc_bits = 10,
++	.layer_nr = 4,
++	.fmt_rgb565_is_0 = true,
++	.smi_id_en = true,
++	.bypass_shadow = false,
++	.blend_modes = BIT(DRM_MODE_BLEND_PREMULTI) |
++		       BIT(DRM_MODE_BLEND_COVERAGE) |
++		       BIT(DRM_MODE_BLEND_PIXEL_NONE),
++	.formats = mt8173_formats,
++	.num_formats = ARRAY_SIZE(mt8173_formats),
++};
++
+ static const struct of_device_id mtk_disp_ovl_driver_dt_match[] = {
+ 	{ .compatible = "mediatek,mt2701-disp-ovl",
+ 	  .data = &mt2701_ovl_driver_data},
++	{ .compatible = "mediatek,mt6789-disp-ovl",
++	  .data = &mt6789_ovl_driver_data},
+ 	{ .compatible = "mediatek,mt8167-disp-ovl",
+ 	  .data = &mt8167_ovl_driver_data},
+ 	{ .compatible = "mediatek,mt8173-disp-ovl",

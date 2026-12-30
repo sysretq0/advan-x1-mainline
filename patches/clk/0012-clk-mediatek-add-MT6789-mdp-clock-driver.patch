@@ -1,0 +1,136 @@
+From 67f76396c7721896562fb114baa315bb24ee57b0 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 27 Nov 2026 23:36:00 +0700
+Subject: [PATCH 12/20] clk: mediatek: add MT6789 mdp clock driver
+
+Add the MediaTek MT6789 mdp multimedia clock driver.
+
+Own COMMON_CLK_MT6789_MDPSYS tristate, depending on and
+defaulting to COMMON_CLK_MT6789, following the phase3
+split pattern; phase3 has no such driver, the old
+content is retained. Built-in object set unchanged.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/clk/mediatek/Kconfig          |  8 +++
+ drivers/clk/mediatek/Makefile         |  1 +
+ drivers/clk/mediatek/clk-mt6789-mdp.c | 78 +++++++++++++++++++++++++++
+ 3 files changed, 87 insertions(+)
+ create mode 100644 drivers/clk/mediatek/clk-mt6789-mdp.c
+
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index a55f98c6b..cc2451951 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -344,6 +344,14 @@ config COMMON_CLK_MT6789_MFGCFG
+ 	  Mali-G57 MC2 GPU. The clock gate lives in the GPU power domain and
+ 	  must be restored after that domain is powered off and on again.
+ 
++config COMMON_CLK_MT6789_MDPSYS
++	tristate "Clock driver for MediaTek MT6789 mdpsys"
++	depends on COMMON_CLK_MT6789
++	default COMMON_CLK_MT6789
++	help
++	  This driver supports the MediaTek MT6789 MDP multimedia
++	  clock gates.
++
+ config COMMON_CLK_MT6795
+ 	tristate "Clock driver for MediaTek MT6795"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index b1b41917a..b5242c1a1 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -29,6 +29,7 @@ obj-$(CONFIG_COMMON_CLK_MT6789) += clk-mt6789-apmixedsys.o \
+ obj-$(CONFIG_COMMON_CLK_MT6789_IMP_IIC_WRAP) += clk-mt6789-imp_iic_wrap.o
+ obj-$(CONFIG_COMMON_CLK_MT6789_MMSYS) += clk-mt6789-mm.o
+ obj-$(CONFIG_COMMON_CLK_MT6789_MFGCFG) += clk-mt6789-mfgcfg.o
++obj-$(CONFIG_COMMON_CLK_MT6789_MDPSYS) += clk-mt6789-mdp.o
+ obj-$(CONFIG_COMMON_CLK_MT6795) += clk-mt6795-apmixedsys.o clk-mt6795-infracfg.o \
+ 				   clk-mt6795-pericfg.o clk-mt6795-topckgen.o
+ obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
+diff --git a/drivers/clk/mediatek/clk-mt6789-mdp.c b/drivers/clk/mediatek/clk-mt6789-mdp.c
+new file mode 100644
+index 000000000..306edfe00
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6789-mdp.c
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022 MediaTek Inc.
++ * Copyright (c) 2026 sysretq0
++ *
++ * MediaTek MT6789 MDPSYS clock gate driver.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <dt-bindings/clock/mt6789-clk.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++static const struct mtk_gate_regs mdp0_cg_regs = {
++	.set_ofs = 0x104,
++	.clr_ofs = 0x108,
++	.sta_ofs = 0x100,
++};
++
++static const struct mtk_gate_regs mdp1_cg_regs = {
++	.set_ofs = 0x124,
++	.clr_ofs = 0x128,
++	.sta_ofs = 0x120,
++};
++
++#define GATE_MDP0(_id, _name, _parent, _shift)				\
++	GATE_MTK(_id, _name, _parent, &mdp0_cg_regs, _shift,		\
++		 &mtk_clk_gate_ops_setclr)
++
++#define GATE_MDP1(_id, _name, _parent, _shift)				\
++	GATE_MTK(_id, _name, _parent, &mdp1_cg_regs, _shift,		\
++		 &mtk_clk_gate_ops_setclr)
++
++static const struct mtk_gate mdp_clks[] = {
++	GATE_MDP0(CLK_MDP_RDMA0, "mdp_rdma0", "mdp_ck", 0),
++	GATE_MDP0(CLK_MDP_TDSHP0, "mdp_tdshp0", "mdp_ck", 1),
++	GATE_MDP0(CLK_MDP_IMG_DL_ASYNC0, "mdp_img_dl_async0", "mdp_ck", 2),
++	GATE_MDP0(CLK_MDP_IMG_DL_ASYNC1, "mdp_img_dl_async1", "mdp_ck", 3),
++	GATE_MDP0(CLK_MDP_SMI0, "mdp_smi0", "mdp_ck", 6),
++	GATE_MDP0(CLK_MDP_APB_BUS, "mdp_apb_bus", "mdp_ck", 7),
++	GATE_MDP0(CLK_MDP_WROT0, "mdp_wrot0", "mdp_ck", 8),
++	GATE_MDP0(CLK_MDP_RSZ0, "mdp_rsz0", "mdp_ck", 9),
++	GATE_MDP0(CLK_MDP_HDR0, "mdp_hdr0", "mdp_ck", 10),
++	GATE_MDP0(CLK_MDP_MUTEX0, "mdp_mutex0", "mdp_ck", 11),
++	GATE_MDP0(CLK_MDP_WROT1, "mdp_wrot1", "mdp_ck", 12),
++	GATE_MDP0(CLK_MDP_RSZ1, "mdp_rsz1", "mdp_ck", 13),
++	GATE_MDP0(CLK_MDP_FAKE_ENG0, "mdp_fake_eng0", "mdp_ck", 14),
++	GATE_MDP0(CLK_MDP_AAL0, "mdp_aal0", "mdp_ck", 15),
++	GATE_MDP1(CLK_MDP_IMG_DL_RELAY0_ASYNC0, "mdp_img_dl_rel0_as0", "mdp_ck", 0),
++	GATE_MDP1(CLK_MDP_IMG_DL_RELAY1_ASYNC1, "mdp_img_dl_rel1_as1", "mdp_ck", 8),
++};
++
++static const struct mtk_clk_desc mdp_desc = {
++	.clks = mdp_clks,
++	.num_clks = ARRAY_SIZE(mdp_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6789_mdp[] = {
++	{ .compatible = "mediatek,mt6789-mdpsys", .data = &mdp_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6789_mdp);
++
++static struct platform_driver clk_mt6789_mdp_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6789-mdp",
++		.of_match_table = of_match_clk_mt6789_mdp,
++	},
++};
++module_platform_driver(clk_mt6789_mdp_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6789 MDPSYS clocks driver");
++MODULE_LICENSE("GPL");

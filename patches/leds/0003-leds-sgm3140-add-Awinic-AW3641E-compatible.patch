@@ -1,0 +1,29 @@
+From a314191bc2a9353b3c51c076c62b1fff3da39929 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sat, 28 Nov 2026 04:00:00 +0700
+Subject: [PATCH 03/04] leds: sgm3140: add Awinic AW3641E compatible
+
+The Awinic AW3641E is a two-GPIO (ENM/ENF) LED torch and
+camera flash controller with the same control interface as
+the SG Micro SGM3140. Add its compatible; boards such as the
+Advan X1 wire VIN to an always-on rail and rely on the
+preceding optional vin-supply patch.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/leds/flash/leds-sgm3140.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/leds-sgm3140.c
+index 699d6f403..fe0f5d5f4 100644
+--- a/drivers/leds/flash/leds-sgm3140.c
++++ b/drivers/leds/flash/leds-sgm3140.c
+@@ -302,6 +302,7 @@ static void sgm3140_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id sgm3140_dt_match[] = {
++	{ .compatible = "awinic,aw3641e" },
+ 	{ .compatible = "ocs,ocp8110" },
+ 	{ .compatible = "richtek,rt5033-led" },
+ 	{ .compatible = "sgmicro,sgm3140" },

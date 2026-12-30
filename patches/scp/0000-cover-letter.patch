@@ -1,0 +1,40 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/06] remoteproc: mediatek: add MT6789 SCP support (half-parked)
+
+MT6789 SCP support, half-parked. Patches 1 and 2 are
+the phase3 RV55 remoteproc binding and driver. Patches
+3 and 4 are the old sensorhub binding and driver.
+
+PARKED HALF: the sensorhub is a custom 1215-line driver
+with an EL3 SMC interface and a preloaded-SCP
+assumption, parallel to the upstream mtk_scp.c without
+justification. It stays applied and frozen except for
+mechanical rebase-conflict resolution. Unpark trigger:
+a design that fits the upstream SCP remoteproc and IIO
+shape, or a decision to drop the sensorhub.
+
+Correction to the earlier cover: the SCP is not simply
+bootloader-loaded in this series. The remoteproc driver
+loads firmware (mediatek/mt6789/scp_rv55.bin and
+scp_rv55_dram.bin) and releases reset itself, while the
+sensorhub assumes a preloaded SCP. Two enabled DTS
+nodes describe the same SCP; it is dormant only because
+CONFIG_MTK_SCP_RV55 is not in the config fragment.
+Enabling it is boot-needed and must resolve the
+interaction with the bootloader-loaded SCP and the
+sensorhub first. There is no kernel SCP bootstrap or
+EMI MPU setup in this series.
+
+AI assistance: the sensorhub code is original
+hardware-tested code written nearly all with Gemini neon
+at high effort; the exact per-patch split was not
+recorded. The RV55 remoteproc binding and driver originate
+in the advan-x1-linux rewrite, done with Hermes Agent
+(deepseek-v4.1-flash-1214) at xhigh effort. The
+consolidation into mt6789-linux and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

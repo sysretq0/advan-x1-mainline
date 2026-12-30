@@ -1,0 +1,31 @@
+From 6289ac902cd318da1a01ec8d609f68001b416183 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Sun, 22 Nov 2026 04:29:38 +0000
+Subject: [PATCH 02/04] spi: spi-mt65xx: do not overwrite host flags for MUST_TX
+
+Generic spi-mt65xx fix, split out of the MT6789 patch:
+host->flags was assigned, not ORed, when setting
+SPI_CONTROLLER_MUST_TX, which would clear any flag set
+earlier in probe. No existing SoC sets a flag before this
+point, so behaviour for existing users is unchanged; the
+following MT6789 support needs MUST_RX to survive.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/spi/spi-mt65xx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-mt65xx.c b/drivers/spi/spi-mt65xx.c
+index 850b3f8a9..0175f2a75 100644
+--- a/drivers/spi/spi-mt65xx.c
++++ b/drivers/spi/spi-mt65xx.c
+@@ -1202,7 +1202,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
+ 		host->mode_bits |= SPI_CS_HIGH;
+ 
+ 	if (mdata->dev_comp->must_tx)
+-		host->flags = SPI_CONTROLLER_MUST_TX;
++		host->flags |= SPI_CONTROLLER_MUST_TX;
+ 	if (mdata->dev_comp->ipm_design)
+ 		host->mode_bits |= SPI_LOOP | SPI_RX_DUAL | SPI_TX_DUAL |
+ 				   SPI_RX_QUAD | SPI_TX_QUAD;

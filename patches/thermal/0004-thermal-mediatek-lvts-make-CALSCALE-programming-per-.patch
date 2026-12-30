@@ -1,0 +1,63 @@
+From df639ac98f89be7fb349f115b9e3ec1078a72a1f Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Fri, 25 Dec 2026 11:23:44 +0000
+Subject: [PATCH 04/07] thermal: mediatek: lvts: make CALSCALE programming
+ per-SoC
+
+Generic LVTS change, split out of the MT6789 series: add a
+per-SoC calscale value and program LVTS_CALSCALE only on
+SoCs that set one. MT6789 sets LVTS_CALSCALE_CONF, the value
+the driver previously wrote unconditionally, so MT6789
+behaviour is unchanged.
+
+Every other LVTS SoC loses the unconditional
+LVTS_CALSCALE_CONF write. That is the phase3 form; whether
+the write is unwanted, harmless or needed on those SoCs is
+unproven here and needs maintainer confirmation before this
+patch is submitted. It is separate precisely so that
+question is not buried in the MT6789 series.
+
+Assisted-by: Hermes-Agent:deepseek-v4.1-flash-1214
+Assisted-by: CoreShift:muse-spark-1.3
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/thermal/mediatek/lvts_thermal.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
+index e99fec281..c937c69e7 100644
+--- a/drivers/thermal/mediatek/lvts_thermal.c
++++ b/drivers/thermal/mediatek/lvts_thermal.c
+@@ -183,10 +183,11 @@ struct lvts_data {
+ 	int temp_offset;
+ 	int gt_calib_bit_offset;
+ 	unsigned int def_calibration;
++	u32 calscale;
+ 	u16 msr_offset;
+ 	u16 start_settle_us;
+ 	bool skip_zero_msr;
+-	/* Program LVTS STAGE3 hardware reboot (Advan X1 / MT6789) */
++	/* Program LVTS STAGE3 hardware reboot (MT6789) */
+ 	bool hw_reboot;
+ };
+ 
+@@ -1398,8 +1399,9 @@ static int lvts_ctrl_configure(struct device *dev, struct lvts_ctrl *lvts_ctrl)
+ 	/*
+ 	 * LVTS_CALSCALE : ADC voltage round
+ 	 */
+-	value = LVTS_CALSCALE_CONF;
+-	writel(value, LVTS_CALSCALE(lvts_ctrl->base));
++	if (lvts_ctrl->lvts_data->calscale)
++		writel(lvts_ctrl->lvts_data->calscale,
++		       LVTS_CALSCALE(lvts_ctrl->base));
+ 
+ 	/*
+ 	 * LVTS_MSRCTL0 : Sensor filtering strategy
+@@ -2375,6 +2377,7 @@ static const struct lvts_data mt6789_lvts_data = {
+ 	.temp_offset	= LVTS_COEFF_B_MT8195,
+ 	.gt_calib_bit_offset = 24,
+ 	.def_calibration = 35000,
++	.calscale = LVTS_CALSCALE_CONF,
+ 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT8196,
+ 	.start_settle_us = 2000,
+ 	.skip_zero_msr = true,

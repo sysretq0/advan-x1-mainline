@@ -1,0 +1,72 @@
+From 77ec90fb16245ae8d203dfcb99fb18d9226a23e4 Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sun, 20 Dec 2026 14:05:00 +0000
+Subject: [PATCH 03/10] power: supply: bq25890: force absolute VINDPM on SC89601A
+
+Add a default-off per-chip quirk to program an absolute VINDPM threshold
+instead of the relative-to-VREG mode left by the bootloader.  Select
+4.3 V (0x11) for 5 V inputs and unplugged state, and 8.2 V (0x38) for
+9 V USB-PD.  Without this, the charger throttles input on cable droop
+because relative VINDPM moves with VREG.
+
+Real delta vs the hardware-proven series, boot-needed: the factored
+helper propagates field-write errors.  In the tracking work this now
+aborts the IINLIM update when a VINDPM write fails, instead of writing
+IINLIM with a stale VINDPM threshold; the init path already propagated
+these errors.  Failure-path only, taken as low-risk.
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 6a69afe3f..e2d9fabb9 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -47,6 +47,7 @@ static const char *const bq25890_chip_name[] = {
+ 
+ struct bq25890_chip_data {
+ 	const char *manufacturer;
++	bool force_absolute_vindpm;
+ };
+ 
+ static const struct bq25890_chip_data bq25890_chips[] = {
+@@ -389,6 +390,18 @@ static int bq25890_field_write(struct bq25890_device *bq,
+ 	return regmap_field_write(bq->rmap_fields[field_id], val);
+ }
+ 
++static int bq25890_set_absolute_vindpm(struct bq25890_device *bq, int vbus_uv)
++{
++	u8 vindpm = vbus_uv >= 8500000 ? 0x38 : 0x11;
++	int ret;
++
++	ret = bq25890_field_write(bq, F_FORCE_VINDPM, 1);
++	if (ret)
++		return ret;
++
++	return bq25890_field_write(bq, F_VINDPM, vindpm);
++}
++
+ static u8 bq25890_find_idx(u32 value, enum bq25890_table_ids id)
+ {
+ 	u8 idx;
+@@ -977,6 +990,15 @@ static int bq25890_hw_init(struct bq25890_device *bq)
+ 		return ret;
+ 	}
+ 
++	if (bq->chip_data->force_absolute_vindpm) {
++		ret = bq25890_set_absolute_vindpm(bq, 0);
++		if (ret < 0) {
++			dev_dbg(bq->dev, "Setting absolute VINDPM failed %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	/* initialize currents/voltages and other parameters */
+ 	ret = bq25890_rw_init_data(bq);
+ 	if (ret)
+-- 
+2.47.3
+

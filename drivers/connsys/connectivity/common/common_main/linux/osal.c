@@ -241,10 +241,10 @@ INT32 osal_dbg_assert(INT32 expr, const PINT8 file, INT32 line)
 		/*BUG_ON(!expr); */
 #ifdef CFG_COMMON_GPIO_DBG_PIN
 /* package this part */
-		gpio_direction_output(GPIO_ASSERT, 0);
+		gpiod_direction_output_raw(gpio_to_desc(GPIO_ASSERT), 0);
 		pr_warn("toggle GPIO_ASSERT = %d\n", GPIO_ASSERT);
 		udelay(10);
-		gpio_set_value(GPIO_ASSERT, 1);
+		gpiod_set_raw_value(gpio_to_desc(GPIO_ASSERT), 1);
 #endif
 		return 1;
 	}

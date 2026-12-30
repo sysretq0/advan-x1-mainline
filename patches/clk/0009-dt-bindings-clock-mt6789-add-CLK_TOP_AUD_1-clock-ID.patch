@@ -1,0 +1,29 @@
+From 9924e57dbc79ae767518577901ad08c8e73a28f4 Mon Sep 17 00:00:00 2001
+From: sysretq0 <324514544+sysretq0@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 00:24:44 +0700
+Subject: [PATCH 09/20] dt-bindings: clock: mt6789: add CLK_TOP_AUD_1 clock ID
+
+Add CLK_TOP_AUD_1 to the MT6789 topckgen clock binding header so
+topckgen can expose the "top_aud_1" 1:1 factor clock expected by the
+shared MT8186/MT6789 audsys clock driver for aud_tdm_clk.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <324514544+sysretq0@users.noreply.github.com>
+---
+ include/dt-bindings/clock/mt6789-clk.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/include/dt-bindings/clock/mt6789-clk.h b/include/dt-bindings/clock/mt6789-clk.h
+index e36ad7763..2a1f5455e 100644
+--- a/include/dt-bindings/clock/mt6789-clk.h
++++ b/include/dt-bindings/clock/mt6789-clk.h
+@@ -178,7 +178,8 @@
+ #define CLK_TOP_DSI_OCC					166
+ #define CLK_TOP_I2C_PSEUDO				167
+ #define CLK_TOP_APDMA					168
+-#define CLK_TOP_NR_CLK					169
++#define CLK_TOP_AUD_1					169
++#define CLK_TOP_NR_CLK					170
+ 
+ /* INFRACFG_AO */
+ 

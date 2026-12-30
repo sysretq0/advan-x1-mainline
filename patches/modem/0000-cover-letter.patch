@@ -1,0 +1,43 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/19] net: wwan: add MediaTek MT6789 CCCI modem support (parked)
+
+Consolidation of the old 04-peripherals CCCI patches into
+a topic series: bindings, CCIF0 modem core, RPC responder,
+ccci_fs bridge, MD exception decoder, CCB header, RPC
+bridge and DRD, WWAN AT port, DPMAIF/SMEM data path,
+suspend/resume wakeup, SRAM/reset readback, DPMAIF net_if
+IDs, IMSM/IPC/UART drain fixes, devm modernisation,
+ccci_aud speech bridge, debug-log trim, and the SoC-core
+split. DTS companion is the last patch in this topic.
+
+PARKED. This is vendor-shaped bring-up scaffolding, not a
+mainline wwan driver: char-device bridges (/dev/ccci_fs,
+/dev/ccci_rpc) and userspace daemons carry filesystem, RPC
+and IMS functions that mainline would need designed
+interfaces for, and the DPMAIF data path does not follow
+wwan framework conventions. A proper version needs a
+wwan-framework story designed first: which functions become
+wwan ports, which stay vendor char devices, and how modem
+exception and suspend wakeup are exposed. Unpark trigger:
+that design exists. Until then this topic is frozen except
+for mechanical rebase-conflict resolution; no opportunistic
+fixes.
+
+Delta: none. Proof: applying patches/series onto the pinned
+baseline a79543c10b20 gives an applied tree identical to
+pre-consolidation, DTB unchanged.
+
+AI assistance: the original hardware-tested code in this
+series was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. This
+topic has no phase3 rewrite content taken, so there is no
+Hermes Agent (deepseek-v4.1-flash-1214) layer in the code;
+where phase3 material was considered and not taken, that is
+documented above. The consolidation into mt6789-linux
+(re-homing into a topic series) and this cover letter were
+done by CoreShift (Muse Spark). Per-patch Assisted-by
+trailers record which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

@@ -1,0 +1,68 @@
+From: sysretq0 <sysretq0@proton.me>
+Subject: [PATCH 00/03] arm64: dts: mediatek: add MT6789 and Advan X1 device trees
+
+SoC and board base only. The per-topic node
+extraction patches that used to live here now live
+as DTS companions at the end of each subsystem
+topic (clk, pinctrl, pwrap, pmdomain, watchdog,
+adc, thermal, gpu, input, leds, spi, nvmem,
+cpufreq, soc for UART/I2C, display/drm, mmc,
+power, touch, audio, usb, modem, connsys, scp,
+rtc, media, display/mailbox for the GCE node).
+The move is boundary-only: application order in
+patches/series, patch content, applied tree and
+board DTB are unchanged.
+
+Content is the old hardware-tested node set, extracted
+unchanged node by node: reserved-memory carveouts including
+ramoops, PMIC and regulators, display and TPS65132 nodes,
+connsys, modem, multimedia clocks and SMI sub-commons are
+all preserved. Phase3 placement is taken; phase3 node
+content is not, where it differs, because the old DTS is
+the proven one and the phase3 tree is smaller (2,342 vs
+3,538 lines) and lacks the modem, connsys, audio, media
+and idle-state nodes. Keypad and haptic nodes already
+existed in the old DTS, so there is no delta there. The
+cpufreq extraction is the cpufreq topic companion.
+
+Deltas, both boot-needed, listed not hidden:
+
+- GCE mailbox node (display/mailbox companion) from phase3, enabling the
+  binding, header and platform data from the display
+  topic. The mailbox driver now probes. Phase3 display
+  CMDQ client wiring (mboxes, mediatek,gce-client-reg,
+  gce-events) is taken with it; boot-needed. The phase3 interrupt specifier had a
+  trailing zero cell that dtc warns on; the three-cell form
+  used by every other node here is used instead.
+- SCP RV55 remoteproc node (scp companion) and board enable
+  from phase3, enabling the binding and driver from the
+  scp topic. Bootloader-loaded SCP; no kernel-side
+  bootstrap or EMI MPU setup is reintroduced. Single
+  memory-region (scp_mem), the pre-removal phase3 state.
+
+Those two patches keep their phase3 authorship, Diky Vinus
+<dikyvinus@gmail.com>, pending the author-identity
+decision; all other patches keep old authorship as-is.
+
+Proof: the full series applies onto the pinned baseline
+a79543c10b20. The final DTS files differ from the
+pre-consolidation files in exactly the two new nodes.
+Board DTB: 55,931 bytes before, 56,457 bytes after;
+decompiled diff is exactly the mailbox@10228000 and
+scp@10500000 nodes plus phandle renumbering. dtc clean,
+no warnings. Checkpatch 0 errors on the series patches.
+
+AI assistance: the original hardware-tested device tree
+content was written nearly all with Gemini neon at high
+effort; the exact per-patch split was not recorded. The
+phase3 placement and the GCE and SCP remoteproc nodes come
+from the advan-x1-linux rewrite, done with Hermes Agent
+(deepseek-v4.1-flash-1214) at xhigh effort. The node
+extraction into this topic series, the consolidation into
+mt6789-linux, and this cover letter were done by CoreShift
+(Muse Spark). Per-patch Assisted-by trailers record
+which layer each patch came from.
+
+The tools did not add Signed-off-by tags; the human author
+remains responsible for the code and the DCO. No hardware
+testing was performed by the tools.

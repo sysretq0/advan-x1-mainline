@@ -22,7 +22,7 @@ K=${K:-$REPO/../linux}
 WORK=${WORK:-$REPO/../linux-worktree}
 OUT=${OUT:-$REPO/build}
 JOBS=${JOBS:-1}
-BASE=${BASE:-09a36f3815fa2b8b490d085bd52abe1817fe9b25}
+BASE=${BASE:-a79543c10b2022bbe6bc557a4c2f945f3b959e9e}
 BRANCH=port-series
 MODE=${1:-full}
 
@@ -59,11 +59,11 @@ else
 fi
 cd "$WORK"
 
-for p in "$REPO"/patches/*/*.patch "$REPO"/patches/*.patch; do
-    [ -e "$p" ] || continue
-    echo "  apply ${p#"$REPO"/}"
-    git apply --whitespace=nowarn "$p"
-done
+while read -r rel; do
+    case "$rel" in ''|'#'*) continue ;; esac
+    echo "  apply patches/$rel"
+    git apply --whitespace=nowarn "$REPO/patches/$rel"
+done < "$REPO/patches/series"
 
 echo "== config: defconfig + frags =="
 make defconfig O="$OUT" LLVM=1 >/dev/null

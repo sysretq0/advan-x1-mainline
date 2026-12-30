@@ -53,6 +53,30 @@ on:
         description: 'Optional space-separated extra config fragments (e.g. config/extra/devmem-debug.configfrag)'
         required: false
         default: ''
+      artifact_name:
+        description: 'Artifact name override'
+        required: false
+        default: ''
+  workflow_call:
+    inputs:
+      linux_ref:
+        type: string
+        default: 'master'
+      compression:
+        type: string
+        default: 'gzip'
+      boot_mode:
+        type: string
+        default: 'auto'
+      use_ccache:
+        type: boolean
+        default: true
+      extra_configfrags:
+        type: string
+        default: ''
+      artifact_name:
+        type: string
+        default: ''
 
 concurrency:
   group: build-${{ github.ref }}
@@ -207,11 +231,11 @@ jobs:
           cd "$GITHUB_WORKSPACE/linux"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for p in "$GITHUB_WORKSPACE"/patches/*/*.patch "$GITHUB_WORKSPACE"/patches/*.patch; do
-            [ -e "$p" ] || continue
-            echo "Applying ${p#"$GITHUB_WORKSPACE"/}..."
-            git apply --whitespace=nowarn "$p"
-          done
+          while read -r rel; do
+            case "$rel" in ''|'#'*) continue ;; esac
+            echo "Applying patches/$rel..."
+            git apply --whitespace=nowarn "$GITHUB_WORKSPACE/patches/$rel"
+          done < "$GITHUB_WORKSPACE/patches/series"
 
       - name: Configure kernel
         timeout-minutes: 5
@@ -340,7 +364,7 @@ jobs:
         timeout-minutes: 15
         uses: actions/upload-artifact@v6
         with:
-          name: advan-x1-mainline-uboot
+          name: ${{ inputs.artifact_name || 'advan-x1-mainline-uboot' }}
           path: uboot-bundle.tar.xz
           if-no-files-found: error
           retention-days: 5

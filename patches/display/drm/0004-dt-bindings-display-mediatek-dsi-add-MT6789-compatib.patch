@@ -1,0 +1,29 @@
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 25 Dec 2026 10:16:50 +0000
+Subject: [PATCH 04/19] dt-bindings: display: mediatek: dsi: add MT6789
+ compatible
+
+Document MediaTek MT6789 display pipeline compatibles (OVL, RDMA,
+COLOR, CCORR, AAL, GAMMA, POSTMASK, DITHER, DSC, and DSI).
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ .../devicetree/bindings/display/mediatek/mediatek,dsi.yaml       | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/display/mediatek/mediatek,dsi.yaml b/Documentation/devicetree/bindings/display/mediatek/mediatek,dsi.yaml
+index 27ffbcc..ad2342d 100644
+--- a/Documentation/devicetree/bindings/display/mediatek/mediatek,dsi.yaml
++++ b/Documentation/devicetree/bindings/display/mediatek/mediatek,dsi.yaml
+@@ -24,6 +24,7 @@ properties:
+     oneOf:
+       - enum:
+           - mediatek,mt2701-dsi
++          - mediatek,mt6789-dsi
+           - mediatek,mt7623-dsi
+           - mediatek,mt8167-dsi
+           - mediatek,mt8173-dsi
+-- 
+2.43.0
+

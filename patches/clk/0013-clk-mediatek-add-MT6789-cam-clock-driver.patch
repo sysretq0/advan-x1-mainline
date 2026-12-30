@@ -1,0 +1,153 @@
+From 63caa250eb3bf2e2970077303d1094134f579703 Mon Sep 17 00:00:00 2001
+From: sysretq0 <sysretq0@proton.me>
+Date: Fri, 27 Nov 2026 23:36:00 +0700
+Subject: [PATCH 13/20] clk: mediatek: add MT6789 cam clock driver
+
+Add the MediaTek MT6789 cam multimedia clock driver.
+
+Own COMMON_CLK_MT6789_CAMSYS tristate, depending on and
+defaulting to COMMON_CLK_MT6789, following the phase3
+split pattern; phase3 has no such driver, the old
+content is retained. Built-in object set unchanged.
+
+Assisted-by: Gemini:neon
+Signed-off-by: sysretq0 <sysretq0@proton.me>
+---
+ drivers/clk/mediatek/Kconfig          |  8 +++
+ drivers/clk/mediatek/Makefile         |  1 +
+ drivers/clk/mediatek/clk-mt6789-cam.c | 95 +++++++++++++++++++++++++++
+ 3 files changed, 104 insertions(+)
+ create mode 100644 drivers/clk/mediatek/clk-mt6789-cam.c
+
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index cc2451951..34bc79079 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -352,6 +352,14 @@ config COMMON_CLK_MT6789_MDPSYS
+ 	  This driver supports the MediaTek MT6789 MDP multimedia
+ 	  clock gates.
+ 
++config COMMON_CLK_MT6789_CAMSYS
++	tristate "Clock driver for MediaTek MT6789 camsys"
++	depends on COMMON_CLK_MT6789
++	default COMMON_CLK_MT6789
++	help
++	  This driver supports the MediaTek MT6789 camera subsystem
++	  clock gates.
++
+ config COMMON_CLK_MT6795
+ 	tristate "Clock driver for MediaTek MT6795"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index b5242c1a1..ca515a819 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -30,6 +30,7 @@ obj-$(CONFIG_COMMON_CLK_MT6789_IMP_IIC_WRAP) += clk-mt6789-imp_iic_wrap.o
+ obj-$(CONFIG_COMMON_CLK_MT6789_MMSYS) += clk-mt6789-mm.o
+ obj-$(CONFIG_COMMON_CLK_MT6789_MFGCFG) += clk-mt6789-mfgcfg.o
+ obj-$(CONFIG_COMMON_CLK_MT6789_MDPSYS) += clk-mt6789-mdp.o
++obj-$(CONFIG_COMMON_CLK_MT6789_CAMSYS) += clk-mt6789-cam.o
+ obj-$(CONFIG_COMMON_CLK_MT6795) += clk-mt6795-apmixedsys.o clk-mt6795-infracfg.o \
+ 				   clk-mt6795-pericfg.o clk-mt6795-topckgen.o
+ obj-$(CONFIG_COMMON_CLK_MT6795_MFGCFG) += clk-mt6795-mfg.o
+diff --git a/drivers/clk/mediatek/clk-mt6789-cam.c b/drivers/clk/mediatek/clk-mt6789-cam.c
+new file mode 100644
+index 000000000..d402bab90
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6789-cam.c
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022 MediaTek Inc.
++ * Copyright (c) 2026 sysretq0
++ *
++ * MediaTek MT6789 CAMSYS (main, raw-a, raw-b) clock gate driver.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <dt-bindings/clock/mt6789-clk.h>
++
++#include "clk-gate.h"
++#include "clk-mtk.h"
++
++static const struct mtk_gate_regs cam_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x0,
++};
++
++#define GATE_CAM(_id, _name, _parent, _shift)				\
++	GATE_MTK_FLAGS(_id, _name, _parent, &cam_cg_regs, _shift,	\
++		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
++
++static const struct mtk_gate cam_m_clks[] = {
++	GATE_CAM(CLK_CAM_M_LARB13, "cam_m_larb13", "cam_ck", 0),
++	GATE_CAM(CLK_CAM_M_LARB14, "cam_m_larb14", "cam_ck", 2),
++	GATE_CAM(CLK_CAM_M_CAM, "cam_m_cam", "cam_ck", 6),
++	GATE_CAM(CLK_CAM_M_CAMTG, "cam_m_camtg", "cam_ck", 7),
++	GATE_CAM(CLK_CAM_M_SENINF, "cam_m_seninf", "cam_ck", 8),
++	GATE_CAM(CLK_CAM_M_CAMSV1, "cam_m_camsv1", "cam_ck", 10),
++	GATE_CAM(CLK_CAM_M_CAMSV2, "cam_m_camsv2", "cam_ck", 11),
++	GATE_CAM(CLK_CAM_M_CAMSV3, "cam_m_camsv3", "cam_ck", 12),
++	GATE_CAM(CLK_CAM_M_MRAW0, "cam_m_mraw0", "cam_ck", 15),
++	GATE_CAM(CLK_CAM_M_FAKE_ENG, "cam_m_fake_eng", "cam_ck", 17),
++	GATE_CAM(CLK_CAM_M_CAM2MM_GALS, "cam_m_cam2mm_gals", "cam_ck", 19),
++};
++
++static const struct mtk_gate cam_ra_clks[] = {
++	GATE_CAM(CLK_CAM_RA_LARBX, "cam_ra_larbx", "cam_ck", 0),
++	GATE_CAM(CLK_CAM_RA_CAM, "cam_ra_cam", "cam_ck", 1),
++	GATE_CAM(CLK_CAM_RA_CAMTG, "cam_ra_camtg", "camtm_ck", 2),
++};
++
++static const struct mtk_gate cam_rb_clks[] = {
++	GATE_CAM(CLK_CAM_RB_LARBX, "cam_rb_larbx", "cam_ck", 0),
++	GATE_CAM(CLK_CAM_RB_CAM, "cam_rb_cam", "cam_ck", 1),
++	GATE_CAM(CLK_CAM_RB_CAMTG, "cam_rb_camtg", "camtm_ck", 2),
++};
++
++static const struct mtk_clk_desc cam_m_desc = {
++	.clks = cam_m_clks,
++	.num_clks = ARRAY_SIZE(cam_m_clks),
++};
++
++static const struct mtk_clk_desc cam_ra_desc = {
++	.clks = cam_ra_clks,
++	.num_clks = ARRAY_SIZE(cam_ra_clks),
++};
++
++static const struct mtk_clk_desc cam_rb_desc = {
++	.clks = cam_rb_clks,
++	.num_clks = ARRAY_SIZE(cam_rb_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6789_cam[] = {
++	{
++		.compatible = "mediatek,mt6789-camsys_main",
++		.data = &cam_m_desc,
++	}, {
++		.compatible = "mediatek,mt6789-camsys_rawa",
++		.data = &cam_ra_desc,
++	}, {
++		.compatible = "mediatek,mt6789-camsys_rawb",
++		.data = &cam_rb_desc,
++	}, {
++		/* sentinel */
++	}
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6789_cam);
++
++static struct platform_driver clk_mt6789_cam_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6789-cam",
++		.of_match_table = of_match_clk_mt6789_cam,
++	},
++};
++module_platform_driver(clk_mt6789_cam_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6789 Camera clocks driver");
++MODULE_LICENSE("GPL");

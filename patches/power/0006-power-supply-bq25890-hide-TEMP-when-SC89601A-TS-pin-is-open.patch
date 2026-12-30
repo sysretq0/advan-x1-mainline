@@ -1,0 +1,84 @@
+From 70a0b9f1779ad9907152ff538362286e67a58a94 Mon Sep 17 00:00:00 2001
+From: Diky Vinus <dikyvinus@gmail.com>
+Date: Sun, 20 Dec 2026 14:20:00 +0000
+Subject: [PATCH 06/10] power: supply: bq25890: hide TEMP when SC89601A TS pin is open
+
+Add a default-off per-chip quirk that selects an explicit property list
+without POWER_SUPPLY_PROP_TEMP when the TS pin is unconnected or pulled
+high (F_TSPCT reads 0x7f).  An open TS pin otherwise reports -21.0 C and
+registers a bogus thermal zone.  The no-TEMP list is explicit and does
+not depend on property array ordering.
+
+Real delta vs the hardware-proven series, boot-needed in name only:
+the old code dropped the last property (num_properties - 1) assuming
+TEMP was last.  The explicit list is element-for-element the old list
+minus TEMP (verified by generated comparison), so the registered
+property set is unchanged; the ordering assumption is removed.
+AI-assisted: Hermes Agent (deepseek-v4.1-flash-1214)
+Signed-off-by: Diky Vinus <dikyvinus@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 27 ++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 398448943..68e614cd8 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -23,6 +23,7 @@
+ #define BQ25890_MANUFACTURER		"Texas Instruments"
+ #define BQ25890_IRQ_PIN			"bq25890_irq"
+ 
++#define BQ25890_TSPCT_OPEN		0x7f
+ #define BQ25890_ID			3
+ #define BQ25895_ID			7
+ #define BQ25896_ID			0
+@@ -50,6 +51,7 @@ struct bq25890_chip_data {
+ 	bool force_absolute_vindpm;
+ 	bool disable_dpdm_detection;
+ 	bool otg_chg_cfg_sequence;
++	bool hide_temp_when_ts_absent;
+ };
+ 
+ static const struct bq25890_chip_data bq25890_chips[] = {
+@@ -1055,6 +1057,24 @@ static const enum power_supply_property bq25890_power_supply_props[] = {
+ 	POWER_SUPPLY_PROP_TEMP,
+ };
+ 
++static const enum power_supply_property bq25890_power_supply_props_no_temp[] = {
++	POWER_SUPPLY_PROP_MANUFACTURER,
++	POWER_SUPPLY_PROP_MODEL_NAME,
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_HEALTH,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
++	POWER_SUPPLY_PROP_PRECHARGE_CURRENT,
++	POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT,
++	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
++	POWER_SUPPLY_PROP_VOLTAGE_NOW,
++	POWER_SUPPLY_PROP_CURRENT_NOW,
++};
++
+ static char *bq25890_charger_supplied_to[] = {
+ 	"main-battery",
+ };
+@@ -1084,6 +1104,13 @@ static int bq25890_power_supply_init(struct bq25890_device *bq)
+ 	bq->desc = bq25890_power_supply_desc;
+ 	bq->desc.name = bq->name;
+ 
++	if (bq->chip_data->hide_temp_when_ts_absent &&
++	    bq25890_field_read(bq, F_TSPCT) == BQ25890_TSPCT_OPEN) {
++		bq->desc.properties = bq25890_power_supply_props_no_temp;
++		bq->desc.num_properties =
++			ARRAY_SIZE(bq25890_power_supply_props_no_temp);
++	}
++
+ 	psy_cfg.supplied_to = bq25890_charger_supplied_to;
+ 	psy_cfg.num_supplicants = ARRAY_SIZE(bq25890_charger_supplied_to);
+ 
+-- 
+2.47.3
+
